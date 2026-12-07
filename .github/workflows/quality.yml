@@ -41,6 +41,17 @@ jobs:
         with:
           name: preview-dist
           path: dist/
+      - name: Verify public preview HTTP and deployed version
+        env:
+          LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: node scripts/live-preview-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-preview-evidence
+          path: qa-live/
+          if-no-files-found: warn
+          retention-days: 14
   edge:
     runs-on: ubuntu-latest
     timeout-minutes: 18
