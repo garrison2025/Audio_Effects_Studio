@@ -381,11 +381,11 @@ export const routes=[
     "h1": "Free Online Vocal Pitch Tuner",
     "group": "Effects",
     "primary": "tune vocals free",
-    "description": "Inspect monophonic vocal pitch and estimate deviations from a musical scale. Experimental correction is not production-ready.",
+    "description": "Inspect monophonic vocal pitch, choose a musical scale and try experimental local pitch correction on isolated mono vocals.",
     "title": "Free Online Vocal Pitch Tuner – Audio Effects Studio",
     "guide": "Use an isolated voice, not a full mix. Polyphony, breaths and noise make fundamental-frequency estimates unreliable.",
     "question": "Does it separate vocals from music?",
-    "answer": "No. The preview analyzes isolated monophonic audio. Professional correction and real-time monitoring remain release blockers.",
+    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. Professional listening quality and live monitoring remain release gates.",
     "related": [
       "/pitch-changer/",
       "/bpm-key-finder/",

@@ -5,6 +5,7 @@ const one=(...values)=>v=>values.includes(v);
 const bool=v=>typeof v==='boolean',text=(max)=>v=>typeof v==='string'&&v.length<=max;
 const bands=v=>Array.isArray(v)&&v.length>=1&&v.length<=10&&v.every(b=>b&&Object.keys(b).every(k=>['type','frequencyHz','gainDb','Q'].includes(k))&&one('peaking','lowshelf','highshelf','lowpass','highpass')(b.type)&&number(10,20000)(b.frequencyHz)&&number(-18,18)(b.gainDb)&&number(.1,20)(b.Q));
 const rules={
+ vocalTune:{root:number(0,11,true),scale:one('chromatic','major','minor','custom'),customMask:number(1,4095,true),strength:number(0,1),responseMs:number(5,200),vibrato:number(0,1),referenceHz:number(432,448)},
  gain:{db:number(-24,18)},tempoPitch:{rate:number(.5,2),mode:one('linked','preservePitch','independent'),independentSemitones:number(-13,13)},
  reverb:{wet:number(0,1),decaySeconds:number(.2,8),preDelayMs:number(0,100),dampingHz:number(20,24000),seed:number(0,4294967295,true),tail:bool,irKind:one('room','hall','chamber','plate')},
  eq:{bands},limiter:{ceilingDb:number(-12,0),lookaheadMs:number(0,100),releaseMs:number(1,1000)},normalize:{db:number(-12,0)},
