@@ -52,7 +52,8 @@ jobs:
       - run: npm ci && npm run build
       - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
       - name: Install Microsoft Edge
-        run: "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps msedge
+        run: |
+          "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps msedge
       - name: Edge browser and export matrix
         env:
           BROWSER_ENGINE: edge
