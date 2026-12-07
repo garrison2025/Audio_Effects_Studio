@@ -1,0 +1,20 @@
+# V1.3 release status — 2026-12-07
+
+This is an engineering/preview register, not permission to publish. The original V1.3 §11.2 and §13 remain authoritative. No change to 23 tools, 29 routes, 54 presets, 16 templates, or 537 research / 204 proposed keyword rows.
+
+- ENG-01: local implementation and fixture evidence; human blind listening and codec distribution/legal review pending.
+- ENG-02: local budgets, direct long WAV and repeat export tests; whole-buffer inputs/outputs and physical-device peaks remain restricted.
+- ENG-03: preview denies third-party scripts and is noindex; distinct-origin production/CMP not yet authorized or proven.
+- ENG-04: Chrome/Firefox/Linux WebKit engine tests, not actual Safari/iOS/Android/Edge device matrix.
+- ENG-05: 54 render/decode and 48 video combinations; complete visual and human listening review pending.
+- ENG-06: transactional session/project tests; dedicated PWA update and rollback candidate PR #16.
+- ENG-07: static page content and keyword mapping, target Google SERP/English review pending.
+- ENG-08: build/resource/security/monthly checks; production real-user CWV, rollback and account-wide quotas pending.
+
+## Public research, not geographically verified Google rankings
+
+2026-12-07 public web result samples: https://www.slowedandreverb.io/, https://slowedandreverb.app/, https://slowandreverb.com/, https://audioeditlab.com/, https://nightcore.tools/, https://makeaudio.app/nightcore-maker, https://naadmix.com/sped-up/, https://www.tunepocket.com/bpm-changer/, https://ownsound.org/waveform-generator/, https://toea.com/audio-waveform-image, https://reverseaudioonline.com/, https://www.tunepocket.com/reverse-audio/, https://soundlab.tools/en/8d-audio/, https://audio.clipsconvert.com/8d-audio/, https://pro-media.io/audio-equalizer/. These show task relevance and overlapping feature competition. Local processing already exists in several peers; privacy alone is not a unique advantage. No new entrant growth/ownership/traffic or US/UK Google top-ten ranking is established by this search. Keep all unconfirmed keywords PENDING and noindex; no invented traffic/RPM. Need dated target-country SERP and independent later entrant / weak growth comparison per §13, AI alternative task comparison, and approved paid-ad evidence. Cloudflare official limits https://developers.cloudflare.com/pages/platform/limits/ (25 MiB per asset, 500 builds/month on Free at check; account-wide consumption unknown). Google official CMP https://support.google.com/adsense/answer/13554116?hl=en.
+
+## UI design choices
+
+Retain Studio 3 compact timeline and original design language; improve information density and color contrast, 44px mobile primary actions, visible keyboard focus, reduced motion, light/dark consistency, semantic groups, live region and range value descriptions. Automated axe scans and screenshots are not visual or screen-reader certification. No design claims beyond evidence. Production gate remains PENDING / NO GO.
