@@ -45,4 +45,4 @@ PR candidate adds an actual Chromium two-tab IndexedDB test: explicit save/resto
 
 ## Additional browser matrix coverage
 
-PR candidate adds a dedicated Linux Microsoft Edge channel (`msedge`) workflow for the automated engine and actual input-codec matrix, alongside the existing Chrome, Firefox and Playwright WebKit workflows. This is an additional reproducible Edge engine check, not proof of Windows-specific Edge behavior or a substitute for native Safari, iOS Safari, or Android Chrome. Those physical/browser-specific environments remain pending under V1.3 §7.4 and §11.
+PR candidate adds a Linux Microsoft Edge channel (`msedge`) matrix entry in the existing extended QA workflow for the automated engine and actual input-codec matrix, alongside the existing Chrome, Firefox and Playwright WebKit workflows. This is an additional reproducible Edge engine check, not proof of Windows-specific Edge behavior or a substitute for native Safari, iOS Safari, or Android Chrome. Those physical/browser-specific environments remain pending under V1.3 §7.4 and §11.
