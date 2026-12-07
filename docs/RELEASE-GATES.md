@@ -41,3 +41,20 @@ Second PR #20 run (47799338033 / 47799338022): all 15 actual format conversions 
 ## Project-store concurrency evidence candidate (V1.3 §5.5/§5.8)
 
 PR candidate adds an actual Chromium two-tab IndexedDB test: explicit save/restore, metadata-only BroadcastChannel notifications, compare-and-swap update, simultaneous writes against the same revision (one update + one conflict copy), stale-delete rejection, invalid schema atomic rejection, recipe-only save and clear. Synthetic 4096-frame fixture only. Await CI before ENG-06 status changes; does not establish iOS Safari/Android storage quota or multi-device/cloud sync.
+
+
+## Additional browser matrix coverage
+
+PR candidate adds a Linux Microsoft Edge channel (`msedge`) job in the core quality workflow, so it runs on PRs and main checks independent of the extended workflow's path filter for the automated engine and actual input-codec matrix, alongside the existing Chrome, Firefox and Playwright WebKit workflows. This is an additional reproducible Edge engine check, not proof of Windows-specific Edge behavior or a substitute for native Safari, iOS Safari, or Android Chrome. Those physical/browser-specific environments remain pending under V1.3 §7.4 and §11.
+
+WebKit permission test note: Linux Playwright WebKit may reject native microphone permission before the injected own-property wrapper increments its counter. The test now records and requires the explicit in-page headphone confirmation, a fresh `Live monitoring unavailable: ... permission denied` status, preserved source, and a successful export; if the wrapper intercepts, it records deterministic denial instead. This is a real browser permission-denial path, not proof of physical microphone hardware.
+
+The Edge job is attached to `.github/workflows/quality.yml` (not a newly added workflow file), so the base-branch PR workflow dispatches it reliably. It is included in scheduled failure issue reporting; the extended Chrome/Firefox/WebKit matrix remains unchanged.
+
+
+## Support-page content and launch prerequisites (2026-12-08)
+
+V1.3 §§8–9, 11: replace the five previously thin support pages with individually authored preview content: About (methodology and limitations, source/reference links), Contact (confirmed public issue tracker for non-confidential technical feedback), Privacy (local storage, permissions, caching, host requests, deletion, no ads), Terms (rights, backup, limitations), Copyright (rights and no public song library). No new route, no runtime dependency, no invented email, identity, legal jurisdiction or licensing grant. The GitHub repository is public and issues are enabled; it is NOT a private copyright or privacy contact. Production operator identity, private contact, applicable legal review and advertising/CMP disclosures remain pending. Audit the five rendered page bodies. Preview noindex and third-party script ban unchanged.
+
+
+Edge actual Linux browser evidence: run 47946620969, seven environment checks, five actual input formats and both microphone permission recovery tests passed. Combined support-page and Edge candidate includes corrected Playwright dialog.type() verification for native WebKit denial. No production release authorization.

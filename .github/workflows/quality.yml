@@ -41,9 +41,40 @@ jobs:
         with:
           name: preview-dist
           path: dist/
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
+      - name: Install Microsoft Edge
+        run: |
+          "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps msedge
+      - name: Edge browser and export matrix
+        env:
+          BROWSER_ENGINE: edge
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/environment-matrix.mjs
+      - run: command -v ffprobe && command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Edge five-codec import and microphone recovery
+        env:
+          BROWSER_ENGINE: edge
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/input-matrix.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edge-browser-evidence
+          path: |
+            qa-env/
+            qa-input/
+          if-no-files-found: warn
+          retention-days: 14
   monthly-report:
-    needs: build
-    if: always() && github.event_name == 'schedule' && needs.build.result == 'failure'
+    needs: [build, edge]
+    if: always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     permissions:
       contents: read
