@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        engine: [chromium, edge, firefox, webkit]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -42,9 +42,10 @@ jobs:
           node-version: '22'
       - run: npm ci && npm run build
       - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
-      - if: matrix.engine != 'chromium'
-        run: |
-          "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
+      - if: matrix.engine == 'edge'
+        run: "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps msedge
+      - if: matrix.engine == 'firefox' || matrix.engine == 'webkit'
+        run: "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
       - name: Actual browser engine probes
         env:
           BROWSER_ENGINE: ${{ matrix.engine }}

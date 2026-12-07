@@ -41,3 +41,8 @@ Second PR #20 run (47799338033 / 47799338022): all 15 actual format conversions 
 ## Project-store concurrency evidence candidate (V1.3 §5.5/§5.8)
 
 PR candidate adds an actual Chromium two-tab IndexedDB test: explicit save/restore, metadata-only BroadcastChannel notifications, compare-and-swap update, simultaneous writes against the same revision (one update + one conflict copy), stale-delete rejection, invalid schema atomic rejection, recipe-only save and clear. Synthetic 4096-frame fixture only. Await CI before ENG-06 status changes; does not establish iOS Safari/Android storage quota or multi-device/cloud sync.
+
+
+## Additional browser matrix coverage
+
+PR candidate adds a Linux Microsoft Edge channel (`msedge`) to the automated engine and actual input-codec matrix, alongside Chrome, Firefox and Playwright WebKit. This is an additional reproducible Edge engine check, not proof of Windows-specific Edge behavior or a substitute for native Safari, iOS Safari, or Android Chrome. Those physical/browser-specific environments remain pending under V1.3 §7.4 and §11.
