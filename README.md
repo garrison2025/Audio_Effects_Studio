@@ -1,17 +1,18 @@
 # Audio Effects Studio
-Browser-local, ad-free development preview for the approved V1.3 specification. No production launch or purchase authorized; business status PENDING_NEW_ENTRANT_VALIDATION.
+Browser-local, ad-free V1.3 development preview. Business status: PENDING_NEW_ENTRANT_VALIDATION. No production launch, advertising, paid service or domain purchase is authorized by this preview.
 
 ## Run
-Node 22. `npm ci`, `npm run check`, then `npm run dev` (http://localhost:4173/). Cloudflare Pages preview settings: Framework None, build command `npm run build`, output `dist`, Node 22. No paid API, backend or database. Preview always sends noindex; canonical/sitemap/domain/email/advertising stay blocked until approval. Do not use preview as finished production.
+Node 22. `npm ci`, `npm run check`, then `npm run dev` (http://localhost:4173/).
+Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, Node 22. No backend, database or runtime external API. Preview is noindex; production canonical, sitemap, domain, email and monetization remain gated.
 
-## Code
-- src/dsp.mjs: PCM primitives, experimental WSOLA, FFT, key/tempo estimates, WAV encoding.
-- src/engine.mjs: local Web Audio offline filter/reverb, non-destructive chain.
-- src/routes.mjs: 23 tool routes, six support routes, proposed keyword phrases.
-- src/presets.mjs / visual.mjs: 54 recipes, 16 visualization algorithms.
-- src/app.mjs: workbench, local import/demo, audition, parameter editing, effects chain, export, visualizer and analysis, one optional local project.
-- scripts/build.mjs: static page generation, CSS, PWA, security headers.
-- tests: synthetic unit fixtures; quality workflow on push and monthly.
+## Implemented preview
+- 23 tool routes and six support routes; shared workbench, source selection, A/B, waveform transport, effect chain, local WAV/MP3 export.
+- 54 editable presets, 16 visualizer templates, 3 aspect ratios, Full HD video recording, waveform images and spectrum export.
+- File-based experimental mono vocal pitch correction and experimental live F0-controlled AudioWorklet. Neither is certified studio-quality.
+- Local project library with IndexedDB transactions, portable backup, batch queue with ZIP and isolated retry, local preset favorites, recent tools and explicit original/processed handoff.
+- ID3v2.3/v2.4 editing, original MPEG payload and untouched supported frames preserved; unsupported flags rejected.
+- 537 country-keyword rows reconciled from the supplied plan, 204 proposed targets, static mapping audit. Not live search-volume verification.
+- Versioned PWA cache, offline export, conservative decode/render/export estimates, monthly GitHub quality checks.
 
-## Not finished
-Read docs/QA.md. Explicit blockers include professional vocal correction/live recording, MP3 audio encoding, complete ZIP/queue and project library, original complete SEO registry reconciliation, real-browser/mobile tests, video synchronization/quality, and approved advertising origin. No claim of full V1.3 completion. All audio recipes and algorithms need listening/quality validation.
+## Release gates
+See [QA evidence](docs/QA.md) for exact tested behavior, explicit limits and unresolved quality/business gates. Automated Chrome results do not establish actual mobile/Safari performance, audio fidelity, real microphone latency or production readiness.
