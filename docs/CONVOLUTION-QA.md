@@ -1,0 +1,3 @@
+# Partitioned reverb
+
+Implementation replaces whole-track OfflineAudioContext convolution with original uniform-partition FFT convolution inside the existing cancellable DSP worker. Uses deterministic original IR, Web Audio calibration documented at https://www.w3.org/TR/webaudio/#ConvolverNode, sequential channel processing, exact tail and trim fade. Bounds convolution spectra/history by IR length, keeps complete PCM input/output, no expanded input limits. Test reference direct convolution, pre-delay, stereo IRs, dry/wet, silence, tail, cancellation and estimated workspace. No professional listening claim. Full browser regression required.
