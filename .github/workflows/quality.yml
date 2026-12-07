@@ -30,9 +30,33 @@ jobs:
         if: always()
         with:
           name: browser-evidence
-          path: qa-browser/
+          path: |
+            qa-browser/
+            qa-seo/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: preview-dist
           path: dist/
+  monthly-report:
+    needs: build
+    if: always() && github.event_name == 'schedule' && needs.build.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Report failed monthly preview check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Monthly preview quality check failed'
+          number=$(gh issue list --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "Monthly preview quality check failed") | .number' | head -n 1)
+          body="Automated monthly quality check failed: $RUN_URL. Review logs and evidence. No production deployment or auto-fix was performed."
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

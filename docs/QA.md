@@ -1,16 +1,26 @@
-# Release gate status
-PREVIEW ONLY. User-approved scope V1.3: 24 capabilities / 23 tool entrances / 29 proposed routes, 54 presets, 16 visuals. All SEO roles are proposed, noindex until business and technical gates pass. No production deployment or ad code. The original 537 country rows and 1,148 evidence records remain in the supplied V1.3 documents, not publicly redistributed; routes.mjs contains derived intended keyword phrases, not the complete data registry.
-Open P0/P1: professional vocal pitch correction and low-latency mic; MP3 PCM encoder and bitrate tests; true limiter vs sample peak scaling; robust streaming/cancellation; real audio/video listening and six-device validation; metadata preservation of unsupported frames; original exact registry schema audit; all 54/16 output tests; complete batch/project migration and PWA; keyword/intent live SERP; user-approved internal-origin/CMP and ads; domain/email; independent follower gate. No GO. Do not treat CI smoke tests as release approval.
+# V1.3 preview acceptance record
+Status: PREVIEW ONLY / NO GO for production. All SEO roles are proposed; noindex and no advertising remain deliberate. The 537 country-keyword rows in seo/seo-keywords.json were transcribed from the supplied plan appendices B/D, with missing metrics retained as null. The 204 proposed active entries are not confirmed live SERP targets. The separate companion engineering registry was not supplied. No evidence is invented.
 
-## Recorded CI evidence
-- c721393: 12 Node tests, 29 static routes and registry/links audit passed; gzip all modules 29,339 bytes; no production dependencies.
-- fbb00a7: 14 Node tests and build passed. Chrome smoke: 29 HTTP 200 pages, demo, A/B, playback and real WAV download passed; 320px overflow failed. Narrow viewport correction requires rerun. Do not claim pass until new job succeeds.
-- ZIP, imported preset schema check, offline tempo worker and mic recording added; actual multi-file, permissions and stress tests pending.
+## Reproducible evidence (GitHub Actions)
+- PR #4, main 97127d2: run 47757012901, 26 unit tests and Chrome batch: three source files × two versions, four real MP3 outputs in ZIP, damaged inputs, isolated retry.
+- PR #5, main 83043b6: run 47758832447, 36 unit tests; source-frame selection, trim, loop, A/B mapping, portable backup, 16 × 3 static visualization outputs, real 1920×1080 video metadata, mono vocal correction worker and WAV export; static registry and all 29 routes.
+- PR #6 intermediate run 47759615807, 40 unit tests: all 54 presets rendered and WAV decoded, 24-bit/48 kHz mono WAV and four MP3 bitrates decoded, actual offline reload/WAV export, actual AudioWorklet graph with synthetic oscillator F0 probe. The latter is not a physical microphone or round-trip latency test.
+- PR #6 intermediate run 47760104440: MP3 ID3 editor preserves original MPEG payload in Chrome; ID3v2.3/v2.4 unknown-frame preservation and malformed input rejection fixtures.
+- Latest complete acceptance: use the passing head commit/run linked from PR #6, not the intermediate evidence above. Failed runs are retained in Actions. In particular, run 47760252555 caught a disabled processed-source handoff option; the subsequent fix resynchronizes the control after render completion.
 
-- 6251f40: 16/16 Node tests, all 29 HTTP 200 routes, actual Chrome demo/playback/A/B/WAV and cross-tool audio retention, 320/390/768 viewport overflow, five analysis workspaces, no page errors or external network requests observed. Run 47750845437 passed.
-- MP3 encoder candidate: separately served unmodified lamejs 1.2.1, LGPL-3.0; pinned integrity, source archive and license texts bundled; no external runtime service. Actual MP3 decode/quality and full legal compliance review remain release gates. Export format, depth, bitrate, rate, channels and filename are implemented as preview controls.
+## Gate matrix
+| Scope | Automated evidence | Remaining release evidence |
+|---|---|---|
+| Local decode, DSP, export | Node fixtures, Chrome WAV and MP3 decode, real 54-preset output, sample-peak limiter and budget estimates | Representative music listening, WSOLA/pitch/reverb quality, actual peak memory, real device stress/long file tests |
+| Vocal correction | Note-specific offline PSOLA fixture, worker WAV export, synthetic live AudioWorklet control probe | Human vocal evaluation, actual mic permissions/feedback/round-trip latency and device quality; live prototype differs from offline algorithm |
+| Visualization | 16 templates × 3 ratios static, real Full HD video metadata | All template video export combinations, content/timing/audio-video sync and browser/device recording compatibility |
+| Local state and privacy | Project migration fixtures, backup restore, CAS conflict, batch retry, offline reload; no external requests observed in Chrome | Real simultaneous tabs, adversarial quota/migration/large-file cases, Safari/mobile storage behavior |
+| Metadata | ID3 editing and original MPEG preservation; optional known tag/cover transfer on re-encode | Broader file corpus; unsupported formats/flags deliberately rejected |
+| Routes and interaction | 29 HTTP 200 routes, static link audit, Chrome 320/390/768/1024/1440 viewport overflow checks | Six real environments and accessibility/user-task review; viewport emulation is not device certification |
+| SEO | 537 country rows, 204 proposed targets, 23 tool route mapping, static noindex audit | Live US/UK SERP intent and independent follower business gate; production canonical/sitemap/indexing approval |
+| Monetization and launch | Preview contains no ad SDK, backend or paid runtime API | Domain/contact email, authorized privacy/CMP and ad origin, actual Cloudflare production verification, business GO |
 
-- PR #2 (22389bf): 20 Node tests including 60/90/120/180 BPM fixtures; Chrome target BPM ratio/state and previous smoke tests passed. Actual music accuracy and cross-browser evidence remain pending.
-- Project library candidate: v2 IndexedDB transactional catalog, v1 migration with original legacy record retained, explicit recipe/audio saves, quota errors, CAS conflict copies, deletion and backup. Portable backup import, adversarial migration and quota simulation, actual two-tab UI and multi-device tests remain gates. No production approval.
+## Preview engineering limits
+Input file 32 MiB; decoded PCM estimate 96 MB; conservative estimated render/export budgets 128 MiB mobile / 384 MiB desktop, not measured browser RSS. Batch 9 sources × 3 versions with 48 MiB retained outputs; sequential jobs, session-only. Local projects capped at 30 and 256 MiB. Vocal correction mono ≤30 s; video ≤60 s and 48 MiB. Limits are intentionally conservative and require real-device validation. No background audio/video processing or paid cloud service. MP3 uses pinned, locally served lamejs 1.2.1 with source/license materials; full distribution and patent/legal review still required.
 
-- Batch workbench candidate: frozen per-job file/recipe/format settings; 9 sources × up to 3 variants, sequential decode/render/encode, waiting/running/done/failed/cancelled, pause-after-current, cancel, isolated retry, per-file save/release, ZIP and JSON report. Retained outputs capped at 48 MiB (not total browser peak memory). Queue is session-only; no background processing. Browser test targets 3×2, MP3 ZIP and damaged input; unit tests cover cancellation, pause and budget retry. Real-device peak memory remains unverified.
+Monthly GitHub Actions rechecks the same gates, stores evidence and reports failures without automatically publishing or buying anything. Production must not be marked GO merely because CI passes.
