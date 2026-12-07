@@ -1,7 +1,7 @@
 name: Extended preview evidence
 on:
   pull_request:
-    paths: ['src/**', 'scripts/media-matrix.mjs', 'scripts/environment-matrix.mjs', 'scripts/input-matrix.mjs', 'scripts/stress-check.mjs', '.github/workflows/extended-qa.yml']
+    paths: ['src/**', 'scripts/media-matrix.mjs', 'scripts/environment-matrix.mjs', 'scripts/input-matrix.mjs', 'scripts/project-store-check.mjs', 'scripts/stress-check.mjs', '.github/workflows/extended-qa.yml']
   workflow_dispatch:
   schedule:
     - cron: '38 3 1 * *'
@@ -83,8 +83,28 @@ jobs:
           path: qa-stress/
           retention-days: 14
 
+  project-store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
+      - name: Two-tab IndexedDB revision and conflict transaction tests
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/project-store-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: project-store-transaction-evidence
+          path: qa-project-store/
+          if-no-files-found: warn
+          retention-days: 14
+
   monthly-report:
-    needs: [media, environments, stress]
+    needs: [media, environments, stress, project-store]
     if: always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure')
     runs-on: ubuntu-latest
     permissions:
