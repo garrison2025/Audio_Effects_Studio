@@ -43,7 +43,8 @@ jobs:
       - run: npm ci && npm run build
       - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
       - if: matrix.engine != 'chromium'
-        run: "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
+        run: |
+          "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps ${{ matrix.engine }}
       - name: Actual browser engine probes
         env:
           BROWSER_ENGINE: ${{ matrix.engine }}
