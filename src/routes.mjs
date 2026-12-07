@@ -1,0 +1,714 @@
+export const routes=[
+  {
+    "url": "/",
+    "slug": "slowed-reverb",
+    "h1": "Slowed & Reverb Generator",
+    "group": "Remix",
+    "primary": "slowed and reverb",
+    "description": "Slow down a track, soften the pitch and add a spacious reverb tail. Adjust speed and wet/dry mix or use an original preset.",
+    "title": "Slowed and Reverb Generator – Audio Effects Studio",
+    "guide": "Choose linked pitch for the classic lower-pitched slowed sound. Preserve pitch is an experimental alternative. Keep the reverb tail if you want the last note to decay naturally.",
+    "question": "Why does the track sound lower?",
+    "answer": "Linked speed changes both pitch and duration. At 0.87×, playback takes about 15% longer before the reverb tail.",
+    "related": [
+      "/nightcore/",
+      "/reverb/",
+      "/tempo-changer/",
+      "/audio-equalizer/",
+      "/8d-audio/",
+      "/music-visualizer/"
+    ],
+    "proposedTerms": [
+      "slowed and reverb",
+      "slowed reverb",
+      "slow and reverb",
+      "slow reverb",
+      "slowed and reverb generator",
+      "slow and reverb generator",
+      "slowed reverb generator",
+      "slow reverb generator",
+      "slowed reverb maker",
+      "make song slowed reverb",
+      "music slowed reverb maker",
+      "make slow and reverb",
+      "slow and reverb converter",
+      "slow plus reverb",
+      "slow reverb maker",
+      "slowed and reverb converter",
+      "slowed plus reverb",
+      "slower and reverb",
+      "reverb slow",
+      "reverb slowed",
+      "slowed and reverb generator online",
+      "slowed and reverb online",
+      "online slowed reverb generator",
+      "slow and reverb online",
+      "slow reverb generator online",
+      "slowed reverb generator online",
+      "free slowed and reverb generator",
+      "music slowed and reverb maker",
+      "music slowed reverb",
+      "slow reverb online",
+      "slower and reverb generator",
+      "audio slowed and reverb maker"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/nightcore/",
+    "slug": "nightcore",
+    "h1": "Nightcore Maker",
+    "group": "Remix",
+    "primary": "nightcore maker",
+    "description": "Create an upbeat, higher-pitched version of a local song with faster playback and optional brightness.",
+    "title": "Nightcore Maker – Audio Effects Studio",
+    "guide": "Start at 1.25× for the classic Nightcore effect. An independent pitch adjustment uses experimental time stretching rather than merely changing playback rate.",
+    "question": "How is this different from sped up audio?",
+    "answer": "Nightcore usually raises pitch along with speed; sped up audio can preserve the original pitch.",
+    "related": [
+      "/",
+      "/sped-up-audio/",
+      "/pitch-changer/",
+      "/tempo-changer/",
+      "/music-visualizer/"
+    ],
+    "proposedTerms": [
+      "nightcore maker",
+      "nightcore generator",
+      "nightcore creator",
+      "mp3 to nightcore",
+      "nightcore converter"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/tempo-changer/",
+    "slug": "tempo-changer",
+    "h1": "BPM & Tempo Changer",
+    "group": "Remix",
+    "primary": "bpm changer",
+    "description": "Change the tempo of an audio file by speed ratio or source and target BPM.",
+    "title": "BPM & Tempo Changer – Audio Effects Studio",
+    "guide": "A target of 90 BPM from 120 BPM means 0.75×. Preserve-pitch mode uses experimental waveform overlap alignment; check music for artifacts.",
+    "question": "Can I change the tempo without changing pitch?",
+    "answer": "Select preserve pitch. Check the rendered result before exporting; complex tracks can reveal time-stretch artifacts.",
+    "related": [
+      "/bpm-key-finder/",
+      "/pitch-changer/",
+      "/sped-up-audio/",
+      "/",
+      "/audio-trimmer/"
+    ],
+    "proposedTerms": [
+      "bpm changer",
+      "audio speed changer",
+      "change the tempo",
+      "bpm changer for mp3",
+      "change bpm of mp3",
+      "mp3 slowed",
+      "tempo adjuster",
+      "change tempo of song",
+      "increase song tempo",
+      "change song tempo",
+      "change tempo of audio",
+      "slowed down audio",
+      "change audio tempo"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/waveform-image/",
+    "slug": "waveform-image",
+    "h1": "Audio Waveform Image Generator",
+    "group": "Analyze",
+    "primary": "waveform image",
+    "description": "Turn your audio into a static amplitude waveform image, with editable colors and dimensions.",
+    "title": "Audio Waveform Image Generator – Audio Effects Studio",
+    "guide": "Peak envelopes capture transients. Choose RMS for average energy; SVG and PNG contain the drawn waveform, not embedded sound.",
+    "question": "Does the picture contain my audio file?",
+    "answer": "No. The image contains amplitude geometry, not playable PCM.",
+    "related": [
+      "/spectrogram/",
+      "/music-visualizer/",
+      "/audio-trimmer/",
+      "/bpm-key-finder/"
+    ],
+    "proposedTerms": [
+      "waveform image",
+      "waveform picture",
+      "waveform png",
+      "audio to waveform"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/bpm-key-finder/",
+    "slug": "bpm-key-finder",
+    "h1": "BPM & Key Finder for Audio Files",
+    "group": "Analyze",
+    "primary": "bpm detector mp3",
+    "description": "Estimate the tempo and musical key from the actual file, rather than searching a song catalog.",
+    "title": "BPM & Key Finder for Audio Files – Audio Effects Studio",
+    "guide": "Rhythm autocorrelation and chroma matching are estimates. Half/double pulse interpretations and ambiguous chords can produce different answers.",
+    "question": "Can I find BPM from a song title?",
+    "answer": "No. Select a local audio file; low-confidence results should be verified by listening.",
+    "related": [
+      "/tempo-changer/",
+      "/pitch-changer/",
+      "/432hz-converter/",
+      "/spectrogram/"
+    ],
+    "proposedTerms": [
+      "bpm detector mp3",
+      "mp3 bpm detector",
+      "bpm calculator mp3"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/reverse-audio/",
+    "slug": "reverse-audio",
+    "h1": "Reverse Audio",
+    "group": "Edit",
+    "primary": "reverse audio",
+    "description": "Play a sound backwards, reverse a selected section or experiment with an original recording.",
+    "title": "Reverse Audio – Audio Effects Studio",
+    "guide": "Reverse sample order without swapping channels. Reversing twice restores PCM if no other effect or encoding was applied.",
+    "question": "Does reversing change pitch?",
+    "answer": "Reordering samples does not itself change pitch.",
+    "related": [
+      "/audio-trimmer/",
+      "/audio-distortion/",
+      "/pitch-changer/",
+      "/reverb/"
+    ],
+    "proposedTerms": [
+      "reverse audio",
+      "audio in reverse",
+      "reverse sound",
+      "audio reversed",
+      "audio reverser",
+      "reverse voice",
+      "online sound reverser",
+      "reverse audio online",
+      "audio reverse",
+      "mp3 reverser",
+      "song reverser",
+      "voice reversed",
+      "reverse mp3",
+      "speech reverse",
+      "audio reverser online",
+      "sound reverser",
+      "reverse the song",
+      "backwards sound player",
+      "play sound backwards",
+      "reversing music",
+      "music reverser",
+      "reverse audio file",
+      "play a song backwards",
+      "play song in reverse"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/audio-equalizer/",
+    "slug": "audio-equalizer",
+    "h1": "Online Audio Equalizer",
+    "group": "Effects",
+    "primary": "equalizer online",
+    "description": "Shape the frequency balance of a file with a ten-band EQ and adjustable gain.",
+    "title": "Online Audio Equalizer – Audio Effects Studio",
+    "guide": "Start with small changes around 2–3 dB. Cutting a muddy band can be more transparent than raising every other band.",
+    "question": "Is this a system-wide equalizer?",
+    "answer": "No. It changes the audio you import and export, not the sound from other apps.",
+    "related": [
+      "/bass-booster/",
+      "/volume-changer/",
+      "/spectrogram/",
+      "/reverb/"
+    ],
+    "proposedTerms": [
+      "equalizer online",
+      "online equalizer",
+      "parametric equalizer",
+      "online eq",
+      "online equalizer audio",
+      "sound equalizer online",
+      "mp3 equalizer",
+      "audio equalizer online",
+      "song equalizer",
+      "eq audio online",
+      "equalizer web",
+      "mp3 eq",
+      "online audio equalizer",
+      "equalizer mp3",
+      "mp3 equaliser",
+      "music equalizer online",
+      "eq mp3",
+      "equalizer audio online"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/reverb/",
+    "slug": "reverb",
+    "h1": "Reverb Adder",
+    "group": "Effects",
+    "primary": "reverb adder",
+    "description": "Add synthetic room, hall or plate-style ambience with adjustable decay and wet/dry mix.",
+    "title": "Reverb Adder – Audio Effects Studio",
+    "guide": "Pre-delay separates the dry attack from the diffuse reflections. More damping softens the high-frequency tail. Synthetic IRs are not recordings of real venues.",
+    "question": "Can I add reverb without losing the original?",
+    "answer": "Yes. The original is retained in memory; download a separate processed copy.",
+    "related": [
+      "/",
+      "/audio-equalizer/",
+      "/vocal-tuner/",
+      "/3d-audio/"
+    ],
+    "proposedTerms": [
+      "reverb adder",
+      "make audio sound like concert",
+      "reverb audio",
+      "add reverb to audio",
+      "reverb mp3",
+      "audio reverb adder",
+      "vocal reverb",
+      "add reverb",
+      "audio reverb",
+      "reverb audio online",
+      "add reverb to mp3",
+      "reverb effects",
+      "reverb online",
+      "reverb audio effect",
+      "reverb generator",
+      "reverb maker",
+      "mp3 reverb",
+      "reverb converter",
+      "reverb in audio",
+      "add reverb mp3",
+      "reverb adder to audio"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/spectrogram/",
+    "slug": "spectrogram",
+    "h1": "Audio Spectrogram Generator",
+    "group": "Analyze",
+    "primary": "audio to spectrogram",
+    "description": "Inspect frequency energy over time using a local short-time Fourier transform.",
+    "title": "Audio Spectrogram Generator – Audio Effects Studio",
+    "guide": "Larger FFT windows improve frequency resolution but reduce time resolution. The displayed relative dB scale is not calibrated SPL.",
+    "question": "How does this differ from a waveform?",
+    "answer": "A waveform shows amplitude versus time; a spectrogram shows the energy of frequency bands versus time.",
+    "related": [
+      "/waveform-image/",
+      "/audio-equalizer/",
+      "/bpm-key-finder/",
+      "/music-visualizer/"
+    ],
+    "proposedTerms": [
+      "audio to spectrogram",
+      "mp3 to spectrogram",
+      "spectrogram image",
+      "mp3 spectrogram"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/8d-audio/",
+    "slug": "8d-audio",
+    "h1": "8D Audio Converter",
+    "group": "Effects",
+    "primary": "8d audio converter",
+    "description": "Create a moving stereo effect with cyclic panning and adjustable orbit depth.",
+    "title": "8D Audio Converter – Audio Effects Studio",
+    "guide": "Listen on stereo headphones at a comfortable level. This is a stereo effect, not an eight-dimensional or multichannel audio format.",
+    "question": "Why use headphones?",
+    "answer": "The moving left/right balance is easier to hear with separated stereo channels.",
+    "related": [
+      "/3d-audio/",
+      "/audio-panner/",
+      "/reverb/",
+      "/stereo-to-mono/"
+    ],
+    "proposedTerms": [
+      "8d audio converter",
+      "8d converter",
+      "8d audio converter online"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/bass-booster/",
+    "slug": "bass-booster",
+    "h1": "Audio Bass Booster",
+    "group": "Effects",
+    "primary": "bass boost audio",
+    "description": "Increase low-frequency energy using an adjustable low-shelf filter.",
+    "title": "Audio Bass Booster – Audio Effects Studio",
+    "guide": "Choose a shelf frequency and increase slowly. Keep headroom; boosting a loud track can create clipping.",
+    "question": "Will this improve every recording?",
+    "answer": "No. A low-frequency boost cannot recreate frequencies missing from a recording and can emphasize noise.",
+    "related": [
+      "/audio-equalizer/",
+      "/volume-changer/",
+      "/audio-distortion/",
+      "/spectrogram/"
+    ],
+    "proposedTerms": [
+      "bass boost audio",
+      "bass booster online",
+      "bass boost audio online",
+      "bass boost sound",
+      "bass boosted sound",
+      "bass booster web",
+      "bass boost converter",
+      "bass boost online free",
+      "free bass booster online",
+      "bass booster audio",
+      "online bass boosted",
+      "add bass",
+      "audio bass boost",
+      "bass booster generator"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/vocal-tuner/",
+    "slug": "vocal-tuner",
+    "h1": "Free Online Vocal Pitch Tuner",
+    "group": "Effects",
+    "primary": "tune vocals free",
+    "description": "Inspect monophonic vocal pitch and estimate deviations from a musical scale. Experimental correction is not production-ready.",
+    "title": "Free Online Vocal Pitch Tuner – Audio Effects Studio",
+    "guide": "Use an isolated voice, not a full mix. Polyphony, breaths and noise make fundamental-frequency estimates unreliable.",
+    "question": "Does it separate vocals from music?",
+    "answer": "No. The preview analyzes isolated monophonic audio. Professional correction and real-time monitoring remain release blockers.",
+    "related": [
+      "/pitch-changer/",
+      "/bpm-key-finder/",
+      "/reverb/",
+      "/audio-equalizer/"
+    ],
+    "proposedTerms": [
+      "tune vocals free"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/music-visualizer/",
+    "slug": "music-visualizer",
+    "h1": "Online Music Visualizer",
+    "group": "Analyze",
+    "primary": "audio visualizer online",
+    "description": "Draw audio-reactive graphics using your own local music and export an image or a supported recorded video.",
+    "title": "Online Music Visualizer – Audio Effects Studio",
+    "guide": "Pick a template, set the aspect ratio and colors, then play the track. Video encoding depends on your browser and may take the duration of the song.",
+    "question": "Is MP4 always available?",
+    "answer": "No. The recording format is selected from the browser's reported and actual capabilities.",
+    "related": [
+      "/waveform-image/",
+      "/spectrogram/",
+      "/",
+      "/nightcore/"
+    ],
+    "proposedTerms": [
+      "audio visualizer online"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/audio-metadata-editor/",
+    "slug": "audio-metadata-editor",
+    "h1": "MP3 Metadata Editor",
+    "group": "Edit",
+    "primary": "mp3 metadata editor",
+    "description": "Edit common MP3 tags locally without re-encoding MPEG audio frames.",
+    "title": "MP3 Metadata Editor – Audio Effects Studio",
+    "guide": "The preview writes an ID3v2.3 tag with common fields and optional new artwork; other old ID3v2 frames are not preserved yet. Save a separate copy.",
+    "question": "Does this change the sound?",
+    "answer": "The writer preserves the bytes after the old ID3v2 tag; the encoded audio is not re-encoded.",
+    "related": [
+      "/audio-trimmer/",
+      "/waveform-image/",
+      "/bpm-key-finder/"
+    ],
+    "proposedTerms": [
+      "mp3 metadata editor",
+      "mp3 tagger",
+      "edit mp3 metadata",
+      "tag mp3s",
+      "metadata editor mp3",
+      "audio metadata editor"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/volume-changer/",
+    "slug": "volume-changer",
+    "h1": "Audio Volume Changer",
+    "group": "Effects",
+    "primary": "volume changer",
+    "description": "Change an audio file's gain or normalize its sample peak.",
+    "title": "Audio Volume Changer – Audio Effects Studio",
+    "guide": "+6 dB is about twice the amplitude. Peak normalization differs from perceived-loudness normalization. Watch the peak indicator.",
+    "question": "Can it boost my device speakers?",
+    "answer": "No. The output is a changed audio file, not a system volume setting.",
+    "related": [
+      "/bass-booster/",
+      "/audio-equalizer/",
+      "/audio-distortion/",
+      "/audio-trimmer/"
+    ],
+    "proposedTerms": [
+      "volume changer",
+      "mp3 volume booster",
+      "change volume",
+      "ogg volume booster",
+      "audio volume changer",
+      "change audio volume",
+      "lower sound volume",
+      "make audio file louder",
+      "adjust volume mp3",
+      "audio editor volume",
+      "ogg volume changer"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/3d-audio/",
+    "slug": "3d-audio",
+    "h1": "3D Audio Effect",
+    "group": "Effects",
+    "primary": "3d audio effect",
+    "description": "Adjust stereo width and synthetic early reflections for a fixed spatial effect.",
+    "title": "3D Audio Effect – Audio Effects Studio",
+    "guide": "Mid-side width changes the balance of shared and difference signals. Check mono compatibility. This is not Dolby Atmos or surround encoding.",
+    "question": "What is the difference from 8D?",
+    "answer": "3D uses fixed width and reflections; 8D moves the sound over time.",
+    "related": [
+      "/8d-audio/",
+      "/audio-panner/",
+      "/stereo-to-mono/",
+      "/reverb/"
+    ],
+    "proposedTerms": [
+      "3d audio effect",
+      "3d effect audio",
+      "3d audio converter",
+      "3d sound converter"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/pitch-changer/",
+    "slug": "pitch-changer",
+    "h1": "Audio Pitch Changer",
+    "group": "Remix",
+    "primary": "semitone changer",
+    "description": "Shift pitch by semitones and cents. Independent mode attempts to maintain duration.",
+    "title": "Audio Pitch Changer – Audio Effects Studio",
+    "guide": "Twelve semitones correspond to an octave. Time stretching is experimental and must be auditioned; linked resampling changes duration.",
+    "question": "Does shifting pitch preserve timing?",
+    "answer": "Independent mode attempts to keep duration. Linked mode does not.",
+    "related": [
+      "/vocal-tuner/",
+      "/tempo-changer/",
+      "/432hz-converter/",
+      "/nightcore/"
+    ],
+    "proposedTerms": [
+      "semitone changer"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/sped-up-audio/",
+    "slug": "sped-up-audio",
+    "h1": "Sped Up Audio Maker",
+    "group": "Remix",
+    "primary": "sped up maker",
+    "description": "Accelerate music with optional experimental pitch preservation.",
+    "title": "Sped Up Audio Maker – Audio Effects Studio",
+    "guide": "For an unchanged pitch choose preserve pitch. For a brighter, higher voice use linked speed or the Nightcore tool.",
+    "question": "What does 1.5× mean?",
+    "answer": "A 60-second input becomes approximately 40 seconds, before any added effect tail.",
+    "related": [
+      "/nightcore/",
+      "/tempo-changer/",
+      "/pitch-changer/",
+      "/"
+    ],
+    "proposedTerms": [
+      "sped up maker",
+      "sped up song maker",
+      "sped up songs maker"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/432hz-converter/",
+    "slug": "432hz-converter",
+    "h1": "440 Hz to 432 Hz Converter",
+    "group": "Remix",
+    "primary": "432hz converter",
+    "description": "Retune a file using an explicitly chosen source and target reference frequency.",
+    "title": "440 Hz to 432 Hz Converter – Audio Effects Studio",
+    "guide": "If the input is tuned to A440, the ratio 432/440 is approximately −31.77 cents. This is a tuning choice, not a health claim.",
+    "question": "Can it detect the original reference tuning?",
+    "answer": "No. Supply the reference frequency you intend to convert from.",
+    "related": [
+      "/pitch-changer/",
+      "/bpm-key-finder/",
+      "/tempo-changer/"
+    ],
+    "proposedTerms": [
+      "432hz converter",
+      "432 converter"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/stereo-to-mono/",
+    "slug": "stereo-to-mono",
+    "h1": "Stereo to Mono & Audio Channel Converter",
+    "group": "Edit",
+    "primary": "stereo to mono converter",
+    "description": "Average stereo channels, select the left or right channel, or duplicate mono to stereo.",
+    "title": "Stereo to Mono & Audio Channel Converter – Audio Effects Studio",
+    "guide": "Opposite-phase sounds can cancel when averaged. Duplicating mono to stereo creates identical channels, not genuine spatial information.",
+    "question": "Will mono to stereo create surround?",
+    "answer": "No. Both channels contain the same signal.",
+    "related": [
+      "/audio-panner/",
+      "/3d-audio/",
+      "/8d-audio/",
+      "/volume-changer/"
+    ],
+    "proposedTerms": [
+      "stereo to mono converter",
+      "audio to stereo",
+      "mp3 stereo to mono",
+      "audio channel converter",
+      "mono to stereo",
+      "convert stereo audio to mono"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/audio-panner/",
+    "slug": "audio-panner",
+    "h1": "Audio Panner",
+    "group": "Effects",
+    "primary": "audio pan",
+    "description": "Move an audio file's stereo position or apply cyclic panning.",
+    "title": "Audio Panner – Audio Effects Studio",
+    "guide": "Choose a static position or orbit period and depth. Listen in stereo; extreme settings can change the apparent level.",
+    "question": "Does it change pitch?",
+    "answer": "No. It changes channel balance rather than playback frequency.",
+    "related": [
+      "/8d-audio/",
+      "/3d-audio/",
+      "/stereo-to-mono/",
+      "/audio-equalizer/"
+    ],
+    "proposedTerms": [
+      "audio pan",
+      "audio panning",
+      "audio panner"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/audio-trimmer/",
+    "slug": "audio-trimmer",
+    "h1": "Audio Trimmer",
+    "group": "Edit",
+    "primary": "wav trimmer",
+    "description": "Trim a precise region of a local audio file and optionally fade its edges.",
+    "title": "Audio Trimmer – Audio Effects Studio",
+    "guide": "Select start/end times on the source timeline. Short fades reduce abrupt clicks. WAV export is separate from the original file.",
+    "question": "Can I remove the selected region instead?",
+    "answer": "Yes, choose remove selection; retain a nonempty part of the original.",
+    "related": [
+      "/reverse-audio/",
+      "/waveform-image/",
+      "/volume-changer/",
+      "/audio-metadata-editor/"
+    ],
+    "proposedTerms": [
+      "wav trimmer",
+      "audio trim",
+      "mp3 shortener",
+      "ogg trimmer",
+      "cut track online",
+      "mp3 cutter online tool",
+      "crop ogg file"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  },
+  {
+    "url": "/audio-distortion/",
+    "slug": "audio-distortion",
+    "h1": "Audio Distortion Effects",
+    "group": "Effects",
+    "primary": "sound distorter",
+    "description": "Add soft saturation, digital bit crushing or a low-fidelity sound effect.",
+    "title": "Audio Distortion Effects – Audio Effects Studio",
+    "guide": "Drive increases nonlinear processing; bit depth and sample hold create quantization artifacts. Compare with the original at a comfortable level.",
+    "question": "Will distortion repair damaged audio?",
+    "answer": "No. This is a creative effect that intentionally changes the signal.",
+    "related": [
+      "/audio-equalizer/",
+      "/bass-booster/",
+      "/volume-changer/",
+      "/reverse-audio/"
+    ],
+    "proposedTerms": [
+      "sound distorter",
+      "audio distorter",
+      "low quality audio maker"
+    ],
+    "status": "PREVIEW_NO_INDEX"
+  }
+];
+export const supports = [
+  {
+    "url": "/tools/",
+    "h1": "Free Audio Tools",
+    "title": "Free Audio Tools – Audio Effects Studio",
+    "description": "Browse the 23 proposed local audio workspaces. Preview tools are not production-certified."
+  },
+  {
+    "url": "/about/",
+    "h1": "About Audio Effects Studio",
+    "title": "About Audio Effects Studio – Audio Effects Studio",
+    "description": "An independent browser-local audio processing project. No account or cloud upload is required in this preview."
+  },
+  {
+    "url": "/contact/",
+    "h1": "Contact",
+    "title": "Contact – Audio Effects Studio",
+    "description": "The official contact email is not yet configured. This is a development preview."
+  },
+  {
+    "url": "/privacy/",
+    "h1": "Privacy Policy",
+    "title": "Privacy Policy – Audio Effects Studio",
+    "description": "This preview processes files in browser memory. Local project saving is optional. No advertising, analytics or third-party scripts are installed. Removing browser site data deletes local settings and saved projects."
+  },
+  {
+    "url": "/terms/",
+    "h1": "Terms of Use",
+    "title": "Terms of Use – Audio Effects Studio",
+    "description": "Use files you own or have permission to process. This preview is experimental and does not guarantee output quality, compatibility or availability. Keep a copy of your original."
+  },
+  {
+    "url": "/copyright/",
+    "h1": "Copyright Policy",
+    "title": "Copyright Policy – Audio Effects Studio",
+    "description": "This workspace does not host a song catalog, public user uploads or music downloads. Users are responsible for rights in their input and output. A verified copyright contact is required before public launch."
+  }
+];
