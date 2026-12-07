@@ -18,3 +18,7 @@ This is an engineering/preview register, not permission to publish. The original
 ## UI design choices
 
 Retain Studio 3 compact timeline and original design language; improve information density and color contrast, 44px mobile primary actions, visible keyboard focus, reduced motion, light/dark consistency, semantic groups, live region and range value descriptions. Automated axe scans and screenshots are not visual or screen-reader certification. No design claims beyond evidence. Production gate remains PENDING / NO GO.
+
+## Distinct-origin advertising boundary lab (not deployed)
+
+`lab/editor-protocol.mjs` accepts only v1 NAVIGATE_TOOL with exact parent origin and source and allowlisted slug, rejecting all extra fields. `scripts/isolation-check.mjs` hosts the existing built editor and public and unapproved shells on three local origins, enforces exact frame-ancestors/Host and editor CSP, and probes cross-origin DOM/storage/CORS, malicious messages, retained local project, same-editor navigation, actual download and no private data crossing. This is a synthetic same-site localhost proof; its bridge is not injected in the public preview or production build. The user must approve the actual internal-origin deployment once a domain exists. Production DNS/TLS, same-registered-domain browser partition/PWA/mic, CMP/ad policies, malicious overlay and real ads remain unverified; continue no ads/no analytics. Do not use a same-origin script as an isolation substitute.
