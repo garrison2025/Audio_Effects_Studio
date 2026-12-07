@@ -1,0 +1,23 @@
+import {size,pcm,resample} from './dsp.mjs';
+import {visual,visualSize} from './visual.mjs';
+import {muxWebM} from './webm.mjs';
+const FPS=30,MAX=48*1024*1024,abort=signal=>{if(signal?.aborted)throw Error('Video cancelled');};
+export async function offlineVideoSupport(width,height,channels=1){
+ if(typeof VideoEncoder==='undefined'||typeof AudioEncoder==='undefined'||typeof VideoFrame==='undefined'||typeof AudioData==='undefined')return null;
+ try{let audio={codec:'opus',sampleRate:48000,numberOfChannels:channels,bitrate:128000};if(!(await AudioEncoder.isConfigSupported(audio)).supported)return null;for(const codec of ['vp8','vp09.00.40.08']){let video={codec,width,height,bitrate:Math.min(5000000,width*height*2.4),framerate:FPS,latencyMode:'quality',hardwareAcceleration:'no-preference'};if((await VideoEncoder.isConfigSupported(video)).supported)return {video,audio,codec:codec==='vp8'?'vp8':'vp9'};}}catch{}return null;
+}
+export async function encodeOfflineVideo(canvas,source,opt,config,signal,onProgress=()=>{}){
+ const duration=size(source)/source.sampleRate;if(duration<=0||duration>60)throw Error('Video length must be between 0 and 60 seconds');
+ const [w,h]=visualSize(opt.aspect,opt.quality);canvas.width=w;canvas.height=h;let a=source.sampleRate===48000?source:pcm(48000,resample(source,source.sampleRate/48000).channels),channels=a.channels.length,frames=Math.ceil(duration*FPS),video=[],audio=[],opusHead,used=0,failure=null,v,au;
+ function packet(chunk,list,metadata){const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);used+=data.length;if(used>MAX){failure=Error('Video exceeds 48 MiB. Trim audio or choose 720p.');return;}list.push({timestamp:chunk.timestamp,duration:chunk.duration,key:chunk.type==='key',data});if(metadata?.decoderConfig?.description&&list===audio)opusHead=new Uint8Array(metadata.decoderConfig.description);}
+ const check=()=>{abort(signal);if(failure)throw failure;};
+ try{v=new VideoEncoder({output:(c,m)=>packet(c,video,m),error:e=>{failure=e;}});au=new AudioEncoder({output:(c,m)=>packet(c,audio,m),error:e=>{failure=e;}});v.configure(config.video);au.configure(config.audio);
+ // Exact source time, never a wall-clock recording or requestAnimationFrame.
+ for(let i=0;i<frames;i++){check();let t=i/FPS;visual(canvas,source,t,opt.style,opt);let ts=Math.round(t*1e6),end=Math.round(Math.min(duration,(i+1)/FPS)*1e6),f=new VideoFrame(canvas,{timestamp:ts,duration:Math.max(1,end-ts)});try{v.encode(f,{keyFrame:i%FPS===0});}finally{f.close();}if(i%8===7||v.encodeQueueSize>8){await v.flush();check();onProgress((i+1)/frames*.8);await new Promise(r=>setTimeout(r,0));}}
+ await v.flush();check();
+ // Audio chunks are timestamped from the exact PCM frame number. 20ms packets
+ // allow a bounded encoder queue and consistent priming/padding behavior.
+ for(let i=0;i<size(a);i+=960){check();let n=Math.min(960,size(a)-i),data=new Float32Array(n*channels);for(let ch=0;ch<channels;ch++)data.set(a.channels[ch].subarray(i,i+n),ch*n);let sample=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:channels,timestamp:Math.round(i/48000*1e6),data});try{au.encode(sample);}finally{sample.close();}if(au.encodeQueueSize>16){await au.flush();check();await new Promise(r=>setTimeout(r,0));}}
+ await au.flush();check();if(!opusHead)throw Error('Encoder did not provide Opus configuration');let result=muxWebM({video,audio,width:w,height:h,durationMs:duration*1000,fps:FPS,channels,opusHead,codec:config.codec});onProgress(1);return new Blob([result],{type:'video/webm'});
+ }finally{try{if(v?.state!=='closed')v?.close();}catch{}try{if(au?.state!=='closed')au?.close();}catch{}}
+}
