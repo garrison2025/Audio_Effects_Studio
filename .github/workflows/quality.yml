@@ -22,6 +22,16 @@ jobs:
         run: find src scripts tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - run: npm run check
       - run: npm audit --omit=dev --audit-level=high
+      - name: Install isolated browser test dependency
+        run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
+      - name: Browser interactions and screenshots (Chrome)
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/browser-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: qa-browser/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: preview-dist

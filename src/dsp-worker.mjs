@@ -1,0 +1,2 @@
+import {pitchTempo} from './dsp.mjs';
+self.onmessage=e=>{try{let {audio,rate,mode,semitones}=e.data,a=pitchTempo(audio,rate,mode,semitones);self.postMessage({audio:a},a.channels.map(c=>c.buffer));}catch(error){self.postMessage({error:String(error.message||error)});}};
