@@ -32,3 +32,6 @@ First extended run 47770301741: Chrome 7/7, Firefox and WebKit 6/7, real-time Fu
 
 ## Long-file resource candidate
 PR #7 main 1f87d47, run 47772410928 passed; extended run 47772141031 passed 48/48 short Full HD videos and 21/21 browser engine probes. This change counts retained editor/queue/download resources with shared buffer deduplication, adds pre-decode and video memory estimates, bounds frame queues, and emits WebM via Blob parts instead of repeated whole-file copies. Long fixture candidate: 160s stereo WAV, mobile-emulated refusal/recovery, five 10s replacement/exports, extreme tempo/cancellation, 30s Full HD and 60s 720p stereo video, cancellation/recovery. Linux browser process-tree RSS is sampled, not exact physical device peak memory; results pending CI. Current 32 MiB input/60s video caps unchanged, 5/15 minute targets remain unapproved.
+
+## V1.3 missing workflow implementation
+Custom preset JSON storage/import/export (strict schema, no file-specific selection nodes), editable parametric EQ with actual Biquad response plot and filter types, and original-file batch BPM/key analysis in a cancellable worker with per-file CSV and Camelot neighbors. Automated evidence pending. No change to production gate.
