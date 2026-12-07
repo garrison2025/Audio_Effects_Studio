@@ -49,3 +49,5 @@
 .eq-response{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}.batch-analysis{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:9px}.analysis-file{display:grid;gap:5px;min-width:0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.analysis-file label{font-size:11px}.analysis-file input{max-width:100%}
 
 .beat-grid{width:100%;height:auto;display:block;border-radius:8px}.result canvas{max-width:100%}
+
+#long-wav-panel[hidden]{display:none}#long-wav-info{overflow-wrap:anywhere;line-height:1.5}#long-wav-panel input[type=file]{max-width:100%}
