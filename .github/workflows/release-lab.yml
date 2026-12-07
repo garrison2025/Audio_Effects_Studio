@@ -35,3 +35,26 @@ jobs:
             qa-isolation/
             qa-performance/
           retention-days: 14
+
+  monthly-report:
+    needs: [lab]
+    if: always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Report failed monthly checks without auto-deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Monthly preview release lab failed'
+          number=$(gh issue list --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "Monthly preview release lab failed") | .number' | head -n 1)
+          body="Scheduled preview checks failed: $RUN_URL. Review logs and artifacts. No automatic dependency changes or production deployment performed."
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
