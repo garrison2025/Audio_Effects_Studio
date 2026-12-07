@@ -1,0 +1,3 @@
+# Third-party code
+
+The browser MP3 encoder is unmodified **lamejs 1.2.1** (LGPL-3.0) by Alex Zhukov and LAME contributors. npm tarball integrity is pinned in package-lock.json. It is a standalone replaceable script loaded in a worker, not merged into application code. The build serves the corresponding package source and license texts at `/vendor/lamejs-source.tgz`; upstream source and build instructions: https://github.com/zhuker/lamejs. LGPL rights are not restricted. `use-strict` 1.0.1 is ISC (transitive package). Browser QA uses Playwright only in an isolated CI environment. No copyrighted music fixtures. Commercial deployment remains blocked pending license review, codec tests and other V1.3 gates.
