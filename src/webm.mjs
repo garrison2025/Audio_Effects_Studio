@@ -17,9 +17,10 @@ export function muxWebM({video,audio,width,height,durationMs,fps=30,channels=1,o
  // priming. Matroska subtracts CodecDelay when decoding. Shift the audio
  // container timestamp by the delay, preserving the intended PCM time origin.
  const offset=delay/1e6,events=[...video.map(p=>({...p,track:1,time:Math.round(p.timestamp/1000)})),...audio.map(p=>({...p,track:2,time:Math.max(0,Math.round(p.timestamp/1000+offset))}))].sort((a,b)=>a.time-b.time||a.track-b.track);
- let clusters=[],blocks=[],start=0,bodySize=0;
- const finish=()=>{if(blocks.length){let c=master('1F43B675',u('E7',start),...blocks);bodySize+=c.length;if(bodySize>MAX)throw Error('Encoded WebM exceeds 48 MiB');clusters.push(c);blocks=[];}};
- for(const p of events){if(!Number.isSafeInteger(p.time)||p.time<0||p.time>62000||!(p.data instanceof Uint8Array)||!p.data.length)throw Error('Invalid encoded packet');if(!blocks.length)start=p.time;if(p.time-start>=1000){finish();start=p.time;}let rel=p.time-start,b=bytes(0x80|p.track,(rel>>8)&255,rel&255,p.track===2||p.key?0x80:0);blocks.push(el('A3',join([b,p.data])));}finish();
+ let clusters=[],blocks=[],start=0,bodySize=0,blockSize=0;
+ const header=(name,n)=>join([id(name),vint(n)]);
+ const finish=()=>{if(blocks.length){let tc=u('E7',start),h=header('1F43B675',tc.length+blockSize);bodySize+=h.length+tc.length+blockSize;if(bodySize>MAX)throw Error('Encoded WebM exceeds 48 MiB');clusters.push(h,tc,...blocks);blocks=[];blockSize=0;}};
+ for(const p of events){if(!Number.isSafeInteger(p.time)||p.time<0||p.time>62000||!(p.data instanceof Uint8Array)||!p.data.length)throw Error('Invalid encoded packet');if(!blocks.length)start=p.time;if(p.time-start>=1000){finish();start=p.time;}let rel=p.time-start,b=bytes(0x80|p.track,(rel>>8)&255,rel&255,p.track===2||p.key?0x80:0);let h=header('A3',b.length+p.data.length);blocks.push(h,b,p.data);blockSize+=h.length+b.length+p.data.length;}finish();
  // A finite segment and explicit duration permit local playback and seeking.
- return join([head,master('18538067',info,tracks,...clusters)]);
+ let segment=header('18538067',info.length+tracks.length+bodySize),total=head.length+segment.length+info.length+tracks.length+bodySize;if(total>MAX)throw Error('Encoded WebM exceeds 48 MiB');return new Blob([head,segment,info,tracks,...clusters],{type:'video/webm'});
 }

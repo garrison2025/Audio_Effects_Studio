@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {ownedBytes,videoEstimate,budgets,decodeEstimate} from '../src/resource.mjs';
+test('distinct shared backing buffers counted exactly once',()=>{let a=new Float32Array(100),p={channels:[a,a.subarray(5)]},b=new Blob(['hello']);assert.equal(ownedBytes(p,a,a.buffer,[b,b]),405);});
+test('retained resources affect decode before allocation',()=>{assert.throws(()=>decodeEstimate(1024,30,48000,2,budgets.mobile,120*1024*1024));assert.ok(decodeEstimate(1024,1,48000,1,budgets.mobile,1024)>0);});
+test('video memory preflight budgets and background dimensions',()=>{let a={sampleRate:48000,channels:[new Float32Array(48000)]};assert.ok(videoEstimate(a,1920,1080,5000000,0,0,budgets.desktop)>0);assert.throws(()=>videoEstimate(a,1920,1080,5000000,100*1024*1024,0,budgets.mobile));});
