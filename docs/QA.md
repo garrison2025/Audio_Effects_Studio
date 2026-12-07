@@ -58,3 +58,5 @@ V1.3 §7.3: fixed-length gain, normalize, channel, pan, autoPan, spatial, distor
 
 ## PWA update transaction candidate
 §6.1/ENG-06: include service-worker generator code in content cache hash so worker-only changes cannot reuse the active cache name. Do not mix uncached static version assets from network; fail closed. Explicit update locks the workbench only after confirmation; require sole requesting client; unblock on rejected activation. Real Chrome update/failed-install/rollback tests on localhost and same-origin IDB hash/restore, synthetic audio only; actual installed mobile PWA and eviction remain unverified. Prior main 9c797e2: 109 unit, 21 environment, 48 video, 9 stress passes on PR #15.
+
+PWA first regression: five scenarios passed; confirmed activation after closing the second tab timed out (run 47791398448). Strengthened client eligibility polling, MessageChannel activation acknowledgment, controller takeover detection, retry recovery and nonempty static-cache checks; full retest required.
