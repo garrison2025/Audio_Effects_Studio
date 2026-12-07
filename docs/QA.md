@@ -38,3 +38,6 @@ Custom preset JSON storage/import/export (strict schema, no file-specific select
 
 ## Audio precision candidate
 Band-limited polyphase resampling, 432 Hz preserve-duration control, explicit auto/static panner, fixed-space positioning, source-select reverse gain and fade, mono fold-down warning, estimated beat grid and uncertain key alternatives. 24 Camelot mappings checked independently of key detection; synthetic pitch fixtures and noise guards do not constitute human listening approval. Evidence pending CI.
+
+## Chunked WAV candidate
+Regular WAV export now generates bounded chunks with cancellation. Volume Changer and Channel Converter have a distinct direct integer PCM WAV workflow (original sample rate, gain, optional global peak attenuation/normalization, channel selection, PCM16/24). It reads file slices, does not decode or retain whole PCM, and can optionally write to a user-chosen file via File System Access where available. Complex chains and compressed inputs still require the existing whole-buffer budget; direct mode does not apply that chain. Absolute limits and memory estimates are conservative, device-specific, and not certification. Automated tests pending.
