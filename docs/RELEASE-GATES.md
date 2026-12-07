@@ -26,3 +26,5 @@ Retain Studio 3 compact timeline and original design language; improve informati
 ## Actual screenshot review
 
 Run 47794926093 artifact 16048628486: manually inspected desktop 1440 dark and 390 mobile dark screenshots. Workbench hierarchy was legible, but an erroneous first-install PWA update notice obstructed the waveform, with cramped text on mobile. This change suppresses notice on first installation and places genuine updates in normal page layout above main. Added exact regression. Axe initially flagged generic-span aria-label on rendered peak in all 31 scans; now exposed as adjacent screen-reader-readable text. Re-run all scans, retain screenshots. Previous main PWA PR #16 and convolution PR #18 passed and merged; combined main run 47795167385 succeeded.
+
+Run 47796474266: 31 automated accessibility scans zero rule findings; 8 isolation scenarios passed. Last Host check returned 200 via Node fetch; retry using raw HTTP and log actual rejected Host (not a relaxed assertion). Also repaired task-specific example button lost after in-place tool navigation; added browser regression. Latest branch remains pending until full checks pass.
