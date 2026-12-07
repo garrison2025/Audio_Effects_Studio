@@ -35,3 +35,6 @@ PR #7 main 1f87d47, run 47772410928 passed; extended run 47772141031 passed 48/4
 
 ## V1.3 missing workflow implementation
 Custom preset JSON storage/import/export (strict schema, no file-specific selection nodes), editable parametric EQ with actual Biquad response plot and filter types, and original-file batch BPM/key analysis in a cancellable worker with per-file CSV and Camelot neighbors. Automated evidence pending. No change to production gate.
+
+## Audio precision candidate
+Band-limited polyphase resampling, 432 Hz preserve-duration control, explicit auto/static panner, fixed-space positioning, source-select reverse gain and fade, mono fold-down warning, estimated beat grid and uncertain key alternatives. 24 Camelot mappings checked independently of key detection; synthetic pitch fixtures and noise guards do not constitute human listening approval. Evidence pending CI.
