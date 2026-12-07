@@ -12,3 +12,5 @@ Open P0/P1: professional vocal pitch correction and low-latency mic; MP3 PCM enc
 
 - PR #2 (22389bf): 20 Node tests including 60/90/120/180 BPM fixtures; Chrome target BPM ratio/state and previous smoke tests passed. Actual music accuracy and cross-browser evidence remain pending.
 - Project library candidate: v2 IndexedDB transactional catalog, v1 migration with original legacy record retained, explicit recipe/audio saves, quota errors, CAS conflict copies, deletion and backup. Portable backup import, adversarial migration and quota simulation, actual two-tab UI and multi-device tests remain gates. No production approval.
+
+- Batch workbench candidate: frozen per-job file/recipe/format settings; 9 sources × up to 3 variants, sequential decode/render/encode, waiting/running/done/failed/cancelled, pause-after-current, cancel, isolated retry, per-file save/release, ZIP and JSON report. Retained outputs capped at 48 MiB (not total browser peak memory). Queue is session-only; no background processing. Browser test targets 3×2, MP3 ZIP and damaged input; unit tests cover cancellation, pause and budget retry. Real-device peak memory remains unverified.
