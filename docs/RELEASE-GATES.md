@@ -41,3 +41,7 @@ Second PR #20 run (47799338033 / 47799338022): all 15 actual format conversions 
 ## Project-store concurrency evidence candidate (V1.3 §5.5/§5.8)
 
 PR candidate adds an actual Chromium two-tab IndexedDB test: explicit save/restore, metadata-only BroadcastChannel notifications, compare-and-swap update, simultaneous writes against the same revision (one update + one conflict copy), stale-delete rejection, invalid schema atomic rejection, recipe-only save and clear. Synthetic 4096-frame fixture only. Await CI before ENG-06 status changes; does not establish iOS Safari/Android storage quota or multi-device/cloud sync.
+
+## Support-page content and launch prerequisites (2026-12-08)
+
+V1.3 §§8–9, 11: replace the five previously thin support pages with individually authored preview content: About (methodology and limitations, source/reference links), Contact (confirmed public issue tracker for non-confidential technical feedback), Privacy (local storage, permissions, caching, host requests, deletion, no ads), Terms (rights, backup, limitations), Copyright (rights and no public song library). No new route, no runtime dependency, no invented email, identity, legal jurisdiction or licensing grant. The GitHub repository is public and issues are enabled; it is NOT a private copyright or privacy contact. Production operator identity, private contact, applicable legal review and advertising/CMP disclosures remain pending. Audit the five rendered page bodies. Preview noindex and third-party script ban unchanged.
