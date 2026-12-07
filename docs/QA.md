@@ -41,3 +41,5 @@ Band-limited polyphase resampling, 432 Hz preserve-duration control, explicit au
 
 ## Chunked WAV candidate
 Regular WAV export now generates bounded chunks with cancellation. Volume Changer and Channel Converter have a distinct direct integer PCM WAV workflow (original sample rate, gain, optional global peak attenuation/normalization, channel selection, PCM16/24). It reads file slices, does not decode or retain whole PCM, and can optionally write to a user-chosen file via File System Access where available. Complex chains and compressed inputs still require the existing whole-buffer budget; direct mode does not apply that chain. Absolute limits and memory estimates are conservative, device-specific, and not certification. Automated tests pending.
+
+Added actual 900-second desktop and 300-second mobile-emulated mono PCM WAV fixtures at 44.1 kHz, direct block export and sample gain verification. This does not extend the complex DSP editor to those durations, nor certify physical mobile memory. File System Access physical save dialog remains user-driven and is not automated; cancellation is tested through a mock sink.
