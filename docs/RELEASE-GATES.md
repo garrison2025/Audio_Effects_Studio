@@ -46,3 +46,5 @@ PR candidate adds an actual Chromium two-tab IndexedDB test: explicit save/resto
 ## Additional browser matrix coverage
 
 PR candidate adds a Linux Microsoft Edge channel (`msedge`) matrix entry in the existing extended QA workflow for the automated engine and actual input-codec matrix, alongside the existing Chrome, Firefox and Playwright WebKit workflows. This is an additional reproducible Edge engine check, not proof of Windows-specific Edge behavior or a substitute for native Safari, iOS Safari, or Android Chrome. Those physical/browser-specific environments remain pending under V1.3 §7.4 and §11.
+
+WebKit permission test note: Linux Playwright WebKit may reject native microphone permission before the injected own-property wrapper increments its counter. The test now records and requires the explicit in-page headphone confirmation, a fresh `Live monitoring unavailable: ... permission denied` status, preserved source, and a successful export; if the wrapper intercepts, it records deterministic denial instead. This is a real browser permission-denial path, not proof of physical microphone hardware.
