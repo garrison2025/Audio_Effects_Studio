@@ -1,3 +1,4 @@
+import {convolutionWorkingBytes} from './convolution.mjs';
 // Conservative application-owned memory estimates, not physical free RAM.
 // Browser internals are not fully observable. Refuse before large allocations.
 const MiB=1024*1024;
@@ -7,7 +8,7 @@ export const pcmBytes=(frames,channels)=>Math.ceil(frames)*channels*4;
 export function requireBudget(parts,limit=deviceBudget()){const subtotal=Object.values(parts).reduce((n,v)=>n+v,0),estimate=Math.ceil(subtotal*1.25);if(!Number.isFinite(estimate)||estimate>limit)throw Error('Estimated working memory '+Math.ceil(estimate/MiB)+' MiB exceeds '+Math.round(limit/MiB)+' MiB preview budget. Trim audio, reduce the output rate or process files individually.');return estimate;}
 export function renderEstimate(source,a,node,retained=0,limit=deviceBudget()){const n=a.channels[0].length,ch=a.channels.length,sr=a.sampleRate,input=pcmBytes(n,ch),original=source===a?0:pcmBytes(source.channels[0].length,source.channels.length),p=node.params||{};let frames=n,channels=ch,scratch=0;switch(node.type){
  case 'tempoPitch':frames=Math.ceil(n/p.rate);if(p.mode==='linked'){scratch=input;}else{const ratio=p.mode==='independent'?2**((p.independentSemitones||0)/12):1,intermediate=Math.abs(ratio-1)<1e-12?0:pcmBytes(Math.ceil(n/ratio),ch),window=Math.ceil(sr*.046),working=window*4+window*8+Math.ceil(window/2)*ch*8;scratch=input+intermediate+working+pcmBytes(frames,ch); }break;
- case 'reverb':frames=n+(p.tail===false?0:Math.ceil(sr*(p.decaySeconds+p.preDelayMs/1000)));scratch=input+pcmBytes(frames,ch)+pcmBytes(sr*(p.decaySeconds+p.preDelayMs/1000),ch)*3;break;
+ case 'reverb':{let ir=Math.max(1,Math.ceil(sr*(p.decaySeconds+p.preDelayMs/1000)));frames=n+(p.tail===false?0:ir);scratch=input+pcmBytes(frames,ch)+convolutionWorkingBytes(ir)+pcmBytes(ir,ch);break;}
  case 'eq':scratch=input*2;break;
  case 'vocalTune':scratch=input*4;break;
  case 'channel':channels=p.mode==='stereo'?2:1;break;

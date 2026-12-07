@@ -55,3 +55,10 @@ Replaced generic paragraphs with 23 independently authored workflows, input/outp
 
 ## Stateful DSP block candidate
 V1.3 §7.3: fixed-length gain, normalize, channel, pan, autoPan, spatial, distortion, bitcrush and limiter stages use 32768-frame maximum chunks with cancellation, global phase/hold indices, source-index reflections and persistent limiter deque/envelope. Normalize/limiter scan peak globally. Input/output PCM still reside in memory; no expansion of import duration caps. Tests compare nonaligned 997-frame blocks with original whole-buffer reference across mono/stereo and assert mid-stage cancellation. EQ, convolution, WSOLA and vocal remain whole-buffer algorithms; no claim of full streaming or listening certification. Prior main 48ed6b6 Cloudflare deployment ea000ecd confirmed.
+
+## PWA update transaction candidate
+§6.1/ENG-06: include service-worker generator code in content cache hash so worker-only changes cannot reuse the active cache name. Do not mix uncached static version assets from network; fail closed. Explicit update locks the workbench only after confirmation; require sole requesting client; unblock on rejected activation. Real Chrome update/failed-install/rollback tests on localhost and same-origin IDB hash/restore, synthetic audio only; actual installed mobile PWA and eviction remain unverified. Prior main 9c797e2: 109 unit, 21 environment, 48 video, 9 stress passes on PR #15.
+
+PWA first regression: five scenarios passed; confirmed activation after closing the second tab timed out (run 47791398448). Strengthened client eligibility polling, MessageChannel activation acknowledgment, controller takeover detection, retry recovery and nonempty static-cache checks; full retest required.
+
+Second PWA regression (47792448837) stopped at first-install exact cache key assertion; do not count previous superficial install check as full pass. Install now uses absolute same-origin requests and verifies each cached response before succeeding; browser evidence logs actual cache request URLs, missing manifest entries, and requires exact allowlist equivalence. Retest required.
