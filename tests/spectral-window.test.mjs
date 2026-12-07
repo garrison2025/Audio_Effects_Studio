@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pcm,spectrum} from '../src/dsp.mjs';import {spectralCSV} from '../src/visual.mjs';
+const a=pcm(8000,[Float32Array.from({length:8000},(_,i)=>Math.sin(2*Math.PI*1000*i/8000))]);
+for(const window of ['hann','hamming','blackman','rectangular'])test('FFT peak and cropped CSV '+window,async()=>{let m=spectrum(a,0,512,window);assert.equal(m.indexOf(Math.max(...m)),64);let b=await spectralCSV(a,{fft:512,hop:512,start:0,end:512,minHz:900,maxHz:1100,window}),rows=(await b.text()).trim().split('\n');assert.ok(rows.length<20);assert.match(rows[1],new RegExp(window+'$'));assert.ok(rows.some(r=>r.includes('1000.0000')));});
