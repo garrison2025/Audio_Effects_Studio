@@ -385,7 +385,7 @@ export const routes=[
     "title": "Free Online Vocal Pitch Tuner – Audio Effects Studio",
     "guide": "Use an isolated voice, not a full mix. Polyphony, breaths and noise make fundamental-frequency estimates unreliable.",
     "question": "Does it separate vocals from music?",
-    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. Professional listening quality and live monitoring remain release gates.",
+    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. File and experimental live correction are implemented; professional listening quality and physical microphone latency remain release gates.",
     "related": [
       "/pitch-changer/",
       "/bpm-key-finder/",
@@ -427,7 +427,7 @@ export const routes=[
     "primary": "mp3 metadata editor",
     "description": "Edit common MP3 tags locally without re-encoding MPEG audio frames.",
     "title": "MP3 Metadata Editor – Audio Effects Studio",
-    "guide": "The preview writes an ID3v2.3 tag with common fields and optional new artwork; other old ID3v2 frames are not preserved yet. Save a separate copy.",
+    "guide": "The preview handles supported ID3v2.3 and v2.4 layouts, preserving supported original frames and MPEG audio bytes. Unsupported tag layouts are rejected. Save a separate copy.",
     "question": "Does this change the sound?",
     "answer": "The writer preserves the bytes after the old ID3v2 tag; the encoded audio is not re-encoded.",
     "related": [
