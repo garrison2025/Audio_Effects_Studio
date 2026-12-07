@@ -15,10 +15,7 @@ export const toolContent={
       [
         "Speed",
         "0.50–1.00×",
-        "Lower values stretch duration"
-      ],
-      [
-        " linked pitch also falls."
+        "Lower values stretch duration; linked pitch also falls."
       ],
       [
         "Wet mix",
@@ -150,10 +147,7 @@ export const toolContent={
       [
         "Peak / RMS",
         "amplitude envelope",
-        "Peak highlights transients"
-      ],
-      [
-        " RMS summarizes energy."
+        "Peak highlights transients; RMS summarizes energy."
       ],
       [
         "Size",
@@ -201,19 +195,13 @@ export const toolContent={
       ],
       [
         "Key / Camelot",
-        "major/minor"
-      ],
-      [
-        " 1A–12B",
+        "major/minor; 1A–12B",
         "Chroma similarity, not a song database."
       ],
       [
         "Confidence",
         "relative algorithm score",
-        "Not a calibrated probability"
-      ],
-      [
-        " ambiguous sources may be unknown."
+        "Not a calibrated probability; ambiguous sources may be unknown."
       ]
     ],
     "faq": [
@@ -472,10 +460,7 @@ export const toolContent={
       [
         "Boost",
         "0–18 dB",
-        "Increases the low shelf"
-      ],
-      [
-        " extreme values may clip."
+        "Increases the low shelf; extreme values may clip."
       ],
       [
         "Peak ceiling",
@@ -568,10 +553,7 @@ export const toolContent={
       [
         "Video cadence",
         "30 fps target",
-        "Offline encoding uses source-time frames"
-      ],
-      [
-        " real-time fallback can vary."
+        "Offline encoding uses source-time frames; real-time fallback can vary."
       ]
     ],
     "faq": [
@@ -610,10 +592,7 @@ export const toolContent={
       [
         "Cover",
         "local PNG/JPEG",
-        "Bounded file size"
-      ],
-      [
-        " unsupported layouts are refused."
+        "Bounded file size; unsupported layouts are refused."
       ],
       [
         "Audio frames",
@@ -661,10 +640,7 @@ export const toolContent={
       ],
       [
         "Long direct mode",
-        "5/15 min caps"
-      ],
-      [
-        " 40/100 MiB",
+        "5/15 min caps; 40/100 MiB",
         "Mobile/desktop absolute input limits, subject to budget and format."
       ]
     ],
