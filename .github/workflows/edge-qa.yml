@@ -1,5 +1,8 @@
 name: Edge browser QA
 on:
+  push:
+    branches: [main, 'qa/**']
+    paths: ['scripts/environment-matrix.mjs', 'scripts/input-matrix.mjs', '.github/workflows/edge-qa.yml']
   pull_request:
     paths: ['scripts/environment-matrix.mjs', 'scripts/input-matrix.mjs', '.github/workflows/edge-qa.yml']
   workflow_dispatch:
