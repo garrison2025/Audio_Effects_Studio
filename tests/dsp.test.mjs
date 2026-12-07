@@ -15,3 +15,5 @@ test('silence analysis',()=>{let s=D.pcm(8000,[new Float32Array(8000)]);assert.e
 
 test('peak protection preserves quiet prefix and clamps hot samples',()=>{const x=D.pcm(8000,[Float32Array.of(.1,.1,2,.1)]),r=D.limit(x,-1);assert.ok(Math.abs(r.channels[0][0]-.1)<1e-6);assert.ok(D.peak(r)<=D.gain(-1)+1e-6);});
 test('preserve pitch ignores stale independent semitone state',()=>{let x=D.pitchTempo(a,1,'preservePitch',12);assert.deepEqual(x.channels,a.channels);});
+
+for(const tempo of [60,90,120,180])test('BPM synthetic pulse '+tempo,()=>{const sr=8000,signal=Float32Array.from({length:sr*16},(_,i)=>{const dt=(i/sr)%(60/tempo);return dt<.08?.6*Math.sin(2*Math.PI*200*dt)*Math.exp(-dt*60):0;});const result=D.bpm(D.pcm(sr,[new Float32Array(signal.length),signal]));assert.ok(Math.abs(result.bpm-tempo)<=1,JSON.stringify(result));assert.ok(result.confidence>.22);});
