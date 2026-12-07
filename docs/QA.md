@@ -9,3 +9,6 @@ Open P0/P1: professional vocal pitch correction and low-latency mic; MP3 PCM enc
 
 - 6251f40: 16/16 Node tests, all 29 HTTP 200 routes, actual Chrome demo/playback/A/B/WAV and cross-tool audio retention, 320/390/768 viewport overflow, five analysis workspaces, no page errors or external network requests observed. Run 47750845437 passed.
 - MP3 encoder candidate: separately served unmodified lamejs 1.2.1, LGPL-3.0; pinned integrity, source archive and license texts bundled; no external runtime service. Actual MP3 decode/quality and full legal compliance review remain release gates. Export format, depth, bitrate, rate, channels and filename are implemented as preview controls.
+
+- PR #2 (22389bf): 20 Node tests including 60/90/120/180 BPM fixtures; Chrome target BPM ratio/state and previous smoke tests passed. Actual music accuracy and cross-browser evidence remain pending.
+- Project library candidate: v2 IndexedDB transactional catalog, v1 migration with original legacy record retained, explicit recipe/audio saves, quota errors, CAS conflict copies, deletion and backup. Portable backup import, adversarial migration and quota simulation, actual two-tab UI and multi-device tests remain gates. No production approval.
