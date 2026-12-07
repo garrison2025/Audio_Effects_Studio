@@ -1,0 +1,62 @@
+name: Edge browser QA
+on:
+  pull_request:
+    paths: ['scripts/environment-matrix.mjs', 'scripts/input-matrix.mjs', '.github/workflows/edge-qa.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '58 3 1 * *'
+permissions:
+  contents: read
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
+      - name: Install Microsoft Edge
+        run: "$RUNNER_TEMP/aes-browser/node_modules/.bin/playwright" install --with-deps msedge
+      - name: Edge browser and export matrix
+        env:
+          BROWSER_ENGINE: edge
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/environment-matrix.mjs
+      - run: command -v ffprobe && command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Edge five-codec import and microphone recovery
+        env:
+          BROWSER_ENGINE: edge
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/input-matrix.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: edge-browser-evidence
+          path: |
+            qa-env/
+            qa-input/
+          if-no-files-found: warn
+          retention-days: 14
+  monthly-report:
+    needs: [edge]
+    if: always() && github.event_name == 'schedule' && needs.edge.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Report failed monthly Edge checks without auto-deploy
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
+          RUN_URL: \${{ github.server_url }}/\${{ github.repository }}/actions/runs/\${{ github.run_id }}
+        run: |
+          title='Monthly Edge browser checks failed'
+          number=$(gh issue list --state open --search "$title in:title" --json number,title --jq '.[] | select(.title == "Monthly Edge browser checks failed") | .number' | head -n 1)
+          body="Scheduled Edge checks failed: $RUN_URL. Review logs and artifacts. No automatic dependency changes or production deployment performed."
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
