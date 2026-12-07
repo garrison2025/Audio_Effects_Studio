@@ -1,0 +1,4 @@
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+export function viewport(duration,zoom,start){if(!Number.isFinite(duration)||duration<=0)return {zoom:1,start:0,span:0};zoom=clamp(zoom,1,16);let span=duration/zoom;return {zoom,start:clamp(start,0,duration-span),span};}
+export function pinchViewport(duration,initial,initialMid,initialDistance,mid,distance){let width=initial.width;if(!(width>0&&initialDistance>0&&distance>0))return viewport(duration,initial.zoom,initial.start);let zoom=clamp(initial.zoom*distance/initialDistance,1,16),span=duration/zoom,anchor=initial.start+initial.span*clamp(initialMid/width,0,1);return viewport(duration,zoom,anchor-span*clamp(mid/width,0,1));}
+export function panViewport(duration,initial,delta,width){return viewport(duration,initial.zoom,initial.start-delta/Math.max(1,width)*initial.span);}
