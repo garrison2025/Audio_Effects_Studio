@@ -1,0 +1,3 @@
+# Editorial guide refresh — user screenshot, 2026-12-08
+
+User reported cramped, visually inconsistent home copy and a large empty right rail. Keep every existing guide's original prose, keyword mapping, example button, semantic table, FAQ and related links. The shared 23-tool layout becomes full-width paired editorial panels on wide screens, stacked panels on tablet/mobile, clear section labels, 15px body text, numbered workflow, readable table, primary example action, native keyboard disclosure and related-tool grid below. Existing theme tokens, no external assets, no new dependencies, no changes to DSP, indexing, ads, or routes. CI writes 8 screenshots and geometry report; human visual review remains separate. No screenshot pass claimed until actual CI.

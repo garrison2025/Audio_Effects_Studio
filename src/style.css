@@ -140,3 +140,55 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Frequency probe supports keyboard and tap without blocking vertical scroll. */
 .spectral-probe{cursor:crosshair;touch-action:pan-y}.spectral-probe:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.spectral-probe-help{display:block;line-height:1.5;font-size:12px}.spectral-readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+
+/* Editorial guide refresh — shared by the 23 workspaces, not the support pages.
+   Fill the workbench width with balanced reading panels instead of a narrow
+   article and an almost empty right rail. Keep native HTML and FAQ disclosure. */
+.guides{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:44px 0 0;min-width:0}
+.guides>.tool-guide{max-width:none;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.guides>.tool-guide>section{min-width:0;margin:0;padding:clamp(20px,2.1vw,32px);background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:14px}
+.guides>.tool-guide>section:last-child{grid-column:1/-1}
+.tool-guide h2{color:var(--ink);font-size:clamp(20px,1.65vw,25px);line-height:1.28;letter-spacing:-.025em;margin:0;font-weight:740;text-wrap:balance}
+.tool-guide .eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);margin:0;font-weight:750}
+.tool-guide p{font-size:15px;line-height:1.72;color:var(--body);margin:0;max-width:82ch;overflow-wrap:anywhere}
+.tool-guide p.muted{font-size:13px;line-height:1.65;color:var(--muted)}
+.tool-guide .guide-io{margin:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tool-guide .guide-io>div{padding:14px 16px;border-radius:11px;background:var(--base);min-width:0}
+.tool-guide .guide-io dt{font-size:11px;line-height:1.5;font-weight:750;letter-spacing:.1em;color:var(--muted)}
+.tool-guide .guide-io dd{font-size:14px;line-height:1.55;font-weight:600;color:var(--ink);overflow-wrap:anywhere;margin-top:6px}
+.tool-guide .guide-steps{margin:0;padding:0;list-style:none;counter-reset:guide-step;display:grid;gap:12px}
+.tool-guide .guide-steps li{counter-increment:guide-step;display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:start;margin:0;color:var(--body);font-size:15px;line-height:1.68}
+.tool-guide .guide-steps li::before{content:counter(guide-step,decimal-leading-zero);display:grid;place-items:center;width:29px;height:29px;border-radius:9px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.tool-guide .guide-table-wrap{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--base)}
+.tool-guide .guide-table{table-layout:fixed;width:100%;font-size:14px;line-height:1.5}
+.tool-guide .guide-table th,.tool-guide .guide-table td{padding:13px 11px;border-color:var(--line);overflow-wrap:anywhere}
+.tool-guide .guide-table thead th{font-size:11px;font-weight:750;letter-spacing:.045em;text-transform:uppercase;background:var(--raised);color:var(--muted)}
+.tool-guide .guide-table tbody th{font-weight:680;color:var(--ink)}
+.tool-guide .guide-table tbody td{color:var(--body)}
+.tool-guide .guide-table tbody tr:last-child>*{border-bottom:0}
+.tool-guide .guide-table th:first-child{width:27%}
+.tool-guide .guide-table th:nth-child(2){width:26%}
+.tool-guide .guide-example{background:linear-gradient(145deg,var(--accent-soft),var(--panel) 52%)}
+.tool-guide #load-example{align-self:flex-start;min-height:46px;padding:11px 18px;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;border-radius:10px;font-size:14px;line-height:1.45;text-align:left;white-space:normal}
+.tool-guide #load-example:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 90%,white);color:var(--accent-ink)}
+.tool-guide [data-example-revision]{border-top:1px solid var(--line);padding-top:13px;font-size:12px;line-height:1.65}
+.tool-guide [data-example-revision] code{overflow-wrap:anywhere}
+.tool-guide .guide-faq{gap:10px}
+.tool-guide .guide-faq h2{margin-bottom:4px}
+.tool-guide .guide-faq details{border:1px solid var(--line);border-radius:11px;padding:0 14px;background:var(--base);min-width:0}
+.tool-guide .guide-faq summary{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--ink);font-size:15px;font-weight:650;line-height:1.5;min-height:52px;padding:12px 0;list-style:none;cursor:pointer}
+.tool-guide .guide-faq summary::-webkit-details-marker{display:none}
+.tool-guide .guide-faq summary::after{content:'+';display:grid;place-items:center;width:24px;height:24px;border-radius:6px;flex:none;background:var(--raised);color:var(--accent);font-size:20px;line-height:1;font-weight:500}
+.tool-guide .guide-faq details[open] summary::after{content:'−'}
+.tool-guide .guide-faq details[open]{border-color:var(--accent)}
+.tool-guide .guide-faq details p{padding:0 0 15px;font-size:14px}
+.tool-guide>section:last-child p+p{padding-top:13px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.guides>.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start;padding:20px 0 0;border-top:1px solid var(--line)}
+.guides>.related h2{grid-column:1/-1;font-size:22px;margin:0 0 6px;letter-spacing:-.025em}
+.guides>.related a{min-height:54px;padding:13px 16px;border-radius:11px;font-size:14px;font-weight:630;line-height:1.5;gap:12px;min-width:0;overflow-wrap:anywhere}
+.guides>.related a::after{flex:none;color:var(--accent);font-size:16px}
+@media(max-width:1050px){.guides>.tool-guide{grid-template-columns:minmax(0,1fr)}.guides>.related{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.guides{margin-top:28px;gap:20px}.guides>.tool-guide{gap:12px}.guides>.tool-guide>section{padding:18px;gap:12px;border-radius:13px}.tool-guide h2{font-size:21px}.tool-guide p,.tool-guide .guide-steps li{font-size:15px}.tool-guide .guide-table th,.tool-guide .guide-table td{padding:10px 7px}.tool-guide .guide-table{font-size:13px}.tool-guide .guide-table thead th{font-size:10px}.tool-guide .guide-io>div{padding:11px}.tool-guide #load-example{align-self:stretch}.guides>.related a{font-size:14px;min-height:48px;padding:11px 12px}}
+@media(max-width:420px){.tool-guide .guide-io{grid-template-columns:minmax(0,1fr)}.guides>.related{grid-template-columns:minmax(0,1fr)}.tool-guide .guide-table th:first-child{width:27%}.tool-guide .guide-table th:nth-child(2){width:25%}}
+@media(forced-colors:active){.tool-guide #load-example{border:1px solid ButtonText}.tool-guide .guide-faq details[open]{border-color:Highlight}}
