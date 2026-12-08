@@ -36,9 +36,18 @@ try{
  Object.assign(report,stats,{wallSeconds:(Date.now()-started)/1000});
  assert.ok(stats.mobileRejected&&stats.hdRejected&&stats.oversizeRejected);
  assert.ok(stats.bytes>100000&&stats.bytes<=48*1024*1024);
- const json=(args)=>{const p=spawnSync('ffprobe',['-v','error',...args,'-of','json',path],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:180000});assert.equal(p.status,0,p.stderr||String(p.error));assert.equal(p.stderr.trim(),'','FFprobe emitted decode/packet errors: '+p.stderr);return JSON.parse(p.stdout);};
- const decoded=spawnSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',path,'-map','0:v:0','-map','0:a:0','-f','null','-'],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:180000});
+ const json=(args)=>{const p=spawnSync('/usr/bin/ffprobe',['-v','error',...args,'-of','json',path],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:180000});assert.equal(p.status,0,p.stderr||String(p.error));assert.equal(p.stderr.trim(),'','FFprobe emitted decode/packet errors: '+p.stderr);return JSON.parse(p.stdout);};
+ const decoded=spawnSync('/usr/bin/ffmpeg',['-nostdin','-v','error','-xerror','-i',path,'-map','0:v:0','-map','0:a:0','-f','null','-'],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:180000});
  assert.equal(decoded.status,0,decoded.stderr||String(decoded.error));assert.equal(decoded.stderr.trim(),'','Independent full decode reported errors');report.fullDecode='PASS';
+ report.ffmpeg=execFileSync('/usr/bin/ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0];
+ // Decode the complete audio track with the reference libopus decoder, not
+ // just the FFmpeg native decoder or container timestamp inspection.
+ const raw=dir+'/decoded-check.pcm',reference=spawnSync('/usr/bin/ffmpeg',['-nostdin','-v','error','-xerror','-c:a','libopus','-i',path,'-map','0:a:0','-c:a','pcm_s16le','-f','s16le','-y',raw],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:180000});
+ assert.equal(reference.status,0,reference.stderr||String(reference.error));assert.equal(reference.stderr.trim(),'','Reference libopus decode emitted errors');
+ const samples=await readFile(raw);await (await import('node:fs/promises')).rm(raw,{force:true});const sampleFrames=samples.length/4;assert.ok(Math.abs(sampleFrames/48000-duration)<=.1,'Decoded PCM duration '+sampleFrames/48000);
+ let energy=0,peak=0,count=0;for(let i=0;i+1<samples.length;i+=8){const x=samples.readInt16LE(i)/32768;energy+=x*x;peak=Math.max(peak,Math.abs(x));count++;}
+ const rms=Math.sqrt(energy/count);assert.ok(rms>.04&&rms<.3&&peak>.08&&peak<.8,'Unexpected decoded audio level');report.referenceOpus={status:'PASS',sampleFrames,seconds:sampleFrames/48000,rms,peak};
+
  const m=json(['-show_streams','-show_format','-count_frames']),v=m.streams.find(s=>s.codec_type==='video'),a=m.streams.find(s=>s.codec_type==='audio');
  assert.ok(v&&a);assert.equal(v.width,1280);assert.equal(v.height,720);assert.equal(v.avg_frame_rate,'30/1');assert.equal(Number(v.nb_read_frames),duration*30);assert.equal(a.codec_name,'opus');assert.equal(Number(a.sample_rate),48000);assert.equal(a.channels,2);assert.ok(Math.abs(Number(m.format.duration)-duration)<.1);
  const packets=json(['-show_packets','-show_entries','packet=stream_index,pts_time,duration_time']).packets;
