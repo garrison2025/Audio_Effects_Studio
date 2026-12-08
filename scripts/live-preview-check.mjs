@@ -1,3 +1,4 @@
+import {siteIdentity} from '../src/site-identity.mjs';
 import {readFile,mkdir,writeFile,readdir,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -5,7 +6,8 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {routes,supports} from '../src/routes.mjs';
 
-const origin='https://audio-effects-studio.pages.dev';
+const custom=process.env.CHECK_CUSTOM_HOST==='true';
+const origin=custom?siteIdentity.origin:siteIdentity.previewOrigin;
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const report={checkedAt:new Date().toISOString(),origin,expectedCommit:process.env.GITHUB_SHA||null,checks:[],status:'PENDING'};
 const add=(name,pass,details={})=>report.checks.push({name,status:pass?'PASS':'FAIL',...details});
@@ -71,7 +73,7 @@ try {
 }catch(error){add('probe completion',false,{error:String(error.message)});}
 report.status=report.checks.every(x=>x.status==='PASS')?'PASS':'FAIL';
 await mkdir('qa-live',{recursive:true});
-await writeFile('qa-live/preview-report.json',JSON.stringify(report,null,2)+'\n');
+await writeFile(custom?'qa-live/custom-domain-report.json':'qa-live/preview-report.json',JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
 // PR/push may run before Pages publishes. Record observations without claiming deployed parity.
 // Monthly/manual strict checks run on the selected main build and report failures.
