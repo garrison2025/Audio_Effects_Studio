@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sortAnalysisRows,beatTimesCSV} from '../src/analysis-tools.mjs';
+import {sortAnalysisRows,beatTimesCSV,openKey} from '../src/analysis-tools.mjs';
 test('batch sort keeps unknown and failed values last in both directions',()=>{
  const rows=[{name:'a',beat:{bpm:128,confidence:.8},confirmed:129},{name:'b',beat:{bpm:50,confidence:.1}},{name:'c',beat:{bpm:100,confidence:.8},confirmed:101},{name:'d',error:'corrupt'}];
  assert.deepEqual(sortAnalysisRows(rows,'bpm').map(x=>x.name),['c','a','b','d']);
@@ -15,3 +15,5 @@ test('estimated beat CSV labels values and protects formula-like filenames',()=>
  assert.equal(csv.split('\r\n').length,4);
  assert.ok(!csv.includes('NaN'));
 });
+
+test('all 24 Camelot keys map to unique Open Key codes with correct wrap and mode',()=>{const major=['6d','7d','8d','9d','10d','11d','12d','1d','2d','3d','4d','5d'];assert.deepEqual(major.map((_,i)=>openKey((i+1)+'B')),major);assert.deepEqual(major.map((_,i)=>openKey((i+1)+'A')),major.map(k=>k.replace('d','m')));for(const bad of ['0A','13B','1C','',null])assert.equal(openKey(bad),'');});
