@@ -46,9 +46,11 @@ try{
     const formats=[['wav','audio/wav',[]],['mp3','audio/mpeg',['-c:a','libmp3lame','-b:a','192k']],['flac','audio/flac',['-c:a','flac']],['m4a','audio/mp4',['-c:a','aac','-b:a','128k']],['ogg','audio/ogg',['-c:a','libvorbis','-q:a','4']]];
     report.inputCodecs=[];
     for(const [ext,mime,opts] of formats){
-      const path=ext==='wav'?source:join(scratch,'input.'+ext);
-      if(ext!=='wav')execFileSync('ffmpeg',['-nostdin','-v','error','-y','-i',source,...opts,path],{timeout:15000});
+      const path=ext==='wav'?source:ext==='ogg'?'qa-fixture/input.ogg':join(scratch,'input.'+ext);
+      if(!['wav','ogg'].includes(ext))execFileSync('ffmpeg',['-nostdin','-v','error','-y','-i',source,...opts,path],{timeout:15000});
       const input=await readFile(path),meta=probe(path);
+      assert.equal(meta.streams[0].codec_name,({wav:'pcm_s16le',mp3:'mp3',flac:'flac',m4a:'aac',ogg:'vorbis'})[ext]);
+      assert.equal(meta.streams[0].channels,1);
       const actual=await asyncExec(`const [b64,mime,ext,done]=arguments;(async()=>{const E=await import('/assets/engine.mjs'),D=await import('/assets/dsp.mjs');const f=new File([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],'fixture.'+ext,{type:mime});let a;try{a=await E.decode(f);}catch(e){return {decodeError:String(e.message||e)};}const out=await E.render(a,[{type:'gain',enabled:true,params:{db:3}}],new AbortController().signal);const n=8192,mag=D.spectrum(out,Math.floor((D.size(out)-n)/2),n),k=mag.indexOf(Math.max(...mag)),energy=mag.reduce((s,v)=>s+v*v,0),band=mag.slice(Math.max(0,k-3),k+4).reduce((s,v)=>s+v*v,0);const bytes=new Uint8Array(D.wav(out,16));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return {seconds:D.size(out)/out.sampleRate,rate:out.sampleRate,channels:out.channels.length,frequency:k*out.sampleRate/n,energyFraction:band/energy,peak:D.peak(out),wav:btoa(raw)};})().then(done,e=>done({error:String(e.stack||e)}));`,[input.toString('base64'),mime,ext]);
       const row={format:ext,inputCodec:meta.streams[0].codec_name,inputSHA256:hash(input),inputBytes:input.length};report.inputCodecs.push(row);
       assert.ok(!actual.error,actual.error);
