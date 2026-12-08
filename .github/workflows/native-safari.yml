@@ -9,7 +9,26 @@ on:
 permissions:
   contents: read
 jobs:
+  vorbis-fixture:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/native-safari' || github.head_ref == 'qa/native-safari-codecs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: command -v ffmpeg && command -v ffprobe || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Generate independent original 440 Hz Vorbis fixture
+        run: |
+          mkdir -p qa-fixture
+          ffmpeg -nostdin -v error -f lavfi -i 'sine=frequency=440:sample_rate=44100:duration=2' -af volume=1.2 -ac 1 -c:a libvorbis -q:a 4 qa-fixture/input.ogg
+          ffprobe -v error -show_streams -show_format -of json qa-fixture/input.ogg > qa-fixture/probe.json
+          (cd qa-fixture && sha256sum input.ogg > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-safari-vorbis-fixture
+          path: qa-fixture/
+          if-no-files-found: error
+          retention-days: 14
   safari:
+    needs: vorbis-fixture
     if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'qa/native-safari' || github.head_ref == 'qa/native-safari-codecs')
     runs-on: macos-15
     timeout-minutes: 25
@@ -29,6 +48,12 @@ jobs:
           if ! command -v ffmpeg || ! command -v ffprobe; then brew install ffmpeg; fi
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-safari-vorbis-fixture
+          path: qa-fixture
+      - name: Verify original fixture transfer
+        run: cd qa-fixture && shasum -a 256 -c SHA256SUMS
       - name: Native Safari route and DSP evidence
         run: node scripts/native-safari-check.mjs
       - uses: actions/upload-artifact@v4
