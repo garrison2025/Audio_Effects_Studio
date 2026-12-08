@@ -713,7 +713,7 @@ export const toolContent={
     "steps": [
       "Choose Independent pitch (experimental) to preserve timing, or open Studio and choose Linked speed & pitch to adjust the speed ratio.",
       "Set semitones or enter the offset in cents; 100 cents equal one semitone.",
-      "Compare with the original and listen for time-stretch artifacts before downloading."
+      "Choose Standard or Detailed quality mode. Detailed uses a longer resampling filter and finer overlap search; processing takes more time and is not guaranteed to sound better. Compare with the original before downloading."
     ],
     "params": [
       [
