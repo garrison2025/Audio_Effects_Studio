@@ -89,3 +89,6 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Match pre-hydration rail geometry to the mobile collapsed state. */
 @media(max-width:980px){.tool-rail:not(.rail-ready)>:not(summary){display:none}.tool-rail:not(.rail-ready) summary:after{content:"⌄"}}
+
+/* Inline provenance links need a non-color affordance in both themes. */
+.guide-example a,.support-guide p a{ text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:1px; overflow-wrap:anywhere }
