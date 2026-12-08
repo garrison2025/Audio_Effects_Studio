@@ -1,3 +1,9 @@
 # Third-party code
 
 The browser MP3 encoder is unmodified **lamejs 1.2.1** (LGPL-3.0) by Alex Zhukov and LAME contributors. npm tarball integrity is pinned in package-lock.json. It is a standalone replaceable script loaded in a worker, not merged into application code. The build serves the corresponding package source and license texts at `/vendor/lamejs-source.tgz`; upstream source and build instructions: https://github.com/zhuker/lamejs. LGPL rights are not restricted. `use-strict` 1.0.1 is ISC (transitive package). Browser QA uses Playwright only in an isolated CI environment. No copyrighted music fixtures. Commercial deployment remains blocked pending license review, codec tests and other V1.3 gates.
+
+## Distribution review — 2026-12-08
+
+Upstream package metadata and lockfile identify lamejs 1.2.1 (LGPL-3.0) and use-strict 1.0.1 (ISC). See https://github.com/zhuker/lamejs/blob/master/LICENSE and https://www.gnu.org/licenses/lgpl-3.0.html (§4). The About and Terms pages link directly to the source archive and preserve modification/debugging rights. The new build audit compares the shipped encoder bytes, corresponding source files, upstream build scripts, full license texts and ISC notice against the installed pinned package and verifies HTML notices. This is a technical control, not a legal approval; reproducible replacement/relinking, complete applicable license obligations and jurisdiction-specific patent review still require final assessment.
+
+Fraunhofer's 2017 clarification states that the core patent licensing program ended on 23 April 2017, but warns against treating all implementations as automatically license-free: https://www.audioblog.iis.fraunhofer.com/mp3-software-patents-licenses . No patent clearance or rights in third-party user audio are asserted. Browser-native video codecs are separately conditional; no bundled proprietary codec is added. Keep production blocked pending final review.
