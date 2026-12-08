@@ -37,6 +37,23 @@ try{
   const result=await asyncExec(`const done=arguments[arguments.length-1];(async()=>{const D=await import('/assets/dsp.mjs'),E=await import('/assets/engine.mjs'),a=D.demo(44100,2),c=new AudioContext();try{const out=await E.render(a,[{type:'tempoPitch',enabled:true,params:{rate:0.8,mode:'preservePitch',independentSemitones:0}},{type:'eq',enabled:true,params:{bands:[{type:'peaking',frequencyHz:1000,Q:1,gainDb:2}]}},{type:'reverb',enabled:true,params:{wet:0.2,decaySeconds:0.5,preDelayMs:20,dampingHz:6000,irKind:'room',seed:1}}],new AbortController().signal);const rows=[];for(const bits of [16,24]){const b=await c.decodeAudioData(D.wav(out,bits));rows.push({bits,seconds:b.duration,channels:b.numberOfChannels,rate:b.sampleRate});}return {rows,sourceFrames:D.size(a),outputFrames:D.size(out),peak:D.peak(out),ua:navigator.userAgent};}finally{await c.close();}})().then(done,e=>done({error:String(e.stack||e)}));`);
   assert.ok(!result.error,result.error);assert.equal(result.rows.length,2);assert.ok(result.rows.every(r=>r.channels===2&&r.seconds>=2.49));assert.ok(Number.isFinite(result.peak));record('native Safari DSP + WAV16/24 decode',result);
   const parity=await asyncExec("const done=arguments[arguments.length-1];("+eqParityProbe.toString()+")().then(done,e=>done({error:String(e.stack||e)}));");assert.ok(!parity.error,parity.error);record('Native scheduled EQ automation / exact render parity',verifyEQParity(parity));
+  // Real WebDriver clicks: this verifies actual native UI and audible-path
+  // analyser, not physical speakers, hardware input or subjective quality.
+  await session('POST','/url',{url:base+'/audio-equalizer/'});
+  const click=async selector=>{const item=await session('POST','/element',{using:'css selector',value:selector});await session('POST','/element/'+item['element-6066-11e4-a52e-4f735466cecf']+'/click',{});};
+  await click('#studio');await click('#demo');
+  await wait(()=>exec('return document.querySelector("#status").textContent.startsWith("Ready ·")'),'native EQ demo render');
+  assert.ok(await exec('return !!document.querySelector(".eq-spectrum")'));
+  await exec('const p=AnalyserNode.prototype,read=p.getFloatFrequencyData;window.__nativeFFT={reads:0,nonSilent:0,maxDb:null,finiteBins:0};p.getFloatFrequencyData=function(bins){const result=read.call(this,bins);if(this.fftSize===4096){let max=-Infinity,n=0;for(const value of bins)if(Number.isFinite(value)){n++;max=Math.max(max,value);}const a=window.__nativeFFT;a.reads++;a.finiteBins=Math.max(a.finiteBins,n);if(max>-65){a.nonSilent++;a.maxDb=Math.max(a.maxDb??-Infinity,max);}}return result;};return true;');
+  await click('#play');
+  await wait(()=>exec('return document.querySelector(".eq-spectrum")?.nextElementSibling?.textContent.includes("Live monitor signal")'),'native playback FFT');
+  await wait(()=>exec('return window.__nativeFFT.nonSilent>=3 && window.__nativeFFT.finiteBins>20'),'non-silent native analyser data');
+  const fftProof=await exec('return window.__nativeFFT');assert.ok(fftProof.reads>=3&&fftProof.maxDb>-65);
+  await writeFile(root+'/safari-eq-live.png',Buffer.from(await session('GET','/screenshot'),'base64'));
+  await click('#stop');
+  await wait(()=>exec('return document.querySelector(".eq-spectrum")?.nextElementSibling?.textContent.includes("static snapshot")'),'native EQ stop');
+  record('Native Safari EQ workbench playback, actual monitor FFT and stop',{mode:'default protected render',actualAnalyser:fftProof,liveParametricEQ:'not established on this native UI path'});
+  await writeFile(root+'/safari-eq.png',Buffer.from(await session('GET','/screenshot'),'base64'));
   // Use real independent codec fixtures and the shipped decoder/worker on native Safari.
   // File objects are injected by WebDriver, not a physical file picker or download.
   const scratch=await mkdtemp(join(tmpdir(),'aes-safari-codecs-'));
