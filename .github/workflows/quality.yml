@@ -36,6 +36,7 @@ jobs:
             qa-browser/
             qa-seo/
             qa-pwa/
+            qa-budget/
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:

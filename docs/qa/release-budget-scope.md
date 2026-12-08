@@ -1,0 +1,3 @@
+# V1.3 §12.1 budget closure
+
+Previously the static audit inspected `dist/assets` only and the lab reported LCP/CLS targets without failing on a miss. This change checks raw uncompressed size of every regular file in `dist`, rejects symlinks, records top 15 and any oversized paths, and adds the report to existing CI artifacts. Lab targets use the existing mobile/desktop synthetic medians/maxima, failing on an observed LCP >2500ms, CLS >0.1, missing samples or initial JS >250KiB; single-click proxy values are diagnostics, not real INP. No new runtime code, dependencies, costs, or scheduled workflows. Field p75, actual mobile hardware and account-wide Cloudflare quota remain unverified. CI results pending; not production authorization.
