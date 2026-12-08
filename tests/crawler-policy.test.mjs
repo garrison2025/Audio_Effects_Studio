@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {crawlAllowed} from '../scripts/crawler-policy.mjs';
+test('wildcard permits all public pages',()=>assert.equal(crawlAllowed('User-agent: *\nAllow: /','OAI-SearchBot','/nightcore/'),true));
+test('specific managed block overrides wildcard allowance',()=>assert.equal(crawlAllowed('User-agent: OAI-SearchBot\nDisallow: /\nUser-agent: *\nAllow: /','OAI-SearchBot'),false));
+test('multi-agent and longest path, allow wins tie',()=>{const t='User-agent: Googlebot\nUser-agent: bingbot\nDisallow: /private/\nAllow: /private/public/\nDisallow: /same\nAllow: /same';assert.equal(crawlAllowed(t,'bingbot','/private/a'),false);assert.equal(crawlAllowed(t,'Googlebot','/private/public/a'),true);assert.equal(crawlAllowed(t,'Googlebot','/same'),true);});
+test('empty disallow, wildcard and end anchors',()=>{const t='User-agent: *\nDisallow:\nDisallow: /*.pdf$\nAllow: /good.pdf$';assert.equal(crawlAllowed(t,'Googlebot','/x.pdf'),false);assert.equal(crawlAllowed(t,'Googlebot','/good.pdf'),true);assert.equal(crawlAllowed(t,'Googlebot','/x.pdf/page'),true);});

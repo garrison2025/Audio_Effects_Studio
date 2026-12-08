@@ -99,6 +99,11 @@ jobs:
           CHECK_CUSTOM_HOST: 'true'
           LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: node scripts/live-preview-check.mjs
+      - name: Inspect effective robots, search crawler HTTP and host redirects
+        if: always() && github.event_name != 'pull_request'
+        env:
+          LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+        run: node scripts/public-crawler-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
