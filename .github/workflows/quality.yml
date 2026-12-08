@@ -51,6 +51,33 @@ jobs:
           path: qa-listening/
           if-no-files-found: warn
           retention-days: 14
+      - name: Install independent codec inspection tools (one-off recording QA)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+      - name: Acquire explicitly attributed recording excerpts (one-off QA)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
+        run: node scripts/prepare-recording-sources.mjs
+      - name: Generate label-blinded real-recording audition pack
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
+        env:
+          REAL_RECORDINGS: 'true'
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/listening-review-pack.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
+        with:
+          name: real-recording-listening-pack
+          path: |
+            qa-listening/
+            qa-recording-sources/sources.json
+            qa-recording-sources/ATTRIBUTION.txt
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify public preview HTTP and deployed version
         env:
           LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
