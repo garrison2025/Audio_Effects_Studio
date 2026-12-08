@@ -9,7 +9,7 @@ export const toolContent={
     "steps": [
       "Set Speed between 0.50× and 1.00×; linked mode lowers pitch by the same ratio.",
       "Increase Wet mix gradually; use Studio mode for decay and pre-delay. For a short social clip, loop a selected phrase in Studio and compare the exact rendered original/effect before exporting.",
-      "Enable the reverb tail for an uncut ending; listen before downloading."
+      "In Studio, keep the reverb tail enabled for an uncut ending; listen before downloading."
     ],
     "params": [
       [
@@ -95,7 +95,7 @@ export const toolContent={
     "fixture": "rhythm",
     "example": "The synthetic beat has 120 BPM. Enter 120 as original BPM and 90 as target; the ratio is 0.75× and eight seconds becomes about 10.67 seconds.",
     "steps": [
-      "Enter the source BPM, or detect the pulse and verify by tapping.",
+      "Enter the source BPM, or use Detect original BPM and verify by listening. For manual tapping, use BPM & Key Finder and send the confirmed original BPM back to Tempo Changer.",
       "Enter target BPM and apply the BPM ratio; confirm the speed is within range.",
       "Choose Preserve pitch or Linked speed & pitch, then audition and export."
     ],
@@ -711,7 +711,7 @@ export const toolContent={
     "fixture": "voice",
     "example": "The reference tone is 452 Hz. A +12 semitone independent shift targets 904 Hz, approximately an octave above, while attempting to retain duration.",
     "steps": [
-      "Choose Independent pitch to preserve timing, or linked mode to combine pitch and speed.",
+      "Choose Independent pitch (experimental) to preserve timing, or open Studio and choose Linked speed & pitch to adjust the speed ratio.",
       "Set semitones or enter the offset in cents; 100 cents equal one semitone.",
       "Compare with the original and listen for time-stretch artifacts before downloading."
     ],
