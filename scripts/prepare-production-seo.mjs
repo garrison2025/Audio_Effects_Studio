@@ -1,10 +1,11 @@
+import {siteIdentity} from '../src/site-identity.mjs';
 // Offline release manifest only. Never writes dist, enables indexing, or publishes.
 import {routes,supports} from '../src/routes.mjs';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const all=[...routes,...supports],byUrl=new Map(all.map(r=>[r.url,r]));
-const previewHost='audio-effects-studio.pages.dev';
+const previewHost=new URL(siteIdentity.previewOrigin).hostname;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
 export function makeReviewBundle({origin,indexableRoutes,aliases={},rehearsal=false}){
  const u=new URL(origin);
@@ -19,7 +20,7 @@ export function makeReviewBundle({origin,indexableRoutes,aliases={},rehearsal=fa
  }
  const abs=p=>origin+p;
  const entries=all.map(r=>{
-  const alias=aliases[r.url],index=included.has(r.url),crumbs=r.url==='/'?[{name:r.h1,item:abs('/')}]:[{name:'Audio Effects Studio',item:abs('/')},...(r.slug&&included.has('/tools/')?[{name:'All tools',item:abs('/tools/')}]:[]),{name:r.h1,item:abs(r.url)}];
+  const alias=aliases[r.url],index=included.has(r.url),crumbs=r.url==='/'?[{name:r.h1,item:abs('/')}]:[{name:siteIdentity.name,item:abs('/')},...(r.slug&&included.has('/tools/')?[{name:'All tools',item:abs('/tools/')}]:[]),{name:r.h1,item:abs(r.url)}];
   return {route:r.url,proposedHttpStatus:alias?301:200,indexCandidate:index,canonical:index?abs(r.url):null,redirectTarget:alias?abs(alias):null,robots:index?'index,follow':'noindex,nofollow',openGraph:index?{url:abs(r.url),title:r.title,description:r.description}:null,breadcrumb:index&&r.url!=='/'?{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))}:null};
  });
  const redirectEntries=Object.entries(aliases).sort(([a],[b])=>a.localeCompare(b)).map(([from,to])=>({from,proposedHttpStatus:301,target:abs(to),preserveQuery:true,registeredRoute:byUrl.has(from)}));

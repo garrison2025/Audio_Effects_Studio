@@ -1,3 +1,4 @@
+import {siteIdentity} from '../src/site-identity.mjs';
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -24,7 +25,7 @@ for(const r of all){const html=await readFile('dist'+r.url+'index.html','utf8');
 const escMeta=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 for(const r of all){
  const h=htmls.get(r.url);
- for(const [key,value] of [['og:title',r.title],['og:description',r.description],['og:site_name','Audio Effects Studio'],['og:type','website']]){
+ for(const [key,value] of [['og:title',r.title],['og:description',r.description],['og:site_name',siteIdentity.name],['og:type','website']]){
   assert.ok(h.includes('<meta property="'+key+'" content="'+escMeta(value)+'">'),'Missing/mismatched '+key+' '+r.url);
  }
  const matches=[...h.matchAll(/<script type="application\/ld\+json" id="tool-schema">([\s\S]*?)<\/script>/g)];

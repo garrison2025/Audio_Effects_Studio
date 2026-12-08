@@ -1,9 +1,9 @@
-# Audio Effects Studio
-Browser-local, ad-free V1.3 development preview. Business status: PENDING_NEW_ENTRANT_VALIDATION. No production launch, advertising, paid service or domain purchase is authorized by this preview.
+# Slowed Reverb Tools
+Browser-local, ad-free V1.3 development preview. Business status: PENDING_NEW_ENTRANT_VALIDATION. The owner reports purchasing slowedreverbtools.com on 2026-12-08 and adding it to Cloudflare; public contact: contact@slowedreverbtools.com. No production indexing, advertising or paid service is enabled by this preview.
 
 ## Run
 Node 22. `npm ci`, `npm run check`, then `npm run dev` (http://localhost:4173/).
-Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, Node 22. No backend, database or runtime external API. Preview is noindex; production canonical, sitemap, domain, email and monetization remain gated.
+Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, Node 22. No backend, database or runtime external API. Preview is noindex; formal domain and email are recorded. Pages custom hostname/TLS, mailbox delivery, production canonical/sitemap and monetization remain separately gated. See [domain setup](docs/DOMAIN-SETUP.md).
 
 ## Implemented preview
 - 23 tool routes and six support routes; shared workbench, source selection, A/B, waveform transport, effect chain, local WAV/MP3 export.

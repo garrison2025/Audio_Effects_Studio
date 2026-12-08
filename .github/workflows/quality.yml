@@ -93,6 +93,12 @@ jobs:
         env:
           LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: node scripts/live-preview-check.mjs
+      - name: Observe owner-provided custom hostname (nonblocking, preview policy)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          CHECK_CUSTOM_HOST: 'true'
+          LIVE_PREVIEW_STRICT: 'false'
+        run: node scripts/live-preview-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
