@@ -51,6 +51,15 @@ jobs:
           path: qa-listening/
           if-no-files-found: warn
           retention-days: 14
+      - name: Install independent codec inspection tools (one-off recording QA)
+        if: github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Acquire explicitly attributed recording excerpts (one-off QA)
         if: github.event_name == 'pull_request' && github.head_ref == 'qa/musical-listening-evidence'
         run: node scripts/prepare-recording-sources.mjs
