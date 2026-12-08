@@ -8,7 +8,7 @@ export const toolContent={
     "example": "Start with a 120 BPM synthetic rhythm, choose 0.87× and compare the original with the effect. Without the tail, eight seconds becomes about 9.20 seconds.",
     "steps": [
       "Set Speed between 0.50× and 1.00×; linked mode lowers pitch by the same ratio.",
-      "Increase Wet mix gradually; use Studio mode for decay and pre-delay.",
+      "Increase Wet mix gradually; use Studio mode for decay and pre-delay. For a short social clip, loop a selected phrase in Studio and compare the exact rendered original/effect before exporting.",
       "Enable the reverb tail for an uncut ending; listen before downloading."
     ],
     "params": [
@@ -140,7 +140,7 @@ export const toolContent={
     "example": "Load the eight-second stereo example: its left and right signals differ. Enable Separate stereo channels and select the square 1080 × 1080 preset.",
     "steps": [
       "Select the whole track or a source selection.",
-      "Choose peak or RMS envelope, mirrored or line style, separate channels and colors.",
+      "Choose Classic Envelope for analysis, Gradient Poster for cover artwork, Rounded Podcast Bars for a speech clip, or Minimal Trace for an editorial layout; refine density, amplitude, width and colors.",
       "Select transparent or solid background and dimensions; export PNG or SVG."
     ],
     "params": [
@@ -185,7 +185,7 @@ export const toolContent={
     "steps": [
       "Import audio or use the known-reference example.",
       "Review beat grid, half/double candidates where available and key confidence; manually confirm BPM.",
-      "Use the queue for multiple originals or send confirmed tempo to Tempo Changer; download CSV."
+      "For DJ library preparation, queue multiple original files, sort estimated BPM and key, confirm ambiguous tempos and download the table or estimated beat timestamps; send a confirmed source tempo to Tempo Changer."
     ],
     "params": [
       [
@@ -535,7 +535,7 @@ export const toolContent={
     "fixture": "rhythm",
     "example": "Load the rhythmic fixture and choose Spectrum Bars, square 1080 × 1080, title and color. Compare with Radial Spectrum or Live Waveform before exporting.",
     "steps": [
-      "Choose one of 16 templates, aspect ratio, colors and text.",
+      "For a music teaser, choose portrait 9:16; for square cover artwork choose 1:1; for a longer desktop visualizer choose 720p landscape. Browse rendered previews of all 16 original templates.",
       "Adjust sensitivity and smoothing; use an owned or licensed background image.",
       "Export a static frame or video up to 60 seconds. Supported desktop offline encoders can export up to 150 seconds at 720p landscape, subject to memory and file-size checks."
     ],
