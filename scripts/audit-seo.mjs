@@ -1,9 +1,19 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {routes,supports} from '../src/routes.mjs';
 import {toolContent} from '../src/tool-content.mjs';
 const source=JSON.parse(await readFile('seo/seo-keywords.json','utf8')),rows=source.rows,active=new Set(['PRIMARY','SECONDARY','LONGTAIL','FAQ']),roles=new Set([...active,'NATURAL','CONDITIONAL','REVIEW','EXCLUDE']);
 assert.equal(rows.length,537);assert.equal(rows.filter(r=>active.has(r.role)).length,204);assert.equal(new Set(rows.map(r=>r.country+'\\0'+r.keyword)).size,537);
+// Source baseline extracted directly from the original V1.3 Markdown Appendices B/D.
+const ordered=rows.slice().sort((a,b)=>a.country<b.country?-1:a.country>b.country?1:a.keyword<b.keyword?-1:a.keyword>b.keyword?1:0);
+const sourceHash=fields=>createHash('sha256').update(ordered.map(r=>fields.map(f=>String(r[f])).join('\x1f')+'\n').join(''),'utf8').digest('hex');
+const provenance={
+ appendixB:sourceHash(['country','keyword','targetUrl','competitorRank','competitorTraffic','competitorUrl','originalStatus']),
+ appendixD:sourceHash(['country','keyword','targetUrl','volume','kd','cpcUsd','role','placement','reason'])
+};
+assert.equal(provenance.appendixB,'57fce9dadbce763a0fdbbd7b097706ee067dd0fdacb4cffce6e517dc77566c08','Original Appendix B evidence changed; review source and authorized migration');
+assert.equal(provenance.appendixD,'2119055b538dfa17dcbbe111de143e55bcdee02b42d4a19b008394a5f9523077','Original Appendix D baseline changed; preserve history and document approved migration');
 const routeMap=new Map(routes.map(r=>[r.url,r])),countryMap=new Map(),issues=[];
 for(const r of rows){assert.ok(['US','UK'].includes(r.country));assert.ok(typeof r.keyword==='string'&&r.keyword.trim());assert.ok(Number.isFinite(r.volume)&&r.volume>=0);assert.ok(r.kd===null||(Number.isFinite(r.kd)&&r.kd>=0&&r.kd<=100));assert.ok(Number.isFinite(r.cpcUsd)&&r.cpcUsd>=0);assert.ok(routeMap.has(r.targetUrl));assert.ok(roles.has(r.role));assert.equal(r.serpStatus,'PENDING');assert.notEqual(r.implementationStatus,'PASS');const key=r.keyword.toLowerCase();if(countryMap.has(key))assert.equal(countryMap.get(key),r.targetUrl,'Country URL conflict: '+key);countryMap.set(key,r.targetUrl);}
 assert.deepEqual(Object.keys(toolContent).sort(),routes.map(r=>r.slug).sort());
@@ -11,5 +21,18 @@ const all=[...routes,...supports],htmls=new Map(),heads=new Set(),titles=new Set
 for(const r of all){const html=await readFile('dist'+r.url+'index.html','utf8');htmls.set(r.url,html);for(const [re,set,type] of [[/<h1>([^<]*)<\/h1>/,heads,'H1'],[/<title>([^<]*)<\/title>/,titles,'title'],[/<meta name="description" content="([^"]+)"/,descriptions,'description']]){const value=html.match(re)?.[1];assert.ok(value,type+' missing '+r.url);assert.ok(!set.has(value),type+' duplicate '+r.url);set.add(value);}assert.ok(html.includes('noindex,nofollow'));assert.ok(!html.includes('rel="canonical"'),'Preview must not claim a production canonical');for(const match of html.matchAll(/href="(\/[^"#?]*)"/g)){const dest=match[1];if(dest.endsWith('/')){assert.ok(incoming.has(dest),'Broken internal route '+dest);if(dest!==r.url)incoming.set(dest,incoming.get(dest)+1);}}}
 for(const [url,n] of incoming)assert.ok(n>0,'Orphan route: '+url);
 const contentChecks=[],placementChecks=[];for(const route of routes){const c=toolContent[route.slug],html=htmls.get(route.url);assert.ok(html.includes('data-tool-content="'+route.slug+'"'));assert.ok(c.input&&c.output&&c.example&&c.fixture&&c.steps.length>=3&&c.params.length>=3&&c.faq.length>=3);assert.ok(c.params.every(p=>p.length===3&&p.every(Boolean)));assert.ok(c.faq.every(p=>p.length===2&&p.every(Boolean)));assert.ok(route.related.length>=3&&route.related.length<=6);const region=html.match(/<article class="article tool-guide"[\s\S]*?<\/article>/)?.[0];assert.ok(region&&region.includes('id="load-example"'));const normalize=s=>s.toLowerCase().replace(/&amp;/g,' and ').replace(/&/g,' and ').replace(/<[^>]*>/g,' ').replace(/[^a-z0-9]+/g,' ').trim(),visible=normalize(region+' '+route.title+' '+route.h1+' '+route.description);contentChecks.push({url:route.url,heading:c.heading,steps:c.steps.length,parameters:c.params.length,faq:c.faq.length,example:c.fixture,status:'STATIC_CONTENT_PRESENT'});const proposed=rows.filter(r=>r.targetUrl===route.url&&active.has(r.role)),primary=proposed.filter(r=>r.role==='PRIMARY');assert.ok(primary.length>0,'Missing proposed primary '+route.url);const terms=new Set(route.proposedTerms.map(t=>t.toLowerCase()));for(const r of proposed){placementChecks.push({country:r.country,keyword:r.keyword,url:r.targetUrl,role:r.role,plannedPlacement:r.placement,exactNormalizedPhrasePresent:(' '+visible+' ').includes(' '+normalize(r.keyword)+' '),status:'MANUAL_INTENT_REVIEW_REQUIRED'});}for(const r of proposed)if(!terms.has(r.keyword.toLowerCase()))issues.push({severity:'REVIEW',country:r.country,keyword:r.keyword,url:r.targetUrl,expected:r.placement,actual:'Not in runtime proposedTerms; inspect natural wording',evidence:'Appendix D'});}
-await mkdir('qa-seo',{recursive:true});await writeFile('qa-seo/keyword-audit.json',JSON.stringify({source:source.source,preview:true,rows:537,proposedActive:204,routeCount:routes.length,serpStatus:'PENDING',contentReview:'STATIC_CONTENT_PRESENT_MANUAL_REVIEW_PENDING',contentChecks,placementChecks,issues},null,2));
+await mkdir('qa-seo',{recursive:true});await writeFile('qa-seo/keyword-audit.json',JSON.stringify({source:source.source,provenance,preview:true,rows:537,proposedActive:204,routeCount:routes.length,serpStatus:'PENDING',contentReview:'STATIC_CONTENT_PRESENT_MANUAL_REVIEW_PENDING',contentChecks,placementChecks,issues},null,2));
 console.log('SEO registry: 537 country-keywords, 204 proposed targets, 23 tool URLs, 29 static pages; '+issues.length+' mapping review notes; 23 task-specific guide checks passed; manual SERP and natural-language review pending.');
+
+const csvCell=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+const columns=['country','keyword','targetUrl','role','volume','kd','cpcUsd','historicalCompetitorUrl','googleReviewUrl','plannedPlacement','phraseObserved','serpReviewStatus','observedCountry','observedDevice','observedAt','organicTop10Evidence','intentDecision','evidenceId','reviewerNotes'];
+const queue=rows.filter(r=>active.has(r.role)).map(r=>{
+ const place=placementChecks.find(p=>p.country===r.country&&p.keyword===r.keyword);
+ const u=new URL('https://www.google.com/search');u.searchParams.set('q',r.keyword);u.searchParams.set('gl',r.country==='UK'?'gb':'us');u.searchParams.set('hl','en');u.searchParams.set('pws','0');
+ return {country:r.country,keyword:r.keyword,targetUrl:r.targetUrl,role:r.role,volume:r.volume,kd:r.kd,cpcUsd:r.cpcUsd,historicalCompetitorUrl:r.competitorUrl,googleReviewUrl:u.href,plannedPlacement:r.placement,phraseObserved:place.exactNormalizedPhrasePresent,serpReviewStatus:'PENDING'};
+}).sort((a,b)=>Number(b.role==='PRIMARY')-Number(a.role==='PRIMARY')||b.volume-a.volume||a.keyword.localeCompare(b.keyword));
+assert.equal(queue.length,204);
+const csv=items=>columns.map(csvCell).join(',')+'\n'+items.map(r=>columns.map(k=>csvCell(r[k])).join(',')).join('\n')+'\n';
+await writeFile('qa-seo/serp-review-queue.csv',csv(queue));
+await writeFile('qa-seo/primary-review-queue.csv',csv(queue.filter(r=>r.role==='PRIMARY')));
+console.log('Original Appendix B/D SHA-256 verified; 204 review rows and 28 primary rows generated. Country query links are review shortcuts, not verified geographic SERP evidence.');
