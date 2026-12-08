@@ -2,7 +2,7 @@
 
 Scope freeze: 23 tool entries, 29 routes, 54 presets, 16 visual templates. V1.3 §§11.2, 12 and 13 remain authoritative. No further 300-second video, general realtime DSP, extra routes, accounts or paid dependencies. This is a closure register, not production approval.
 
-Verified deployed preview: main 05982403, GitHub Actions 47987887901, 29 exact page bodies and matching asset/SW integrity; noindex and no ads remain deliberate.
+Verified deployed preview: main b7a77600, GitHub Actions 47989697844, 29 exact page bodies and matching asset/SW integrity; noindex and no ads remain deliberate.
 
 | Gate | Verified evidence | Open evidence / acceptance |
 |---|---|---|
@@ -17,9 +17,9 @@ Verified deployed preview: main 05982403, GitHub Actions 47987887901, 29 exact p
 
 ## V1.3 §13 commercial gates (not passed)
 
-- A: independently evidenced newer entrant launch, ownership/relationship and real non-brand traffic growth; weak-growth comparator. Song Peel and slowedandreverb.io are linked by first-party terms and tool directory; treat as one operator. Historical Semrush exports are not current traffic. No inferred launch dates from domain age.
+- A: independently evidenced newer entrant launch, ownership/relationship and real non-brand traffic growth; weak-growth comparator. Song Peel and slowedandreverb.io are linked by first-party terms and tool directory; treat as one operator. Historical Semrush exports are not current traffic. New candidates convertislowed.app, soundbench.net, songslower.com, wavetinker.com and slowed-reverb.com lack validated non-brand organic traffic series; see issue #24 comment 7506507912. No inferred launch dates from domain age.
 - B: actual US/UK Google organic top 10 by date/device/market for priority terms and tasks; existing 204-row review queue and original 537 research records retained. Unknown if unavailable, no fabricated rankings or CPC.
-- C: three practical AI-alternative comparisons (slowed + reverb export, preserve-pitch speed, waveform PNG). Record exact inputs, settings, files, time and limitations. Privacy and convenience are hypotheses until compared.
+- C: PARTIAL — three actual browser tasks passed (47989225257); independent AI-authored local Python/SciPy/FFmpeg replacement produced all three outputs from the same source. See [actual comparison evidence](qa/ai-alternative-2026-12-08.md). Public AI/search alternatives, matched human workflow time and listening remain pending. No speed or general resilience verdict.
 - D: commercial approval/RPM and codec/rights checks. Do not promise revenue; record actual ad eligibility and scenarios.
 - E: update decision ledger with sources and evidence. No domain purchase or production publication before applicable approvals and GO.
 
