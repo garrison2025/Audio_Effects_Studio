@@ -1,5 +1,5 @@
 // Desktop-only feasibility benchmark. Public UI stays at 60 s until this passes.
-import {spawn,execFileSync} from 'node:child_process';
+import {spawn,execFileSync,spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {mkdir,writeFile,readFile,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -36,13 +36,19 @@ try{
  Object.assign(report,stats,{wallSeconds:(Date.now()-started)/1000});
  assert.ok(stats.mobileRejected&&stats.hdRejected&&stats.oversizeRejected);
  assert.ok(stats.bytes>100000&&stats.bytes<=48*1024*1024);
- const json=(args)=>JSON.parse(execFileSync('ffprobe',['-v','error',...args,'-of','json',path],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:180000}));
+ const json=(args)=>{const p=spawnSync('ffprobe',['-v','error',...args,'-of','json',path],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:180000});assert.equal(p.status,0,p.stderr||String(p.error));assert.equal(p.stderr.trim(),'','FFprobe emitted decode/packet errors: '+p.stderr);return JSON.parse(p.stdout);};
+ const decoded=spawnSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',path,'-map','0:v:0','-map','0:a:0','-f','null','-'],{encoding:'utf8',maxBuffer:4*1024*1024,timeout:180000});
+ assert.equal(decoded.status,0,decoded.stderr||String(decoded.error));assert.equal(decoded.stderr.trim(),'','Independent full decode reported errors');report.fullDecode='PASS';
  const m=json(['-show_streams','-show_format','-count_frames']),v=m.streams.find(s=>s.codec_type==='video'),a=m.streams.find(s=>s.codec_type==='audio');
  assert.ok(v&&a);assert.equal(v.width,1280);assert.equal(v.height,720);assert.equal(v.avg_frame_rate,'30/1');assert.equal(Number(v.nb_read_frames),duration*30);assert.equal(a.codec_name,'opus');assert.equal(Number(a.sample_rate),48000);assert.equal(a.channels,2);assert.ok(Math.abs(Number(m.format.duration)-duration)<.1);
  const packets=json(['-show_packets','-show_entries','packet=stream_index,pts_time,duration_time']).packets;
  const range=idx=>{const p=packets.filter(x=>x.stream_index===idx&&Number.isFinite(Number(x.pts_time)));return {start:Math.min(...p.map(x=>Number(x.pts_time))),end:Math.max(...p.map(x=>Number(x.pts_time)+(Number(x.duration_time)||0))),packets:p.length};};
  const vr=range(v.index),ar=range(a.index);assert.ok(Math.abs(vr.start-ar.start)<=.1);assert.ok(Math.abs(vr.end-ar.end)<=.1);
  assert.ok(Math.abs(vr.end-duration)<=.1);assert.ok(Math.abs(ar.end-duration)<=.1);
+ assert.ok(ar.packets>=duration*50-2&&ar.packets<=duration*50+3,'Unexpected Opus packet count '+ar.packets);
+ const audioPackets=packets.filter(p=>p.stream_index===a.index&&Number.isFinite(Number(p.pts_time)));
+ for(let i=1;i<audioPackets.length;i++){const delta=Number(audioPackets[i].pts_time)-Number(audioPackets[i-1].pts_time);assert.ok(delta>=.018&&delta<=.022,'Unexpected Opus cadence '+delta);}
+
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
  const file=await readFile(path);assert.equal(file.length,stats.bytes);
  Object.assign(report,{status:'PASS',video:{codec:v.codec_name,frames:Number(v.nb_read_frames),fps:v.avg_frame_rate,width:v.width,height:v.height,...vr},audio:{codec:a.codec_name,rate:Number(a.sample_rate),channels:a.channels,...ar},duration:Number(m.format.duration),startSkewMs:Math.abs(vr.start-ar.start)*1000,endSkewMs:Math.abs(vr.end-ar.end)*1000,sha256:createHash('sha256').update(file).digest('hex'),limitations:['Packet timestamp alignment, not independent perceptual/content sync','No real mobile, no 1080p, no MediaRecorder fallback, no blanket full-song guarantee']});
