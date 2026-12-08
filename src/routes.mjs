@@ -5,7 +5,7 @@ export const routes=[
     "h1": "Slowed & Reverb Generator",
     "group": "Remix",
     "primary": "slowed and reverb",
-    "description": "Create slowed and reverb audio online for free. Adjust speed and reverb, preview your remix, and download WAV or MP3. No uploads or account needed.",
+    "description": "Slow down a song and add reverb online. Adjust speed and reverb, preview your remix, then export WAV or MP3 for free. Audio stays in your browser.",
     "title": "Free Slowed and Reverb Generator | Slowed Reverb Tools",
     "guide": "Use the default linked pitch for the classic lower-pitched slowed sound. In Studio, Preserve pitch is an experimental alternative. Keep the reverb tail if you want the last note to decay naturally.",
     "question": "Why does the track sound lower?",
