@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {routes,supports} from '../src/routes.mjs';
@@ -33,6 +33,13 @@ for(const r of all){
 }
 console.log('SEO metadata: 29 OpenGraph description sets and 23 WebApplication JSON-LD blocks verified; production URL/image/breadcrumb pending.');
 for(const [url,n] of incoming)assert.ok(n>0,'Orphan route: '+url);
+const demoDigest=createHash('sha256');
+for(const f of (await readdir('dist/assets')).filter(f=>/\.(mjs|js)$/.test(f)).sort()){demoDigest.update(f+'\0');demoDigest.update(await readFile('dist/assets/'+f));}
+demoDigest.update(await readFile('package-lock.json'));
+const demoVersion=demoDigest.digest('hex').slice(0,16);
+for(const r of routes){const h=htmls.get(r.url);assert.ok(h.includes('data-example-revision="'+demoVersion+'"'),'Example revision mismatch '+r.url);assert.ok(h.includes('Generator source'));assert.ok(h.includes('Values describe the generated source, not measured output.'));}
+assert.ok(htmls.get('/about/').includes('Source change history'));
+console.log('SEO demo provenance: 23 source references and deterministic shipped-code revision '+demoVersion+' verified.');
 const contentChecks=[],placementChecks=[];for(const route of routes){const c=toolContent[route.slug],html=htmls.get(route.url);assert.ok(html.includes('data-tool-content="'+route.slug+'"'));assert.ok(c.input&&c.output&&c.example&&c.fixture&&c.steps.length>=3&&c.params.length>=3&&c.faq.length>=3);assert.ok(c.params.every(p=>p.length===3&&p.every(Boolean)));assert.ok(c.faq.every(p=>p.length===2&&p.every(Boolean)));assert.ok(route.related.length>=3&&route.related.length<=6);const region=html.match(/<article class="article tool-guide"[\s\S]*?<\/article>/)?.[0];assert.ok(region&&region.includes('id="load-example"'));const normalize=s=>s.toLowerCase().replace(/&amp;/g,' and ').replace(/&/g,' and ').replace(/<[^>]*>/g,' ').replace(/[^a-z0-9]+/g,' ').trim(),visible=normalize(region+' '+route.title+' '+route.h1+' '+route.description);contentChecks.push({url:route.url,heading:c.heading,steps:c.steps.length,parameters:c.params.length,faq:c.faq.length,example:c.fixture,status:'STATIC_CONTENT_PRESENT'});const proposed=rows.filter(r=>r.targetUrl===route.url&&active.has(r.role)),primary=proposed.filter(r=>r.role==='PRIMARY');assert.ok(primary.length>0,'Missing proposed primary '+route.url);const terms=new Set(route.proposedTerms.map(t=>t.toLowerCase()));for(const r of proposed){placementChecks.push({country:r.country,keyword:r.keyword,url:r.targetUrl,role:r.role,plannedPlacement:r.placement,exactNormalizedPhrasePresent:(' '+visible+' ').includes(' '+normalize(r.keyword)+' '),status:'MANUAL_INTENT_REVIEW_REQUIRED'});}for(const r of proposed)if(!terms.has(r.keyword.toLowerCase()))issues.push({severity:'REVIEW',country:r.country,keyword:r.keyword,url:r.targetUrl,expected:r.placement,actual:'Not in runtime proposedTerms; inspect natural wording',evidence:'Appendix D'});}
 await mkdir('qa-seo',{recursive:true});await writeFile('qa-seo/keyword-audit.json',JSON.stringify({source:source.source,provenance,preview:true,rows:537,proposedActive:204,routeCount:routes.length,serpStatus:'PENDING',contentReview:'STATIC_CONTENT_PRESENT_MANUAL_REVIEW_PENDING',contentChecks,placementChecks,issues},null,2));
 console.log('SEO registry: 537 country-keywords, 204 proposed targets, 23 tool URLs, 29 static pages; '+issues.length+' mapping review notes; 23 task-specific guide checks passed; manual SERP and natural-language review pending.');
