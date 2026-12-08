@@ -537,7 +537,7 @@ export const toolContent={
     "steps": [
       "For a music teaser, choose portrait 9:16; for square cover artwork choose 1:1; for a longer desktop visualizer choose 720p landscape. Browse rendered previews of all 16 original templates.",
       "Adjust sensitivity and smoothing; use an owned or licensed background image.",
-      "Export a static frame or video up to 60 seconds. Supported desktop offline encoders can export up to 150 seconds at 720p landscape, subject to memory and file-size checks."
+      "Export a static frame or video up to 60 seconds. Supported desktop offline encoders can export up to 180 seconds at 720p landscape, subject to memory and file-size checks."
     ],
     "params": [
       [

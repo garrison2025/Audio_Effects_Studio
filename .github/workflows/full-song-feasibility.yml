@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   long-video:
-    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'qa/full-song-video-feasibility' || github.head_ref == 'ux/waveform-and-long-video')
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'qa/full-song-video-feasibility' || github.head_ref == 'ux/waveform-and-long-video' || github.head_ref == 'qa/180-second-video-boundary')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -28,7 +28,7 @@ jobs:
           sudo apt-get install -y ffmpeg
           /usr/bin/ffmpeg -version | head -n 1
           /usr/bin/ffprobe -version | head -n 1
-      - name: Actual 150-second offline WebM encoding and independent validation
+      - name: Actual 180-second offline WebM encoding and independent validation
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-long/node_modules/playwright/index.mjs" node scripts/long-video-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
