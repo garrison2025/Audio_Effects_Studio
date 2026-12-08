@@ -137,3 +137,6 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Effect-chain affordances: full name, explicit bypass state and reachable actions. */
 .fx{display:grid;grid-template-columns:auto minmax(0,1fr) repeat(3,auto);gap:5px}.fx span{min-width:0;line-height:1.4;font-size:12px}.fx button{min-width:30px}.fx-bypassed span{color:var(--muted)}.fx [data-fx-action=toggle][aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}@media(max-width:700px),(pointer:coarse){.fx{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px}.fx span{grid-column:1/-1;grid-row:1;font-size:13px;font-weight:600}.fx button{min-width:0;min-height:44px;font-size:13px;padding:6px}.fx [data-fx-action=toggle]{grid-row:2;grid-column:1}}
+
+/* Frequency probe supports keyboard and tap without blocking vertical scroll. */
+.spectral-probe{cursor:crosshair;touch-action:pan-y}.spectral-probe:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.spectral-probe-help{display:block;line-height:1.5;font-size:12px}.spectral-readout{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
