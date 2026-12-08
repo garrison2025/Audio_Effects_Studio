@@ -1,4 +1,7 @@
-import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile,readdir,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {routes,supports} from '../src/routes.mjs';
 
@@ -28,7 +31,7 @@ try {
       const support=supports.some(s=>s.url===r.url)&&r.url!=='/tools/';
       const supportBody=!support||/data-support-content=/.test(html);
       const expected=await readFile('dist'+r.url+'index.html');
-      add(r.url,response.status===200&&/\bnoindex\b/i.test(robots)&&noindexMeta&&ownOnly('script-src')&&ownOnly('connect-src')&&localScripts&&supportBody&&/<h1>/i.test(html),
+      add(r.url,response.status===200&&/\bnoindex\b/i.test(robots)&&noindexMeta&&ownOnly('script-src')&&ownOnly('connect-src')&&localScripts&&supportBody&&/<h1>/i.test(html)&&hash(expected)===hash(response.body),
         {httpStatus:response.status,noindexHeader:robots,noindexMeta,localScripts,restrictedCsp:ownOnly('script-src')&&ownOnly('connect-src'),supportBody,bodyMatchesBuild:hash(expected)===hash(response.body)});
     }catch(error){add(r.url,false,{error:String(error.message)});}
   };
@@ -36,6 +39,31 @@ try {
   const sw=await request('/sw.js'),expectedSw=await readFile('dist/sw.js');
   report.fingerprint={expected:hash(expectedSw),actual:hash(sw.body),matches:sw.status===200&&hash(expectedSw)===hash(sw.body)};
   add('service worker version fingerprint',report.fingerprint.matches,{httpStatus:sw.status});
+  // Check bytes of each independently served runtime asset, not just the SW declaration.
+  const runtimePaths=[...(await readdir('dist/assets')).map(x=>'/assets/'+x),'/logo.svg','/manifest.webmanifest','/vendor/lame.min.js','/vendor/LICENSES.txt'].sort();
+  const assetCheck=async path=>{
+    try{const actual=await request(path),expected=await readFile('dist'+path),matches=hash(expected)===hash(actual.body);
+      add('asset '+path,actual.status===200&&matches,{httpStatus:actual.status,expectedSHA256:hash(expected),actualSHA256:hash(actual.body),matches});
+    }catch(error){add('asset '+path,false,{error:String(error.message)});}
+  };
+  for(let i=0;i<runtimePaths.length;i+=5)await Promise.all(runtimePaths.slice(i,i+5).map(assetCheck));
+  // tar/gzip metadata can change between independent builds. Compare actual member names and contents.
+  const temp=await mkdtemp(join(tmpdir(),'aes-live-license-'));
+  try{
+    const response=await request('/vendor/lamejs-source.tgz'),download=join(temp,'download.tgz'),local='dist/vendor/lamejs-source.tgz';
+    if(response.status!==200||response.body.length>5*1024*1024)throw Error('Unexpected license archive HTTP status or size');
+    await writeFile(download,response.body);
+    const members=file=>execFileSync('tar',['-tzf',file],{encoding:'utf8',maxBuffer:2*1024*1024,timeout:15000}).trim().split('\n').sort();
+    const expected=members(local),actual=members(download);
+    if(JSON.stringify(expected)!==JSON.stringify(actual))throw Error('Archive member list mismatch');
+    if(expected.some(p=>!p.startsWith('lamejs-source/')||p.split('/').includes('..')))throw Error('Unsafe archive member');
+    const files=expected.filter(p=>!p.endsWith('/'));
+    // Read to stdout only: never unpack remote paths into the working tree.
+    const member=(file,path)=>execFileSync('tar',['-xOzf',file,path],{maxBuffer:16*1024*1024,timeout:15000});
+    const differences=files.filter(path=>hash(member(local,path))!==hash(member(download,path)));
+    add('public encoder corresponding source archive',differences.length===0,{httpStatus:response.status,bytes:response.body.length,comparedFiles:files.length,differences});
+  }catch(error){add('public encoder corresponding source archive',false,{error:String(error.message)});}
+  finally{await rm(temp,{recursive:true,force:true});}
   const robots=await request('/robots.txt'),robotText=robots.body.toString('utf8');
   add('robots permits reading preview noindex',robots.status===200&&/^Allow:\s*\/\s*$/im.test(robotText)&&!/^Disallow:\s*\/\s*$/im.test(robotText),{httpStatus:robots.status});
   const missing=await request('/aes-qa-nonexistent-404-6f2b9/');
