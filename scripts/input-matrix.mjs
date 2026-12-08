@@ -1,3 +1,4 @@
+import {release} from 'node:os';
 import {spawn,execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {mkdir,readFile,writeFile,rm} from 'node:fs/promises';
@@ -5,7 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {pcm,wav,spectrum} from '../src/dsp.mjs';
 const pw=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),engine=process.env.BROWSER_ENGINE||'chromium',base='http://127.0.0.1:4185',folder='qa-input',scratch=folder+'/fixtures',server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4185'}});
-const sr=44100,seconds=2,fixture=Buffer.from(wav(pcm(sr,[Float32Array.from({length:sr*seconds},(_,i)=>.15*Math.sin(i*2*Math.PI*440/sr))]),16)),hash=b=>createHash('sha256').update(b).digest('hex'),formats=[['wav','audio/wav',[]],['mp3','audio/mpeg',['-c:a','libmp3lame','-b:a','192k']],['flac','audio/flac',['-c:a','flac']],['m4a','audio/mp4',['-c:a','aac','-b:a','128k']],['ogg','audio/ogg',['-c:a','libvorbis','-q:a','4']]],report={engine,platform:process.platform,scope:'Synthetic original tone; actual FFmpeg-produced inputs and browser exports. Additional codecs can be explicitly unsupported; core WAV/MP3 must pass. Permission denial is an injected API rejection, not physical microphone testing.',results:[],permission:[]};let browser;
+const sr=44100,seconds=2,fixture=Buffer.from(wav(pcm(sr,[Float32Array.from({length:sr*seconds},(_,i)=>.15*Math.sin(i*2*Math.PI*440/sr))]),16)),hash=b=>createHash('sha256').update(b).digest('hex'),formats=[['wav','audio/wav',[]],['mp3','audio/mpeg',['-c:a','libmp3lame','-b:a','192k']],['flac','audio/flac',['-c:a','flac']],['m4a','audio/mp4',['-c:a','aac','-b:a','128k']],['ogg','audio/ogg',['-c:a','libvorbis','-q:a','4']]],report={engine,platform:process.platform,osRelease:release(),arch:process.arch,scope:'Synthetic original tone; actual FFmpeg-produced inputs and browser exports. Additional codecs can be explicitly unsupported; core WAV/MP3 must pass. Permission denial is an injected API rejection, not physical microphone testing.',results:[],permission:[]};let browser;
 async function poll(label,fn,ms=30000){let end=Date.now()+ms;while(Date.now()<end){let r=await fn();if(r)return r;await new Promise(r=>setTimeout(r,150));}throw Error(label+' timed out');}
 await mkdir(scratch,{recursive:true});await writeFile(scratch+'/source.wav',fixture);
 async function ready(p){return poll('render',()=>p.evaluate(()=>document.querySelector('#status').textContent.startsWith('Ready ·')&&!document.querySelector('#export').disabled));}
