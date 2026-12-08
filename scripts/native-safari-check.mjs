@@ -1,3 +1,4 @@
+import {eqParityProbe,verifyEQParity} from './eq-parity-probe.mjs';
 // Actual installed Safari via Apple's W3C WebDriver, not Playwright WebKit.
 import assert from 'node:assert/strict';
 import {spawn,execFileSync} from 'node:child_process';
@@ -35,6 +36,7 @@ try{
   record('real UI demo import and processing',await exec('return document.querySelector("#status").textContent'));
   const result=await asyncExec(`const done=arguments[arguments.length-1];(async()=>{const D=await import('/assets/dsp.mjs'),E=await import('/assets/engine.mjs'),a=D.demo(44100,2),c=new AudioContext();try{const out=await E.render(a,[{type:'tempoPitch',enabled:true,params:{rate:0.8,mode:'preservePitch',independentSemitones:0}},{type:'eq',enabled:true,params:{bands:[{type:'peaking',frequencyHz:1000,Q:1,gainDb:2}]}},{type:'reverb',enabled:true,params:{wet:0.2,decaySeconds:0.5,preDelayMs:20,dampingHz:6000,irKind:'room',seed:1}}],new AbortController().signal);const rows=[];for(const bits of [16,24]){const b=await c.decodeAudioData(D.wav(out,bits));rows.push({bits,seconds:b.duration,channels:b.numberOfChannels,rate:b.sampleRate});}return {rows,sourceFrames:D.size(a),outputFrames:D.size(out),peak:D.peak(out),ua:navigator.userAgent};}finally{await c.close();}})().then(done,e=>done({error:String(e.stack||e)}));`);
   assert.ok(!result.error,result.error);assert.equal(result.rows.length,2);assert.ok(result.rows.every(r=>r.channels===2&&r.seconds>=2.49));assert.ok(Number.isFinite(result.peak));record('native Safari DSP + WAV16/24 decode',result);
+  const parity=await asyncExec("const done=arguments[arguments.length-1];("+eqParityProbe.toString()+")().then(done,e=>done({error:String(e.stack||e)}));");assert.ok(!parity.error,parity.error);record('Native scheduled EQ automation / exact render parity',verifyEQParity(parity));
   // Use real independent codec fixtures and the shipped decoder/worker on native Safari.
   // File objects are injected by WebDriver, not a physical file picker or download.
   const scratch=await mkdtemp(join(tmpdir(),'aes-safari-codecs-'));
