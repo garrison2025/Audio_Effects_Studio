@@ -1,0 +1,77 @@
+name: Windows Edge native preview evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/windows-edge.yml'
+      - 'scripts/serve.mjs'
+      - 'scripts/environment-matrix.mjs'
+      - 'scripts/input-matrix.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/windows-edge-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-edge-preview-dist
+          path: dist/
+          retention-days: 2
+  windows-edge:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-edge-preview-dist
+          path: dist/
+      - name: Record Windows runner and install isolated browser test dependency
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber | Format-List
+          npm install --prefix "$env:RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $module = Join-Path $env:RUNNER_TEMP 'aes-browser/node_modules/playwright/index.mjs'
+          "PLAYWRIGHT_MODULE=$module" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "BROWSER_ENGINE=edge" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Windows Edge browser and actual download matrix
+        shell: pwsh
+        run: node scripts/environment-matrix.mjs
+      - name: Verify independent FFmpeg and FFprobe availability
+        shell: pwsh
+        run: |
+          if (!(Get-Command ffmpeg -ErrorAction SilentlyContinue) -or !(Get-Command ffprobe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $env:Path += ";$env:ChocolateyInstall/bin"
+          }
+          ffmpeg -version | Select-Object -First 1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ffprobe -version | Select-Object -First 1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Five actual input codecs and permission recovery
+        shell: pwsh
+        run: node scripts/input-matrix.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-edge-native-evidence
+          path: |
+            qa-env/
+            qa-input/
+          if-no-files-found: warn
+          retention-days: 14
