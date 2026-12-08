@@ -1,15 +1,15 @@
-# V1.3 release status — 2026-12-07
+# V1.3 release status — 2026-12-08
 
 This is an engineering/preview register, not permission to publish. The original V1.3 §11.2 and §13 remain authoritative. No change to 23 tools, 29 routes, 54 presets, 16 templates, or 537 research / 204 proposed keyword rows.
 
-- ENG-01: local implementation and fixture evidence; human blind listening and codec distribution/legal review pending.
+- ENG-01: fixture/DSP tests and 132-file encoder distribution audit passed; qualified listening, real vocal/music fixtures and final license/legal review remain pending.
 - ENG-02: local budgets, direct long WAV and repeat export tests; whole-buffer inputs/outputs and physical-device peaks remain restricted.
 - ENG-03: preview denies third-party scripts and is noindex; distinct-origin production/CMP not yet authorized or proven.
-- ENG-04: Chrome/Firefox/Linux WebKit engine tests, not actual Safari/iOS/Android/Edge device matrix.
-- ENG-05: 54 render/decode and 48 video combinations; complete visual and human listening review pending.
-- ENG-06: transactional session/project tests; dedicated PWA update and rollback candidate PR #16.
+- ENG-04: Chrome/Firefox/Edge/Linux WebKit automated checks and actual hosted macOS Safari smoke passed. Full desktop Safari codec/permission/video/offline matrix and physical iOS/Android evidence remain pending.
+- ENG-05: 54 render/decode, 54 level-matched synthetic audition pairs and 48 video combinations generated; full visual and human listening review pending.
+- ENG-06: transactional session/project and two-tab conflict tests, PWA update and rollback evidence passed in automated CI; physical device recovery remains pending.
 - ENG-07: static page content and keyword mapping, target Google SERP/English review pending.
-- ENG-08: build/resource/security/monthly checks; production real-user CWV, rollback and account-wide quotas pending.
+- ENG-08: build/resource/security/monthly checks and deployed-preview HTTP/version parity passed; production real-user CWV, account-wide quotas and actual scheduled invocation remain pending.
 
 ## Public research, not geographically verified Google rankings
 
@@ -58,3 +58,17 @@ V1.3 §§8–9, 11: replace the five previously thin support pages with individu
 
 
 Edge actual Linux browser evidence: run 47946620969, seven environment checks, five actual input formats and both microphone permission recovery tests passed. Combined support-page and Edge candidate includes corrected Playwright dialog.type() verification for native WebKit denial. No production release authorization.
+
+## Verified merged evidence — 2026-12-08
+
+Historical candidate notes above are superseded by these dated results, not deleted. All engineering gates remain pending where mandatory evidence is missing. §13 GO is unchanged.
+
+- #25 merged dd49c188: live probe 47949257720 recorded 33/33 PASS, 29/29 HTML byte matches, same service-worker hash, noindex/CSP/robots/404. #26 merged 2127ca03 after all three workflows passed: 47950684957 / 47950684838 / 47950684834. Encoder report: 132 pinned files byte matched, 609875-byte source archive, GPL/LGPL texts and ISC notice. Technical integrity only, not legal approval.
+- #27 merged 55eb7de5: run 47951022228 generated 54 synthetic A/B pairs (108 WAVs), RMS matched, reviewer CSV and answer key. Artifact 16118172608 (69,596,950 bytes, 14-day retention). HUMAN_REVIEW_PENDING. No real human music/vocal or listening approval.
+- Main run 47951553038 passed; actual live probe recorded 29/29 byte-matched pages and SW hash cd3d9f94cf9bf52b4391434311adea5e9c289b38b4ad8c3a1a1356d3906134d6 on both sides. Noindex and ads-off preserved.
+- #28 merged b344a447: native SafariDriver run 47951445468, job 147090287055, macOS 15.8.2 ARM64 hosted, reported Safari 27.2, 29 route checks + UI demo + combined DSP and WAV16/24 native decode (3.02 seconds, 2 channels, decoded rate 48000 Hz for both, source render rate 44100). Artifact 16119361227 includes screenshot and JSON. This is actual desktop browser smoke evidence, not a complete §7.4 matrix, physical hardware, actual download/share, microphone, or iOS proof. PR quality and release lab also passed. Native Safari runs on demand only.
+- New live probe candidate adds every runtime asset byte comparison, required HTML parity, and public encoder archive member-content comparison. Await actual CI and deployed probe output before claiming these new checks passed.
+
+## Remaining native device and listening evidence requirements
+
+Use the exact six-environment §7.4 matrix, recording date, hardware/OS/browser versions, fixture, settings, downloaded output hash and failure/unsupported reason. Physical iOS Safari and Android Chrome: actual local file picker (five codecs individually), WAV16/24 at 44.1/48kHz, four MP3 bitrates, independent tempo/pitch, microphone accept/deny and recovery, video 1080p/720p with real container/audio/video/fps/sync readback, IndexedDB save/restore/delete, PWA offline/update/install, cross-tool state, background/foreground resume and low-memory recovery, Blob download/system share. Keep unsupported conditional formats explicit. Ads/CMP/production isolation require separately approved actual deployment. Use own/authorized real vocal, percussion, piano and stereo music for level-matched human reviews, not synthetic evidence alone. Record actual review outcomes for each preset and visual template; no inferred pass from file existence.
