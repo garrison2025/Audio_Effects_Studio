@@ -42,7 +42,7 @@ export const toolContent={
         "Import a file you have permission to process; no URL extraction or music catalog is provided."
       ]
     ],
-    "compare": "Use linked speed for a classic slow and reverb sound; choose Tempo Changer when keeping the pitch is the main goal."
+    "compare": "Choose Slowed & Reverb for a combined slower, spacious remix; use Reverb Adder for ambience without a speed change, Tempo Changer for a specific target BPM, or Nightcore Maker for faster, higher-pitched music."
   },
   "nightcore": {
     "heading": "Create a faster, brighter edit rather than simply a shorter file",
@@ -86,7 +86,7 @@ export const toolContent={
         "Higher pitch and excessive high shelf can make vocals thin; reduce speed or brightness."
       ]
     ],
-    "compare": "Use the Sped Up Audio Maker if you only want to shorten a track."
+    "compare": "Use Sped Up Audio Maker for a shorter version with the original pitch, or BPM & Tempo Changer if you need an exact tempo ratio. Nightcore starts with linked speed and raised pitch, rather than simple trimming."
   },
   "tempo-changer": {
     "heading": "Match a track to a target BPM without relying on a song catalog",
@@ -174,7 +174,7 @@ export const toolContent={
         "A waveform depicts amplitude over time; a spectrogram maps frequency energy."
       ]
     ],
-    "compare": "Choose Music Visualizer for motion and sound; use Spectrogram for frequency analysis."
+    "compare": "Choose Waveform Image for static amplitude artwork in PNG or SVG, Music Visualizer for moving graphics with sound, or Spectrogram to inspect frequency energy over time."
   },
   "bpm-key-finder": {
     "heading": "Estimate tempo and musical key from file contents, not a song title",
@@ -218,7 +218,7 @@ export const toolContent={
         "No. Listen to the actual harmony and rhythm before combining tracks."
       ]
     ],
-    "compare": "Use the confirmed original or processed version deliberately when handing audio to Tempo Changer."
+    "compare": "Use this file-based MP3 BPM detector to estimate the original tempo before changing it. Open Tempo Changer to apply a target BPM to the confirmed original or processed version."
   },
   "reverse-audio": {
     "heading": "Reverse a whole sound or a precise section while preserving channel order",
@@ -306,7 +306,7 @@ export const toolContent={
         "The combined response may exceed full scale; use peak protection or lower gain."
       ]
     ],
-    "compare": "Use Bass Booster for a single low shelf and Spectrogram to inspect frequency energy."
+    "compare": "Choose Bass Booster when only the low end needs adjustment. This equalizer offers ten graphic bands and editable parametric filters for balancing bass, midrange and treble; use Spectrogram to inspect frequency energy."
   },
   "reverb": {
     "heading": "Add room-like ambience to dry audio with an original synthetic impulse response",
@@ -438,7 +438,7 @@ export const toolContent={
         "No. It generates conventional stereo."
       ]
     ],
-    "compare": "Choose 3D Audio for fixed space or Audio Panner for direct position control."
+    "compare": "Choose 8D for repeated movement, 3D Audio for fixed stereo width and early reflections, or Audio Panner for direct placement and optional cyclic panning. None of these outputs is head-tracked surround audio."
   },
   "bass-booster": {
     "heading": "Boost low-frequency energy without blindly raising the entire track",
@@ -570,7 +570,7 @@ export const toolContent={
         "Only use art and audio you own or are allowed to process."
       ]
     ],
-    "compare": "Use Waveform Image for static amplitude artwork and Spectrogram for technical frequency analysis."
+    "compare": "Use this audio visualizer to create moving music graphics with sound; choose Waveform Image for static PNG/SVG amplitude artwork or Spectrogram for time-frequency analysis and bounded CSV data."
   },
   "audio-metadata-editor": {
     "heading": "Edit ID3 information without re-encoding MP3 audio",
@@ -702,7 +702,7 @@ export const toolContent={
         "Opposite-phase side energy can cancel; reduce width or use a channel extraction."
       ]
     ],
-    "compare": "Use Audio Panner for simple positioning or 8D for cyclic movement."
+    "compare": "Choose 3D Audio for fixed stereo width and reflections, Audio Panner for simple positioning, or 8D Audio for cyclic movement. This is a conventional stereo effect, not HRTF binaural rendering."
   },
   "pitch-changer": {
     "heading": "Transpose an audio file by semitones and cents",
