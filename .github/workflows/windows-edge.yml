@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/windows-edge-native'
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/windows-edge-native' || github.head_ref == 'qa/final-native-regression-20261208'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
