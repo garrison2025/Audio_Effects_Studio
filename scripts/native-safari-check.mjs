@@ -1,3 +1,4 @@
+import {robotsMeta} from './index-policy.mjs';
 import {eqParityProbe,verifyEQParity} from './eq-parity-probe.mjs';
 // Actual installed Safari via Apple's W3C WebDriver, not Playwright WebKit.
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ try{
   assert.equal(String(s.capabilities.browserName).toLowerCase(),'safari');
   report.status='FAIL';
   await session('POST','/timeouts',{script:60000,pageLoad:60000,implicit:0});
-  for(const r of [...routes,...supports]){await session('POST','/url',{url:base+r.url});const v=await exec('return {headings:document.querySelectorAll("h1").length,robots:document.querySelector("meta[name=robots]")?.content,choose:!!document.querySelector("#choose")};');assert.equal(v.headings,1,r.url);assert.equal(v.robots,'noindex,nofollow');if(r.slug)assert.ok(v.choose,r.url);record('route '+r.url,v);}
+  for(const r of [...routes,...supports]){await session('POST','/url',{url:base+r.url});const v=await exec('return {headings:document.querySelectorAll("h1").length,robots:document.querySelector("meta[name=robots]")?.content,choose:!!document.querySelector("#choose")};');assert.equal(v.headings,1,r.url);assert.equal(v.robots,robotsMeta);if(r.slug)assert.ok(v.choose,r.url);record('route '+r.url,v);}
   await session('POST','/url',{url:base+'/'});
   const demo=await session('POST','/element',{using:'css selector',value:'#demo'});const id=demo['element-6066-11e4-a52e-4f735466cecf'];
   await session('POST','/element/'+id+'/click',{});

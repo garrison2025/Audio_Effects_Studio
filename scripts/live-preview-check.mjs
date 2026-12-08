@@ -1,3 +1,4 @@
+import {robotsMeta} from './index-policy.mjs';
 import {siteIdentity} from '../src/site-identity.mjs';
 import {readFile,mkdir,writeFile,readdir,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -17,7 +18,7 @@ const request=async path=>{
 };
 try {
   const home=await request('/');
-  add('preview reachable',home.status===200,{httpStatus:home.status});
+  if(!custom&&[301,308].includes(home.status)&&home.headers.get('location')===siteIdentity.origin+'/'){const deep=await request('/nightcore/?qa=1');add('old host permanent redirect', [301,308].includes(deep.status)&&deep.headers.get('location')===siteIdentity.origin+'/nightcore/?qa=1',{httpStatus:home.status,deepStatus:deep.status});throw new Error('REDIRECT_ONLY');} add('site reachable',home.status===200,{httpStatus:home.status});
   if(home.status!==200)throw Error('Homepage not HTTP 200');
   const all=[...routes,...supports];
   if(all.length!==29)throw Error('Unexpected route count: '+all.length);
@@ -33,7 +34,7 @@ try {
       const support=supports.some(s=>s.url===r.url)&&r.url!=='/tools/';
       const supportBody=!support||/data-support-content=/.test(html);
       const expected=await readFile('dist'+r.url+'index.html');
-      add(r.url,response.status===200&&/\bnoindex\b/i.test(robots)&&noindexMeta&&ownOnly('script-src')&&ownOnly('connect-src')&&localScripts&&supportBody&&/<h1>/i.test(html)&&hash(expected)===hash(response.body),
+      add(r.url,response.status===200&&!/\bnoindex\b/i.test(robots)&&!noindexMeta&&html.includes('rel="canonical" href="'+siteIdentity.origin+r.url+'"')&&ownOnly('script-src')&&ownOnly('connect-src')&&localScripts&&supportBody&&/<h1>/i.test(html)&&hash(expected)===hash(response.body),
         {httpStatus:response.status,noindexHeader:robots,noindexMeta,localScripts,restrictedCsp:ownOnly('script-src')&&ownOnly('connect-src'),supportBody,bodyMatchesBuild:hash(expected)===hash(response.body)});
     }catch(error){add(r.url,false,{error:String(error.message)});}
   };
@@ -67,10 +68,11 @@ try {
   }catch(error){add('public encoder corresponding source archive',false,{error:String(error.message)});}
   finally{await rm(temp,{recursive:true,force:true});}
   const robots=await request('/robots.txt'),robotText=robots.body.toString('utf8');
-  add('robots permits reading preview noindex',robots.status===200&&/^Allow:\s*\/\s*$/im.test(robotText)&&!/^Disallow:\s*\/\s*$/im.test(robotText),{httpStatus:robots.status});
+  add('robots permits crawling',robots.status===200&&/^Allow:\s*\/\s*$/im.test(robotText)&&!/^Disallow:\s*\/\s*$/im.test(robotText),{httpStatus:robots.status});
+  const sitemap=await request('/sitemap.xml'),llms=await request('/llms.txt');add('public sitemap',sitemap.status===200&&hash(sitemap.body)===hash(await readFile('dist/sitemap.xml')),{httpStatus:sitemap.status});add('public AI reference',llms.status===200&&hash(llms.body)===hash(await readFile('dist/llms.txt')),{httpStatus:llms.status});
   const missing=await request('/aes-qa-nonexistent-404-6f2b9/');
   add('real 404',missing.status===404,{httpStatus:missing.status});
-}catch(error){add('probe completion',false,{error:String(error.message)});}
+}catch(error){if(error.message!=='REDIRECT_ONLY')add('probe completion',false,{error:String(error.message)});}
 report.status=report.checks.every(x=>x.status==='PASS')?'PASS':'FAIL';
 await mkdir('qa-live',{recursive:true});
 await writeFile(custom?'qa-live/custom-domain-report.json':'qa-live/preview-report.json',JSON.stringify(report,null,2)+'\n');
