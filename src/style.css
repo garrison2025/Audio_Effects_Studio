@@ -127,3 +127,7 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
  .workspace:not(.studio-mode) .transport{border-radius:0 0 12px 12px}
 }
 @media(max-width:380px){.quick-workflow-nav a{font-size:11px}}
+
+/* Opt-in touch gesture capture: keep normal vertical scrolling by default. */
+.wave-touch-controls{display:none}#wave.touch-zoom{touch-action:none}
+@media(max-width:700px),(pointer:coarse){.wave-touch-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-top:6px}.wave-touch-controls button{min-height:44px;font-size:12px;white-space:normal}.wave-touch-controls small{flex:1;min-width:85px;font-size:11px;line-height:1.4}.wave-touch-controls button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}}
