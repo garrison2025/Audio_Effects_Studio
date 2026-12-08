@@ -537,7 +537,7 @@ export const toolContent={
     "steps": [
       "Choose one of 16 templates, aspect ratio, colors and text.",
       "Adjust sensitivity and smoothing; use an owned or licensed background image.",
-      "Export a static frame or record a video up to 60 seconds; capability and memory checks determine available output."
+      "Export a static frame or video up to 60 seconds. Supported desktop offline encoders can export up to 150 seconds at 720p landscape, subject to memory and file-size checks."
     ],
     "params": [
       [
