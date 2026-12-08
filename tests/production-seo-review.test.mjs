@@ -30,3 +30,5 @@ test('reject unapproved domain shapes, unknown or duplicate routes and alias col
  for(const rs of [[],['/','/'],['/','/fake/'],['/tools/']])assert.throws(()=>makeReviewBundle({...cfg,indexableRoutes:rs}));
  for(const aliases of [{'/':'/tools/'},{'/bad/':'/bad/'},{'/a/':'/b/','/b/':'/'},{'/x/':'/tools/'},{'//evil/':'/'}])assert.throws(()=>makeReviewBundle({...cfg,aliases}));
 });
+
+test('review explicitly retains unregistered legacy aliases without adding indexable routes',()=>{const b=makeReviewBundle({origin,indexableRoutes:['/','/nightcore/'],aliases:{'/old-nightcore/':'/nightcore/'},rehearsal:true});assert.equal(b.entries.length,29);assert.deepEqual(b.redirectEntries,[{from:'/old-nightcore/',proposedHttpStatus:301,target:origin+'/nightcore/',preserveQuery:true,registeredRoute:false}]);assert.ok(!b.sitemap.includes('old-nightcore'));assert.equal((b.sitemap.match(/<loc>/g)||[]).length,2);});

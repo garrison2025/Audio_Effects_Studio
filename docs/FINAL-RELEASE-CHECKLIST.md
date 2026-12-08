@@ -34,3 +34,7 @@ Verified deployed preview: main b7a77600, GitHub Actions 47989697844, 29 exact p
 Each closure records date, exact commit, environment, inputs, measured outcomes, evidence URL, reviewer and residual limitations. Only PASS with actual evidence; no subjective certification from CI alone. Development, merged GitHub, deployed Cloudflare, actual SEO and ad status remain distinct.
 
 Commercial evidence update: [2026-12-08 preliminary task and ownership audit](../seo/final-commercial-evidence-2026-12-08.md). Public retrieval is not a country-specific Google top ten. No registry status changed; commercial GO remains pending.
+
+### Subsequent CI evidence — 2026-12-08
+
+PR72 merged at `1e597629a58d387026a24f6a126e290b7802851e`; head `2831c06` passed Preview quality 48022401366, Preview release lab 48022401433 and Extended preview evidence 48022401354. All 23 local output smoke checks are now in CI; per-output hashes are generated, not manually asserted. This does not certify device/listening or commercial gates. See `docs/qa/tool-output-matrix-scope.md`. SEO audit now checks visible registered related links, unique HTML metadata, static answer regions, readable preview robots, absence of preview sitemap and invented hreflang; production rehearsal lists all candidate redirects (including legacy paths) without deployment. Actual HTTP status and production indexing remain separately verified, not inferred from generated files.
