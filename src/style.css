@@ -92,3 +92,7 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Inline provenance links need a non-color affordance in both themes. */
 .guide-example a,.support-guide p a{ text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:1px; overflow-wrap:anywhere }
+
+/* Keep export details visible and wrapping on narrow workbenches. */
+#export-estimate{flex-basis:100%;min-width:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cancel-export[hidden]{display:none}
