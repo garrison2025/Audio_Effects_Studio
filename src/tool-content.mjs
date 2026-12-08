@@ -2,7 +2,7 @@
 export const toolContent={
   "slowed-reverb": {
     "heading": "Make a slower, spacious version of your own track",
-    "input": "Local music, voice or instrumental audio",
+    "input": "Browser-decodable local audio (standard preview import up to 32 MiB)",
     "output": "A separate WAV or MP3 remix",
     "fixture": "rhythm",
     "example": "Start with a 120 BPM synthetic rhythm, choose 0.87× and compare the original with the effect. Without the tail, eight seconds becomes about 9.20 seconds.",
@@ -26,6 +26,16 @@ export const toolContent={
         "Decay / pre-delay",
         "0.2–8 s / 0–100 ms",
         "Changes tail length and separation from the attack."
+      ],
+      [
+        "Standard preview import",
+        "Up to 32 MiB",
+        "Main effect-editor import limit; browser decoding and available memory also constrain practical file size."
+      ],
+      [
+        "Long WAV direct export",
+        "Desktop: 100 MiB / 15 min; mobile: 40 MiB / 5 min",
+        "Separate integer-PCM WAV utility for gain, channels and peak control; it does not apply the slowed/reverb effect chain."
       ]
     ],
     "faq": [
@@ -40,6 +50,10 @@ export const toolContent={
       [
         "Can I slow an online song link?",
         "Import a file you have permission to process; no URL extraction or music catalog is provided."
+      ],
+      [
+        "Can I process a WAV larger than 32 MiB?",
+        "The regular effect editor has a 32 MiB preview-import limit. Studio also has a separate Long WAV direct-export mode for integer PCM WAV up to 100 MiB or 15 minutes on desktop, and 40 MiB or 5 minutes on mobile. It changes gain, channels and peak level only; it does not apply the slowed/reverb effect chain. Browser memory limits still apply."
       ]
     ],
     "compare": "Choose Slowed & Reverb for a combined slower, spacious remix; use Reverb Adder for ambience without a speed change, Tempo Changer for a specific target BPM, or Nightcore Maker for faster, higher-pitched music."
