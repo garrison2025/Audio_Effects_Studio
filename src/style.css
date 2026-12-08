@@ -96,3 +96,5 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 /* Keep export details visible and wrapping on narrow workbenches. */
 #export-estimate{flex-basis:100%;min-width:0;font-size:11px;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #cancel-export[hidden]{display:none}
+
+.eq-draggable{touch-action:none;cursor:grab}.eq-draggable:active{cursor:grabbing}.eq-drag-help{display:block;line-height:1.5;font-size:11px}
