@@ -1,0 +1,39 @@
+name: Full-song video feasibility
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/long-video-check.mjs'
+      - '.github/workflows/full-song-feasibility.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  long-video:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/full-song-video-feasibility'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/aes-long" --no-package-lock --no-audit playwright@1.65.2
+      # Ubuntu 24.04 distro FFmpeg predates the 8.0 Opus parser regression.
+      # Keep stderr strict; do not suppress errors or download unpinned binaries.
+      - name: Install distro FFmpeg and report versions
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          /usr/bin/ffmpeg -version | head -n 1
+          /usr/bin/ffprobe -version | head -n 1
+      - name: Actual 150-second offline WebM encoding and independent validation
+        run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-long/node_modules/playwright/index.mjs" node scripts/long-video-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-song-feasibility
+          path: qa-long-video/
+          if-no-files-found: warn
+          retention-days: 14

@@ -6,8 +6,8 @@ function join(parts){let n=parts.reduce((s,p)=>s+p.byteLength,0);if(n>MAX)throw 
 function uint(n){if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid EBML integer');let a=[];do{a.unshift(n%256);n=Math.floor(n/256);}while(n);return bytes(...a);}
 function vint(n){for(let k=1;k<=7;k++)if(n<2**(7*k)-1){let a=new Uint8Array(k);for(let i=k-1;i>=0;i--){a[i]=n%256;n=Math.floor(n/256);}a[0]|=1<<(8-k);return a;}throw Error('EBML size exceeds budget');}
 const id=s=>bytes(...s.match(/../g).map(x=>parseInt(x,16))),el=(s,b)=>join([id(s),vint(b.length),b]),master=(s,...a)=>el(s,join(a)),u=(s,n)=>el(s,uint(n)),t=(s,v)=>el(s,enc.encode(v)),float=(s,n)=>{let a=new Uint8Array(8);new DataView(a.buffer).setFloat64(0,n);return el(s,a);};
-export function muxWebM({video,audio,width,height,durationMs,fps=30,channels=1,opusHead,codec='vp8'}){
- if(!video.length||!audio.length||!['vp8','vp9'].includes(codec)||!Number.isFinite(durationMs)||durationMs<=0||durationMs>60000||![1,2].includes(channels))throw Error('Invalid WebM tracks');
+export function muxWebM({video,audio,width,height,durationMs,fps=30,channels=1,opusHead,codec='vp8',maxDurationMs=60000}){
+ if(!video.length||!audio.length||!['vp8','vp9'].includes(codec)||!Number.isFinite(durationMs)||durationMs<=0||![60000,180000].includes(maxDurationMs)||durationMs>maxDurationMs||![1,2].includes(channels))throw Error('Invalid WebM tracks');
  if(!(opusHead instanceof Uint8Array)||opusHead.length<19||new TextDecoder().decode(opusHead.subarray(0,8))!=='OpusHead'||opusHead[9]!==channels)throw Error('Missing valid Opus configuration');
  const delay=new DataView(opusHead.buffer,opusHead.byteOffset,opusHead.byteLength).getUint16(10,true)/48000*1e9;
  const head=master('1A45DFA3',u('4286',1),u('42F7',1),u('42F2',4),u('42F3',8),t('4282','webm'),u('4287',4),u('4285',2));
@@ -20,7 +20,7 @@ export function muxWebM({video,audio,width,height,durationMs,fps=30,channels=1,o
  let clusters=[],blocks=[],start=0,bodySize=0,blockSize=0;
  const header=(name,n)=>join([id(name),vint(n)]);
  const finish=()=>{if(blocks.length){let tc=u('E7',start),h=header('1F43B675',tc.length+blockSize);bodySize+=h.length+tc.length+blockSize;if(bodySize>MAX)throw Error('Encoded WebM exceeds 48 MiB');clusters.push(h,tc,...blocks);blocks=[];blockSize=0;}};
- for(const p of events){if(!Number.isSafeInteger(p.time)||p.time<0||p.time>62000||!(p.data instanceof Uint8Array)||!p.data.length)throw Error('Invalid encoded packet');if(!blocks.length)start=p.time;if(p.time-start>=1000){finish();start=p.time;}let rel=p.time-start,b=bytes(0x80|p.track,(rel>>8)&255,rel&255,p.track===2||p.key?0x80:0);let h=header('A3',b.length+p.data.length);blocks.push(h,b,p.data);blockSize+=h.length+b.length+p.data.length;}finish();
+ for(const p of events){if(!Number.isSafeInteger(p.time)||p.time<0||p.time>maxDurationMs+2000||!(p.data instanceof Uint8Array)||!p.data.length)throw Error('Invalid encoded packet');if(!blocks.length)start=p.time;if(p.time-start>=1000){finish();start=p.time;}let rel=p.time-start,b=bytes(0x80|p.track,(rel>>8)&255,rel&255,p.track===2||p.key?0x80:0);let h=header('A3',b.length+p.data.length);blocks.push(h,b,p.data);blockSize+=h.length+b.length+p.data.length;}finish();
  // A finite segment and explicit duration permit local playback and seeking.
  let segment=header('18538067',info.length+tracks.length+bodySize),total=head.length+segment.length+info.length+tracks.length+bodySize;if(total>MAX)throw Error('Encoded WebM exceeds 48 MiB');return new Blob([head,segment,info,tracks,...clusters],{type:'video/webm'});
 }
