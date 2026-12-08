@@ -385,7 +385,7 @@ export const routes=[
     "title": "Free Online Vocal Pitch Tuner – Audio Effects Studio",
     "guide": "Use an isolated voice, not a full mix. Polyphony, breaths and noise make fundamental-frequency estimates unreliable.",
     "question": "Does it separate vocals from music?",
-    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. File and experimental live correction are implemented; professional listening quality and physical microphone latency remain release gates.",
+    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. File and live correction are experimental; compare the result by ear. Actual monitoring latency depends on your device.",
     "related": [
       "/pitch-changer/",
       "/bpm-key-finder/",
