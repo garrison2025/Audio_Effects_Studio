@@ -108,3 +108,22 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 #preset-tiles{display:flex;flex-direction:column;gap:8px}.preset-browser-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.preset-browser-controls input,.preset-browser-controls select{flex:1;min-width:120px;font-size:13px}.preset-browser-controls button{min-height:36px}.preset-browser-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:310px;overflow:auto;padding:2px;overscroll-behavior:contain}.preset-browser-grid .preset-tile{min-width:0}.batch-detail{overflow-wrap:anywhere}.batch-actions button{min-height:36px}@media(max-width:700px){.preset-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:280px}.preset-browser-controls button,.preset-browser-controls input,.preset-browser-controls select,.batch-actions button{min-height:44px}.workspace .transport button,.workspace .mode button{min-height:44px}.workspace .timeline-tools button{min-height:44px}.workspace .param-value{min-height:44px}.workspace .param input[type=range]{min-height:44px}}
 
 .eq-spectrum{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+
+/* Mobile Quick workflow: native same-document links, existing audio controls only.
+   No overlay, duplicate playback state or forced scroll during processing. */
+.quick-workflow-nav{display:none}
+@media(max-width:700px){
+ .workspace:not(.studio-mode){overflow:visible}
+ .workspace:not(.studio-mode) .quick-workflow-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:6px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+ .quick-workflow-nav a{display:grid;place-items:center;min-width:0;min-height:44px;padding:4px 2px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:650;text-decoration:none;text-align:center;color:var(--ink)}
+ .quick-workflow-nav a:hover,.quick-workflow-nav a:focus-visible{color:var(--accent);border-color:var(--accent)}
+ .quick-workflow-nav .quick-results{display:none}
+ .workspace:has(#analysis:not([hidden])) .quick-workflow-nav .quick-results{display:grid}
+ .workspace:not(.studio-mode) :is(#drop,#sound-settings,#audio-timeline,#analysis,#export-area){scroll-margin-top:76px;scroll-margin-bottom:20px}
+ .workspace:not(.studio-mode) .preset-browser-grid{max-height:150px}
+ .workspace:not(.studio-mode) .panel-heading p{margin-bottom:0}
+ .workspace:not(.studio-mode) .timeline .transport-play button,.workspace:not(.studio-mode) .history-actions button{min-height:44px}
+ .workspace:not(.studio-mode) .workspace-head{border-radius:12px 12px 0 0}
+ .workspace:not(.studio-mode) .transport{border-radius:0 0 12px 12px}
+}
+@media(max-width:380px){.quick-workflow-nav a{font-size:11px}}
