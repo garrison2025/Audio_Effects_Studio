@@ -1,11 +1,11 @@
-// Desktop-only feasibility benchmark. Public UI stays at 60 s until this passes.
+// Desktop-only boundary benchmark; actual UI import, export and independent decode.
 import {spawn,execFileSync,spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {mkdir,writeFile,readFile,copyFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const pw=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),base='http://127.0.0.1:4187',dir='qa-long-video',duration=150,server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4187'}});
-const report={status:'FAIL',commit:process.env.GITHUB_SHA,scope:'Synthetic original stereo 150-second song-like fixture; desktop Chrome, 720p, offline WebCodecs, not physical mobile or visual quality review.'};
+const pw=await import(pathToFileURL(process.env.PLAYWRIGHT_MODULE).href),base='http://127.0.0.1:4187',dir='qa-long-video',duration=180,server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'ignore',env:{...process.env,PORT:'4187'}});
+const report={status:'FAIL',commit:process.env.GITHUB_SHA,scope:'Synthetic original stereo 180-second song-like fixture; desktop Chrome, 720p, offline WebCodecs, not physical mobile or visual quality review.'};
 let browser;await mkdir(dir,{recursive:true});
 try{
  for(let i=0;i<60;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
@@ -14,10 +14,10 @@ try{
  page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))outside.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/music-visualizer/');
  // Real file input and workbench download, retaining the same independent signal.
- const fixture=dir+'/original-150s.wav',sr=48000,n=duration*sr,buf=Buffer.alloc(44+n*4);
+ const fixture=dir+'/original-180s.wav',sr=44100,n=duration*sr,buf=Buffer.alloc(44+n*4);
  buf.write('RIFF',0);buf.writeUInt32LE(buf.length-8,4);buf.write('WAVEfmt ',8);buf.writeUInt32LE(16,16);buf.writeUInt16LE(1,20);buf.writeUInt16LE(2,22);buf.writeUInt32LE(sr,24);buf.writeUInt32LE(sr*4,28);buf.writeUInt16LE(4,32);buf.writeUInt16LE(16,34);buf.write('data',36);buf.writeUInt32LE(n*4,40);
  for(let i=0;i<n;i++){const t=i/sr,b=t%.5,p=b<.07?.16*Math.sin(2*Math.PI*130*b)*Math.exp(-b*52):0,f=[220,261.63,293.66,196][Math.floor(t/4)%4];buf.writeInt16LE(Math.round((.10*Math.sin(2*Math.PI*f*t)+.04*Math.sin(2*Math.PI*f*2*t)+p)*32767),44+i*4);buf.writeInt16LE(Math.round((.10*Math.sin(2*Math.PI*f*1.5*t)+p)*32767),46+i*4);}
- await writeFile(fixture,buf);
+ assert.ok(buf.length<=32*1024*1024,'Real fixture must fit existing file import limit');report.sourceFixture={sampleRate:sr,bytes:buf.length,channels:2};await writeFile(fixture,buf);
  await page.locator('#file').setInputFiles(fixture);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Ready ·'),{},{timeout:60000});await (await import('node:fs/promises')).rm(fixture,{force:true});
  await page.getByLabel('Canvas ratio',{exact:true}).selectOption('16:9');await page.getByLabel('Export resolution',{exact:true}).selectOption('720');assert.match(await page.locator('.spectral-readout').textContent(),/Extended offline WebM/);
  const checks=await page.evaluate(async duration=>{const D=await import('/assets/dsp.mjs'),E=await import('/assets/video-encode.mjs'),R=await import('/assets/resource.mjs');const a=D.pcm(48000,[new Float32Array(duration*48000),new Float32Array(duration*48000)]),opt={quality:720,aspect:'16:9'},baseConfig=await E.offlineVideoSupport(1280,720,2);if(!baseConfig)throw Error('Offline encoder unavailable');let mobileRejected=false,hdRejected=false,oversizeRejected=false;try{E.longVideoConfig(a,opt,baseConfig,0,R.budgets.mobile);}catch{mobileRejected=true;}try{E.longVideoConfig(a,{...opt,quality:1080},baseConfig);}catch{hdRejected=true;}try{E.longVideoConfig(D.pcm(48000,[new Float32Array(181*48000)]),opt,baseConfig);}catch{oversizeRejected=true;}const config=E.longVideoConfig(a,opt,baseConfig);return {estimatedWorkingBytes:R.videoEstimate(a,1280,720,config.video.bitrate),bitrate:config.video.bitrate,mobileRejected,hdRejected,oversizeRejected,sourceSeconds:duration};},duration);
