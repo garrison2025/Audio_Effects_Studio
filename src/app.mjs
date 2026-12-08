@@ -67,7 +67,7 @@ if(worker.state==='redundant'&&requested&&worker===requestedWorker&&!finish())fa
  const check=()=>{if(!requested&&navigator.onLine)registration.update().then(show).catch(()=>{});};window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 }
 
-function status(s,error=false){if($('status')){$('status').textContent=s;$('status').classList.toggle('error',error);$('status').classList.toggle('busy',!error&&/Rendering|Encoding|Opening file|Recording|Batch \d/.test(s));}}
+function status(s,error=false){const busy=!error&&/Rendering|Encoding|Opening file|Recording|Batch \d|Updating effect|Generating original/.test(s);for(const id of ['status','quick-status','export-status']){const view=$(id);if(!view)continue;if(view.textContent!==s)view.textContent=s;view.classList.toggle('error',error);view.classList.toggle('busy',busy);}}
 const format=t=>Math.floor(Math.max(0,t)/60)+':'+(Math.max(0,t)%60).toFixed(2).padStart(5,'0');
 const now=()=>{if(!playing)return offset;let t=offset+ctx.currentTime-started;if(playing.loop&&t>=playing.loop[1])t=playing.loop[0]+(t-playing.loop[0])%(playing.loop[1]-playing.loop[0]);return Math.min(D.size(playing.audio)/playing.audio.sampleRate,t);};
 const active=()=>ab?original:processed;
