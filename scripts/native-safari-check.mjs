@@ -44,12 +44,15 @@ try{
   await click('#studio');await click('#demo');
   await wait(()=>exec('return document.querySelector("#status").textContent.startsWith("Ready ·")'),'native EQ demo render');
   assert.ok(await exec('return !!document.querySelector(".eq-spectrum")'));
+  await exec('const p=AnalyserNode.prototype,read=p.getFloatFrequencyData;window.__nativeFFT={reads:0,nonSilent:0,maxDb:null,finiteBins:0};p.getFloatFrequencyData=function(bins){const result=read.call(this,bins);if(this.fftSize===4096){let max=-Infinity,n=0;for(const value of bins)if(Number.isFinite(value)){n++;max=Math.max(max,value);}const a=window.__nativeFFT;a.reads++;a.finiteBins=Math.max(a.finiteBins,n);if(max>-65){a.nonSilent++;a.maxDb=Math.max(a.maxDb??-Infinity,max);}}return result;};return true;');
   await click('#play');
   await wait(()=>exec('return document.querySelector(".eq-spectrum")?.nextElementSibling?.textContent.includes("Live monitor signal")'),'native playback FFT');
-  await wait(()=>exec('const c=document.querySelector(".eq-spectrum");const d=c.getContext("2d").getImageData(30,8,c.width-38,c.height-49).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>150&&d[i+1]>120&&d[i+1]<d[i]&&d[i+2]<d[i+1]*.85)n++;return n>20;'),'non-silent native FFT');
+  await wait(()=>exec('return window.__nativeFFT.nonSilent>=3 && window.__nativeFFT.finiteBins>20'),'non-silent native analyser data');
+  const fftProof=await exec('return window.__nativeFFT');assert.ok(fftProof.reads>=3&&fftProof.maxDb>-65);
+  await writeFile(root+'/safari-eq-live.png',Buffer.from(await session('GET','/screenshot'),'base64'));
   await click('#stop');
   await wait(()=>exec('return document.querySelector(".eq-spectrum")?.nextElementSibling?.textContent.includes("static snapshot")'),'native EQ stop');
-  record('Native Safari EQ workbench playback, actual monitor FFT and stop',{mode:'default protected render',liveParametricEQ:'not established on this native UI path'});
+  record('Native Safari EQ workbench playback, actual monitor FFT and stop',{mode:'default protected render',actualAnalyser:fftProof,liveParametricEQ:'not established on this native UI path'});
   await writeFile(root+'/safari-eq.png',Buffer.from(await session('GET','/screenshot'),'base64'));
   // Use real independent codec fixtures and the shipped decoder/worker on native Safari.
   // File objects are injected by WebDriver, not a physical file picker or download.
