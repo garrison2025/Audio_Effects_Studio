@@ -10,9 +10,9 @@ permissions:
   contents: read
 jobs:
   safari:
-    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'qa/native-safari'
+    if: github.event_name == 'workflow_dispatch' || (github.head_ref == 'qa/native-safari' || github.head_ref == 'qa/native-safari-codecs')
     runs-on: macos-15
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,6 +24,11 @@ jobs:
           sw_vers
           /usr/bin/safaridriver --version
           sudo /usr/bin/safaridriver --enable
+      - name: Ensure independent codec fixture and inspection tools
+        run: |
+          if ! command -v ffmpeg || ! command -v ffprobe; then brew install ffmpeg; fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Native Safari route and DSP evidence
         run: node scripts/native-safari-check.mjs
       - uses: actions/upload-artifact@v4
