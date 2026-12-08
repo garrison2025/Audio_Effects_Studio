@@ -13,27 +13,17 @@ try{
  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:900}}),page=await context.newPage(),outside=[],errors=[];
  page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))outside.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+'/music-visualizer/');
- const event=page.waitForEvent('download',{timeout:20*60*1000});
- const started=Date.now();
- const stats=await page.evaluate(async duration=>{
-  const D=await import('/assets/dsp.mjs'),E=await import('/assets/video-encode.mjs'),R=await import('/assets/resource.mjs');
-  const sr=48000,n=duration*sr,l=new Float32Array(n),r=new Float32Array(n);
-  for(let i=0;i<n;i++){const t=i/sr,b=t%.5,p=b<.07?.16*Math.sin(2*Math.PI*130*b)*Math.exp(-b*52):0,phrase=Math.floor(t/4)%4,f=[220,261.63,293.66,196][phrase];l[i]=.10*Math.sin(2*Math.PI*f*t)+.04*Math.sin(2*Math.PI*f*2*t)+p;r[i]=.10*Math.sin(2*Math.PI*f*1.5*t)+p;}
-  const a=D.pcm(sr,[l,r]),opt={style:0,aspect:'16:9',quality:720,color:'#67e8c5',bg:'#101218',title:'Original long-video benchmark',artist:'Procedural test'};
-  const baseConfig=await E.offlineVideoSupport(1280,720,2);
-  if(!baseConfig)throw Error('Offline WebCodecs unavailable');
-  let mobileRejected=false,hdRejected=false,oversizeRejected=false;
-  try{E.longVideoConfig(a,opt,baseConfig,0,R.budgets.mobile);}catch{mobileRejected=true;}
-  try{E.longVideoConfig(a,{...opt,quality:1080},baseConfig);}catch{hdRejected=true;}
-  try{E.longVideoConfig(D.pcm(sr,[new Float32Array(181*sr)]),opt,baseConfig);}catch{oversizeRejected=true;}
-  const config=E.longVideoConfig(a,opt,baseConfig),canvas=document.createElement('canvas');
-  const estimate=R.videoEstimate(a,1280,720,config.video.bitrate);
-  const blob=await E.encodeOfflineVideo(canvas,a,opt,config,new AbortController().signal);
-  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='full-song.webm';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-  return {bytes:blob.size,estimatedWorkingBytes:estimate,bitrate:config.video.bitrate,mobileRejected,hdRejected,oversizeRejected,sourceSeconds:D.size(a)/a.sampleRate};
- },duration);
+ // Real file input and workbench download, retaining the same independent signal.
+ const fixture=dir+'/original-150s.wav',sr=48000,n=duration*sr,buf=Buffer.alloc(44+n*4);
+ buf.write('RIFF',0);buf.writeUInt32LE(buf.length-8,4);buf.write('WAVEfmt ',8);buf.writeUInt32LE(16,16);buf.writeUInt16LE(1,20);buf.writeUInt16LE(2,22);buf.writeUInt32LE(sr,24);buf.writeUInt32LE(sr*4,28);buf.writeUInt16LE(4,32);buf.writeUInt16LE(16,34);buf.write('data',36);buf.writeUInt32LE(n*4,40);
+ for(let i=0;i<n;i++){const t=i/sr,b=t%.5,p=b<.07?.16*Math.sin(2*Math.PI*130*b)*Math.exp(-b*52):0,f=[220,261.63,293.66,196][Math.floor(t/4)%4];buf.writeInt16LE(Math.round((.10*Math.sin(2*Math.PI*f*t)+.04*Math.sin(2*Math.PI*f*2*t)+p)*32767),44+i*4);buf.writeInt16LE(Math.round((.10*Math.sin(2*Math.PI*f*1.5*t)+p)*32767),46+i*4);}
+ await writeFile(fixture,buf);
+ await page.locator('#file').setInputFiles(fixture);await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Ready ·'),{},{timeout:60000});await (await import('node:fs/promises')).rm(fixture,{force:true});
+ await page.getByLabel('Canvas ratio',{exact:true}).selectOption('16:9');await page.getByLabel('Export resolution',{exact:true}).selectOption('720');assert.match(await page.locator('.spectral-readout').textContent(),/Extended offline WebM/);
+ const checks=await page.evaluate(async duration=>{const D=await import('/assets/dsp.mjs'),E=await import('/assets/video-encode.mjs'),R=await import('/assets/resource.mjs');const a=D.pcm(48000,[new Float32Array(duration*48000),new Float32Array(duration*48000)]),opt={quality:720,aspect:'16:9'},baseConfig=await E.offlineVideoSupport(1280,720,2);if(!baseConfig)throw Error('Offline encoder unavailable');let mobileRejected=false,hdRejected=false,oversizeRejected=false;try{E.longVideoConfig(a,opt,baseConfig,0,R.budgets.mobile);}catch{mobileRejected=true;}try{E.longVideoConfig(a,{...opt,quality:1080},baseConfig);}catch{hdRejected=true;}try{E.longVideoConfig(D.pcm(48000,[new Float32Array(181*48000)]),opt,baseConfig);}catch{oversizeRejected=true;}const config=E.longVideoConfig(a,opt,baseConfig);return {estimatedWorkingBytes:R.videoEstimate(a,1280,720,config.video.bitrate),bitrate:config.video.bitrate,mobileRejected,hdRejected,oversizeRejected,sourceSeconds:duration};},duration);
+ const event=page.waitForEvent('download',{timeout:20*60*1000}),started=Date.now();await page.getByRole('button',{name:'Record video',exact:true}).click();
  const d=await event,path=dir+'/full-song.webm';await copyFile(await d.path(),path);
- Object.assign(report,stats,{wallSeconds:(Date.now()-started)/1000});
+ const stats={...checks,bytes:(await readFile(path)).length};Object.assign(report,stats,{wallSeconds:(Date.now()-started)/1000,actualWorkbenchFileImportAndDownload:true});
  assert.ok(stats.mobileRejected&&stats.hdRejected&&stats.oversizeRejected);
  assert.ok(stats.bytes>100000&&stats.bytes<=48*1024*1024);
  const json=(args)=>{const p=spawnSync('/usr/bin/ffprobe',['-v','error',...args,'-of','json',path],{encoding:'utf8',maxBuffer:32*1024*1024,timeout:180000});assert.equal(p.status,0,p.stderr||String(p.error));assert.equal(p.stderr.trim(),'','FFprobe emitted decode/packet errors: '+p.stderr);return JSON.parse(p.stdout);};
