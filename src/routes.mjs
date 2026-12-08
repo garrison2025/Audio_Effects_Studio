@@ -52,7 +52,7 @@ export const routes=[
       "slower and reverb generator",
       "audio slowed and reverb maker"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/nightcore/",
@@ -79,7 +79,7 @@ export const routes=[
       "mp3 to nightcore",
       "nightcore converter"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/tempo-changer/",
@@ -114,7 +114,7 @@ export const routes=[
       "slowed down audio",
       "change audio tempo"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/waveform-image/",
@@ -139,7 +139,7 @@ export const routes=[
       "waveform png",
       "audio to waveform"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/bpm-key-finder/",
@@ -163,7 +163,7 @@ export const routes=[
       "mp3 bpm detector",
       "bpm calculator mp3"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/reverse-audio/",
@@ -208,7 +208,7 @@ export const routes=[
       "play a song backwards",
       "play song in reverse"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/audio-equalizer/",
@@ -247,7 +247,7 @@ export const routes=[
       "eq mp3",
       "equalizer audio online"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/reverb/",
@@ -289,7 +289,7 @@ export const routes=[
       "add reverb mp3",
       "reverb adder to audio"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/spectrogram/",
@@ -314,7 +314,7 @@ export const routes=[
       "spectrogram image",
       "mp3 spectrogram"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/8d-audio/",
@@ -338,7 +338,7 @@ export const routes=[
       "8d converter",
       "8d audio converter online"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/bass-booster/",
@@ -373,7 +373,7 @@ export const routes=[
       "audio bass boost",
       "bass booster generator"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/vocal-tuner/",
@@ -395,7 +395,7 @@ export const routes=[
     "proposedTerms": [
       "tune vocals free"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/music-visualizer/",
@@ -417,7 +417,7 @@ export const routes=[
     "proposedTerms": [
       "audio visualizer online"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/audio-metadata-editor/",
@@ -443,7 +443,7 @@ export const routes=[
       "metadata editor mp3",
       "audio metadata editor"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/volume-changer/",
@@ -475,7 +475,7 @@ export const routes=[
       "audio editor volume",
       "ogg volume changer"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/3d-audio/",
@@ -500,7 +500,7 @@ export const routes=[
       "3d audio converter",
       "3d sound converter"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/pitch-changer/",
@@ -522,7 +522,7 @@ export const routes=[
     "proposedTerms": [
       "semitone changer"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/sped-up-audio/",
@@ -546,7 +546,7 @@ export const routes=[
       "sped up song maker",
       "sped up songs maker"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/432hz-converter/",
@@ -568,7 +568,7 @@ export const routes=[
       "432hz converter",
       "432 converter"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/stereo-to-mono/",
@@ -595,7 +595,7 @@ export const routes=[
       "mono to stereo",
       "convert stereo audio to mono"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/audio-panner/",
@@ -619,7 +619,7 @@ export const routes=[
       "audio panning",
       "audio panner"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/audio-trimmer/",
@@ -647,7 +647,7 @@ export const routes=[
       "mp3 cutter online tool",
       "crop ogg file"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   },
   {
     "url": "/audio-distortion/",
@@ -671,7 +671,7 @@ export const routes=[
       "audio distorter",
       "low quality audio maker"
     ],
-    "status": "PREVIEW_NO_INDEX"
+    "status": "PUBLIC_INDEX_AUTHORIZED"
   }
 ];
 export const supports = [
@@ -679,7 +679,7 @@ export const supports = [
     "url": "/tools/",
     "h1": "Free Audio Tools",
     "title": "Free Audio Tools – Slowed Reverb Tools",
-    "description": "Browse the 23 proposed local audio workspaces. Preview tools are not production-certified."
+    "description": "Explore 23 free online audio tools for remixing, effects, analysis and editing. Process files locally in your browser."
   },
   {
     "url": "/about/",
@@ -691,7 +691,7 @@ export const supports = [
     "url": "/contact/",
     "h1": "Contact",
     "title": "Contact – Slowed Reverb Tools",
-    "description": "Contact Slowed Reverb Tools for support, privacy or copyright inquiries; development preview."
+    "description": "Contact Slowed Reverb Tools for support, privacy or copyright inquiries."
   },
   {
     "url": "/privacy/",
