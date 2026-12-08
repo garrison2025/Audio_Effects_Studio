@@ -5,9 +5,9 @@ export const routes=[
     "h1": "Slowed & Reverb Generator",
     "group": "Remix",
     "primary": "slowed and reverb",
-    "description": "Make slowed and reverb music from a local audio file. Adjust speed, linked or preserved pitch, and reverb; preview and export WAV or MP3.",
+    "description": "Make slowed and reverb music from a local audio file. Adjust speed and reverb, preview and export WAV or MP3; use Studio for experimental preserve-pitch control.",
     "title": "Slowed and Reverb Generator – Free Online Audio Effects Studio",
-    "guide": "Choose linked pitch for the classic lower-pitched slowed sound. Preserve pitch is an experimental alternative. Keep the reverb tail if you want the last note to decay naturally.",
+    "guide": "Use the default linked pitch for the classic lower-pitched slowed sound. In Studio, Preserve pitch is an experimental alternative. Keep the reverb tail if you want the last note to decay naturally.",
     "question": "Why does the track sound lower?",
     "answer": "Linked speed changes both pitch and duration. At 0.87×, playback takes about 15% longer before the reverb tail.",
     "related": [
