@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {routes,supports} from '../src/routes.mjs';
 import {toolContent} from '../src/tool-content.mjs';
+import {toolEvidence,evidenceRevision} from '../src/tool-evidence.mjs';
 const source=JSON.parse(await readFile('seo/seo-keywords.json','utf8')),rows=source.rows,active=new Set(['PRIMARY','SECONDARY','LONGTAIL','FAQ']),roles=new Set([...active,'NATURAL','CONDITIONAL','REVIEW','EXCLUDE']);
 assert.equal(rows.length,537);assert.equal(rows.filter(r=>active.has(r.role)).length,204);assert.equal(new Set(rows.map(r=>r.country+'\\0'+r.keyword)).size,537);
 // Source baseline extracted directly from the original V1.3 Markdown Appendices B/D.
@@ -39,7 +40,10 @@ for(const r of all){
  if(r.slug){const schema=JSON.parse(matches[0][1]);assert.deepEqual(schema,{'@context':'https://schema.org','@type':'WebApplication',name:r.h1,description:r.description,applicationCategory:'MultimediaApplication',operatingSystem:'Any supported browser',isAccessibleForFree:true,inLanguage:'en',...(publicBuild?{url:siteIdentity.origin+r.url,publisher:{'@id':siteIdentity.origin+'/#organization'},offers:{'@type':'Offer',price:0,priceCurrency:'USD'}}:{})});}
  if(publicBuild){assert.ok(h.includes('<meta property="og:url" content="'+siteIdentity.origin+r.url+'">'));const graph=JSON.parse(h.match(/<script type="application\/ld\+json" id="page-schema">([\s\S]*?)<\/script>/)[1])['@graph'];assert.equal(graph.find(x=>x['@type']==='WebPage').url,siteIdentity.origin+r.url);assert.equal(graph.find(x=>x['@type']==='Organization').email,siteIdentity.contact);if(r.url!=='/'){assert.ok(h.includes('aria-label="Breadcrumb"'));assert.equal(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,siteIdentity.origin+r.url);}}else assert.ok(!/<meta property="og:url"/.test(h));
 }
-console.log('SEO metadata: 29 OpenGraph description sets and 23 WebApplication JSON-LD blocks verified; canonical and breadcrumb policy verified; social image not supplied.');
+const social=await readFile('dist/social-card.png');assert.equal(social.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(social.readUInt32BE(16),1200);assert.equal(social.readUInt32BE(20),630);assert.ok(social.length<200000);
+for(const r of all){const html=htmls.get(r.url);if(publicBuild){for(const [attr,key,value] of [['property','og:image',siteIdentity.origin+'/social-card.png'],['property','og:image:width','1200'],['property','og:image:height','630'],['property','og:image:type','image/png'],['name','twitter:card','summary_large_image'],['name','twitter:image',siteIdentity.origin+'/social-card.png']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+value+'">'),'Missing share metadata '+r.url+' '+key);}else assert.ok(!html.includes('property="og:image"'));}
+const capabilityReview=routes.map(r=>{const e=toolEvidence[r.slug];assert.ok(e&&e[0]===r.primary,'Primary intent differs '+r.url);assert.ok(rows.some(x=>x.targetUrl===r.url&&x.role==='PRIMARY'&&x.keyword===e[0]));const h=htmls.get(r.url);assert.ok(h.includes('Technical notes.')&&h.includes(evidenceRevision+'/'+e[2]));return {url:r.url,primary:e[0],task:e[1],implementation:e[2],scope:e[3],historicalKeywordRecords:rows.filter(x=>x.targetUrl===r.url).length,review:'IMPLEMENTATION_AND_COPY_REVIEWED',serp:'PENDING',actualIndex:'UNKNOWN'};});assert.equal(Object.keys(toolEvidence).length,23);await writeFile('qa-seo/capability-review.json',JSON.stringify(capabilityReview,null,2));
+console.log('SEO metadata: 29 OpenGraph/Twitter sets, shared original PNG 1200x630, 23 tool-specific capability/source notes; geographic SERP pending.');
 for(const [url,n] of incoming)assert.ok(n>0,'Orphan route: '+url);
 const demoDigest=createHash('sha256');
 for(const f of (await readdir('dist/assets')).filter(f=>/\.(mjs|js)$/.test(f)).sort()){demoDigest.update(f+'\0');demoDigest.update(await readFile('dist/assets/'+f));}

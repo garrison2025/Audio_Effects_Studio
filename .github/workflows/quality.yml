@@ -17,6 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Independent production redirect probe on release PR
+        if: github.event_name == 'pull_request' && github.head_ref == 'fix/public-site-closure'
+        env:
+          REDIRECTS_ONLY: 'true'
+        run: node scripts/public-crawler-check.mjs
       - run: npm ci
       - name: Syntax checks
         run: find src scripts tests -name '*.mjs' -print0 | xargs -0 -n1 node --check

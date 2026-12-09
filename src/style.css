@@ -194,3 +194,6 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 @media(forced-colors:active){.tool-guide #load-example{border:1px solid ButtonText}.tool-guide .guide-faq details[open]{border-color:Highlight}}
 
 .seo-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere}.seo-breadcrumb a{color:var(--accent)}.seo-breadcrumb [aria-current]{color:var(--body)}
+
+/* Editorial inline links need a non-color affordance in both themes. */
+.tool-guide p a,.support-guide p a{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }

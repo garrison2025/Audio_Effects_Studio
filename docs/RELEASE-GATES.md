@@ -1,5 +1,7 @@
 # V1.3 release status — 2026-12-08
 
+> Current public status (2026-12-09): `slowedreverbtools.com` is live and owner-authorized for indexing, with 29 canonical pages and a sitemap. Both legacy hosts passed eight independent HTTP/HTTPS 301 checks in run 48193902247. Earlier preview-only/noindex and domain-purchase statements below are historical records, superseded for public indexing only. Commercial GO, physical-device/listening, legal/mailbox and advertising isolation acceptance remain separate and pending. See [public closure record](qa/public-site-closure-2026-12-09.md).
+
 This is an engineering/preview register, not permission to publish. The original V1.3 §11.2 and §13 remain authoritative. No change to 23 tools, 29 routes, 54 presets, 16 templates, or 537 research / 204 proposed keyword rows.
 
 - ENG-01: fixture/DSP tests and 132-file encoder distribution audit passed; qualified listening, real vocal/music fixtures and final license/legal review remain pending.

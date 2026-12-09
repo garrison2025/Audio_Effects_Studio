@@ -122,7 +122,7 @@ export const routes=[
     "h1": "Audio Waveform Image Generator",
     "group": "Analyze",
     "primary": "waveform image",
-    "description": "Generate a waveform image from your audio. Customize colors and dimensions, preview the waveform, and save a PNG without uploading your file.",
+    "description": "Generate a waveform image from audio. Customize colors and dimensions, preview the waveform, and save PNG or SVG without uploading your file.",
     "title": "Audio Waveform Image Generator – Slowed Reverb Tools",
     "guide": "Peak envelopes capture transients. Choose RMS for average energy; SVG and PNG contain the drawn waveform, not embedded sound.",
     "question": "Does the picture contain my audio file?",
@@ -385,7 +385,7 @@ export const routes=[
     "title": "Free Online Vocal Pitch Tuner – Slowed Reverb Tools",
     "guide": "Use an isolated voice, not a full mix. Polyphony, breaths and noise make fundamental-frequency estimates unreliable.",
     "question": "Does it separate vocals from music?",
-    "answer": "No. Use an isolated mono voice, up to 30 seconds in this preview. File and live correction are experimental; compare the result by ear. Actual monitoring latency depends on your device.",
+    "answer": "No. Use an isolated mono voice, up to 30 seconds for file correction. File and live correction are experimental; compare the result by ear. Actual monitoring latency depends on your device.",
     "related": [
       "/pitch-changer/",
       "/bpm-key-finder/",
@@ -427,7 +427,7 @@ export const routes=[
     "primary": "mp3 metadata editor",
     "description": "Edit common MP3 metadata tags locally without re-encoding the audio. Keep the original MPEG audio frames and download a separate tagged copy.",
     "title": "MP3 Metadata Editor – Slowed Reverb Tools",
-    "guide": "The preview handles supported ID3v2.3 and v2.4 layouts, preserving supported original frames and MPEG audio bytes. Unsupported tag layouts are rejected. Save a separate copy.",
+    "guide": "The editor handles supported ID3v2.3 and v2.4 layouts, preserving supported original frames and MPEG audio bytes. Unsupported tag layouts are rejected. Save a separate copy.",
     "question": "Does this change the sound?",
     "answer": "The writer preserves the bytes after the old ID3v2 tag; the encoded audio is not re-encoded.",
     "related": [
