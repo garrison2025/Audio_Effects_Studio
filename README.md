@@ -1,11 +1,11 @@
 # Slowed Reverb Tools
-Browser-local, ad-free V1.3 development preview. Business status: PENDING_NEW_ENTRANT_VALIDATION. The owner reports purchasing slowedreverbtools.com on 2026-12-08 and adding it to Cloudflare; public contact: contact@slowedreverbtools.com. No production indexing, advertising or paid service is enabled by this preview.
+[Slowed Reverb Tools](https://slowedreverbtools.com/) is a public, ad-free browser-local audio toolkit. The owner authorized indexing on 2026-12-08. Public contact: contact@slowedreverbtools.com. Commercial validation remains pending; no advertising or paid service is enabled.
 
 ## Run
 Node 22. `npm ci`, `npm run check`, then `npm run dev` (http://localhost:4173/).
-Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, Node 22. No backend, database or runtime external API. Preview is noindex; formal domain and email are recorded. Pages custom hostname/TLS, mailbox delivery, production canonical/sitemap and monetization remain separately gated. See [domain setup](docs/DOMAIN-SETUP.md).
+Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, Node 22. No backend, database or runtime external API. Main builds publish canonical pages and a sitemap; branch previews remain noindex. Mailbox delivery, real-device acceptance, commercial and advertising gates remain separate. See [domain setup](docs/DOMAIN-SETUP.md).
 
-## Implemented preview
+## Implemented tools
 - 23 tool routes and six support routes; shared workbench, source selection, A/B, waveform transport, effect chain, local WAV/MP3 export.
 - 54 editable presets, 16 visualizer templates, 3 aspect ratios, Full HD video recording, waveform images and spectrum export.
 - File-based experimental mono vocal pitch correction and experimental live F0-controlled AudioWorklet. Neither is certified studio-quality.

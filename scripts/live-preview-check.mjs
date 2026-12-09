@@ -35,7 +35,7 @@ try {
       const supportBody=!support||/data-support-content=/.test(html);
       const expected=await readFile('dist'+r.url+'index.html');
       add(r.url,response.status===200&&!/\bnoindex\b/i.test(robots)&&!noindexMeta&&html.includes('rel="canonical" href="'+siteIdentity.origin+r.url+'"')&&ownOnly('script-src')&&ownOnly('connect-src')&&localScripts&&supportBody&&/<h1>/i.test(html)&&hash(expected)===hash(response.body),
-        {httpStatus:response.status,noindexHeader:robots,noindexMeta,localScripts,restrictedCsp:ownOnly('script-src')&&ownOnly('connect-src'),supportBody,bodyMatchesBuild:hash(expected)===hash(response.body)});
+        {httpStatus:response.status,noindexHeader:robots,noindexMeta,localScripts,restrictedCsp:ownOnly('script-src')&&ownOnly('connect-src'),supportBody,bodyMatchesBuild:hash(expected)===hash(response.body),emailObfuscationDetected:/__cf_email__|email-decode\.min\.js|cdn-cgi\/l\/email-protection/.test(html),emailLinksPreserved:!support||!expected.toString('utf8').includes('mailto:')||html.includes('mailto:'+siteIdentity.contact),socialImagePresent:html.includes('property="og:image" content="'+siteIdentity.origin+'/social-card.png"')});
     }catch(error){add(r.url,false,{error:String(error.message)});}
   };
   for(let i=0;i<all.length;i+=5)await Promise.all(all.slice(i,i+5).map(checkRoute));
@@ -43,7 +43,7 @@ try {
   report.fingerprint={expected:hash(expectedSw),actual:hash(sw.body),matches:sw.status===200&&hash(expectedSw)===hash(sw.body)};
   add('service worker version fingerprint',report.fingerprint.matches,{httpStatus:sw.status});
   // Check bytes of each independently served runtime asset, not just the SW declaration.
-  const runtimePaths=[...(await readdir('dist/assets')).map(x=>'/assets/'+x),'/logo.svg','/manifest.webmanifest','/vendor/lame.min.js','/vendor/LICENSES.txt'].sort();
+  const runtimePaths=[...(await readdir('dist/assets')).map(x=>'/assets/'+x),'/logo.svg','/social-card.png','/manifest.webmanifest','/vendor/lame.min.js','/vendor/LICENSES.txt'].sort();
   const assetCheck=async path=>{
     try{const actual=await request(path),expected=await readFile('dist'+path),matches=hash(expected)===hash(actual.body);
       add('asset '+path,actual.status===200&&matches,{httpStatus:actual.status,expectedSHA256:hash(expected),actualSHA256:hash(actual.body),matches});

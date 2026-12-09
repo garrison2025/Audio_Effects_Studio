@@ -2,7 +2,7 @@
 export const toolContent={
   "slowed-reverb": {
     "heading": "Make a slower, spacious version of your own track",
-    "input": "Browser-decodable local audio (standard preview import up to 32 MiB)",
+    "input": "Browser-decodable local audio (standard import up to 32 MiB)",
     "output": "A separate WAV or MP3 remix",
     "fixture": "rhythm",
     "example": "Start with a 120 BPM synthetic rhythm, choose 0.87× and compare the original with the effect. Without the tail, eight seconds becomes about 9.20 seconds.",
@@ -35,7 +35,7 @@ export const toolContent={
       [
         "Long WAV direct export",
         "Desktop: 100 MiB / 15 min; mobile: 40 MiB / 5 min",
-        "Separate integer-PCM WAV utility for gain, channels and peak control; it does not apply the slowed/reverb effect chain."
+        "Available only in Volume Changer and Stereo to Mono. It does not apply the slowed/reverb effect chain."
       ]
     ],
     "faq": [
@@ -53,7 +53,7 @@ export const toolContent={
       ],
       [
         "Can I process a WAV larger than 32 MiB?",
-        "The regular effect editor has a 32 MiB preview-import limit. Studio also has a separate Long WAV direct-export mode for integer PCM WAV up to 100 MiB or 15 minutes on desktop, and 40 MiB or 5 minutes on mobile. It changes gain, channels and peak level only; it does not apply the slowed/reverb effect chain. Browser memory limits still apply."
+        "The regular effect editor has a 32 MiB import limit. Open Volume Changer or Stereo to Mono, switch to Studio, then expand Long WAV · direct block export for integer PCM WAV up to 100 MiB or 15 minutes on desktop, and 40 MiB or 5 minutes on mobile. It changes gain, channels and peak level only; it does not apply the slowed/reverb effect chain. Browser memory limits still apply."
       ]
     ],
     "compare": "Choose Slowed & Reverb for a combined slower, spacious remix; use Reverb Adder for ambience without a speed change, Tempo Changer for a specific target BPM, or Nightcore Maker for faster, higher-pitched music."
