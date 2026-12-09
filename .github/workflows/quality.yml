@@ -26,6 +26,12 @@ jobs:
       - name: Syntax checks
         run: find src scripts tests -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - run: npm run check
+      - name: Diagnose currently deployed public HTML before browser tests
+        if: github.event_name == 'pull_request' && github.head_ref == 'fix/edge-html-parity'
+        env:
+          CHECK_CUSTOM_HOST: 'true'
+          LIVE_PREVIEW_STRICT: 'false'
+        run: node scripts/live-preview-check.mjs
       - run: npm audit --omit=dev --audit-level=high
       - name: Install isolated browser test dependency
         run: npm install --prefix "$RUNNER_TEMP/aes-browser" --no-package-lock --no-audit playwright@1.65.2
