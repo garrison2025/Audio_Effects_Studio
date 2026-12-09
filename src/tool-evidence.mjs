@@ -51,7 +51,7 @@ export const toolEvidence={
   "spectrogram": [
     "audio to spectrogram",
     "Time-frequency image and bounded data",
-    "src/analysis-tools.mjs",
+    "src/visual.mjs",
     "FFT window size trades time resolution for frequency resolution; relative energy is not calibrated sound pressure."
   ],
   "8d-audio": [

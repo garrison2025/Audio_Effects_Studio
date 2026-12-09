@@ -12,3 +12,7 @@ Candidate:
 - Cloudflare email exclusion documentation: https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/ ; redirect behavior: https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/parameters/ ; technical reference: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API .
 
 Do not declare PASS until CI and fresh live reports. Physical iOS/Android, qualified listening, GSC/actual index, commercial GO, legal operator review, mailbox delivery and ad isolation remain separate. No ads/analytics, new project, fixed costs or scheduled jobs.
+
+## Observed independent redirect result
+
+Run 48193902247, job 147928524929, checked 2026-12-09 00:12:36 UTC: HTTP and HTTPS, www and Pages host, root and `/nightcore/?qa=1`, all eight returned 301 with exact expected Location. No redirect chain, lost path or query. The same run passed static SEO checks and 23 real output downloads, but a later browser demo wait timed out; first lab 48193902198 flagged link-in-text-block at the newly added inline links. Candidate adds visible underlines in both themes and requires complete retest rather than waiving findings. Spectrogram implementation reference corrected to `src/visual.mjs`. Production HTML byte parity remains unverified for this candidate.
