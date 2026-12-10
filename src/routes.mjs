@@ -147,7 +147,7 @@ export const routes=[
     "h1": "BPM and Key Finder for Audio Files",
     "group": "Analyze",
     "primary": "bpm detector mp3",
-    "description": "Find the tempo and musical key of an MP3 or other local song. Compare BPM candidates, Camelot key and beat grid; batch analyze and export CSV without uploading audio.",
+    "description": "Find the BPM and musical key of local audio. Compare tempo candidates, Camelot key and beat grid, batch analyze and export CSV without uploads.",
     "title": "Free BPM & Song Key Finder Online | Slowed Reverb Tools",
     "guide": "Rhythm autocorrelation and chroma matching are estimates. Half/double pulse interpretations and ambiguous chords can produce different answers.",
     "question": "Can I find BPM from a song title?",
