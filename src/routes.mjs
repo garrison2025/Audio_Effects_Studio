@@ -144,11 +144,11 @@ export const routes=[
   {
     "url": "/bpm-key-finder/",
     "slug": "bpm-key-finder",
-    "h1": "BPM & Key Finder for Audio Files",
+    "h1": "BPM and Key Finder for Audio Files",
     "group": "Analyze",
     "primary": "bpm detector mp3",
-    "description": "Detect BPM and estimate musical key from an MP3 or other decodable local audio file. Review beat candidates and confidence; export a CSV report.",
-    "title": "MP3 BPM Detector & Key Finder – Slowed Reverb Tools",
+    "description": "Find the tempo and musical key of an MP3 or other local song. Compare BPM candidates, Camelot key and beat grid; batch analyze and export CSV without uploading audio.",
+    "title": "Free BPM & Song Key Finder Online | Slowed Reverb Tools",
     "guide": "Rhythm autocorrelation and chroma matching are estimates. Half/double pulse interpretations and ambiguous chords can produce different answers.",
     "question": "Can I find BPM from a song title?",
     "answer": "No. Select a local audio file; low-confidence results should be verified by listening.",
@@ -161,7 +161,14 @@ export const routes=[
     "proposedTerms": [
       "bpm detector mp3",
       "mp3 bpm detector",
-      "bpm calculator mp3"
+      "bpm calculator mp3",
+      "bpm key finder",
+      "key and bpm finder",
+      "bpm and key finder",
+      "tempo and key finder",
+      "song key finder",
+      "find bpm of a song",
+      "finder tempo"
     ],
     "status": "PUBLIC_INDEX_AUTHORIZED"
   },
