@@ -7,6 +7,7 @@ Cloudflare Pages: Framework None, build command `npm run build`, output `dist`, 
 
 ## Implemented tools
 - 23 tool routes and six support routes; shared workbench, source selection, A/B, waveform transport, effect chain, local WAV/MP3 export.
+- BPM and song key finder: original/processed estimates, sampled tonal alternatives, Camelot/Open Key, waveform-aligned estimated beat grid, half/double tempo draft controls, manual confirmation, sequential local batch analysis and CSV export. Estimates are not verified ground truth.
 - 54 editable presets, 16 visualizer templates, 3 aspect ratios, Full HD video recording, waveform images and spectrum export.
 - File-based experimental mono vocal pitch correction and experimental live F0-controlled AudioWorklet. Neither is certified studio-quality.
 - Local project library with IndexedDB transactions, portable backup, batch queue with ZIP and isolated retry, local preset favorites, recent tools and explicit original/processed handoff.
