@@ -191,14 +191,14 @@ export const toolContent={
     "compare": "Choose Waveform Image for static amplitude artwork in PNG or SVG, Music Visualizer for moving graphics with sound, or Spectrogram to inspect frequency energy over time."
   },
   "bpm-key-finder": {
-    "heading": "Estimate tempo and musical key from file contents, not a song title",
+    "heading": "Find the BPM and musical key of a song from its audio file",
     "input": "Local audio, including browser-decodable MP3",
     "output": "BPM/key estimates, beat grid, CSV report",
     "fixture": "harmony",
     "example": "The example combines a synthesized 120 BPM pulse with a C-major cadence. The reference is known by construction; compare the estimated BPM, key and confidence rather than assuming agreement.",
     "steps": [
       "Import audio or use the known-reference example.",
-      "Review beat grid, half/double candidates where available and key confidence; manually confirm BPM.",
+      "Compare the waveform against the estimated beat grid. Choose half, detected or double BPM as a draft, listen to the track and confirm the source tempo before changing it. Review the estimated key and alternative tonal candidates.",
       "For DJ library preparation, queue multiple original files, sort estimated BPM and key, confirm ambiguous tempos and download the table or estimated beat timestamps; send a confirmed source tempo to Tempo Changer."
     ],
     "params": [
@@ -230,6 +230,14 @@ export const toolContent={
       [
         "Does a neighboring Camelot key guarantee a good mix?",
         "No. Listen to the actual harmony and rhythm before combining tracks."
+      ],
+      [
+        "How do I find the BPM of a song and its key online?",
+        "Open a local audio file in the BPM and key finder. The browser estimates tempo from rhythmic energy and musical key from chroma. No audio upload or song title is required. Compare the estimates with listening before use."
+      ],
+      [
+        "Is the song key finder accurate for every track?",
+        "No. Silence, percussion, modulating tracks, unusual tuning and ambiguous rhythms can produce unknown or competing estimates. Tempo uses up to the first 90 seconds, while key uses sampled windows across the file."
       ]
     ],
     "compare": "Use this file-based MP3 BPM detector to estimate the original tempo before changing it. Open Tempo Changer to apply a target BPM to the confirmed original or processed version."
