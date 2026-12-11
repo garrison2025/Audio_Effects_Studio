@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - run: npm ci && npm run check
@@ -38,7 +38,7 @@ jobs:
       - name: Fusion cross-tool navigation
         if: always() && !cancelled()
         run: node scripts/ui-v3-fusion-navigation.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: v3-fusion-captures

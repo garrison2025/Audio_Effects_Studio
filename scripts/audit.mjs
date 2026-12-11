@@ -10,3 +10,19 @@ for(const r of supports.filter(r=>r.url!=='/tools/')){const h=await readFile('di
 const manifest=JSON.parse(await readFile('dist/manifest.webmanifest','utf8'));assert.equal(manifest.name,siteIdentity.name);assert.equal(manifest.short_name,siteIdentity.shortName);for(const r of all){const h=await readFile('dist'+r.url+'index.html','utf8');assert.ok(h.includes('aria-label="'+siteIdentity.name+'"'));assert.ok(r.title.includes(siteIdentity.name));assert.ok(!h.includes('Audio Effects Studio'),'Stale public brand '+r.url);}console.log('PASS: consistent public site identity, authorized index policy');
 
 const deployedHeaders=await readFile('dist/_headers','utf8');for(const path of ['/about/','/contact/','/privacy/','/copyright/'])assert.ok(deployedHeaders.includes(path+'\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n'),'Missing targeted no-transform '+path);
+
+// Ad-free trusted editor baseline: generated executable scripts must be exactly
+// the expected local modules, while JSON-LD is inert metadata. External anchors
+// for technical references remain permitted. This is a build gate, not a proof
+// of deployed Cloudflare settings or future separate-origin advertising.
+for(const r of all){
+ const h=await readFile('dist'+r.url+'index.html','utf8');
+ const tags=[...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+ const executable=tags.filter(m=>!/(?:^|\s)type="application\/ld\+json"(?:\s|$)/i.test(m[1]));
+ const sources=executable.map(m=>{const src=m[1].match(/(?:^|\s)src="([^"]+)"/i)?.[1];assert.ok(src&&/^[\s]*$/.test(m[2]),'Unexpected inline executable script '+r.url);return src;}).sort();
+ assert.deepEqual(sources,(r.slug?['/assets/app.mjs','/assets/design-preview.mjs']:['/assets/app.mjs']).sort(),'Unexpected executable script on '+r.url);
+}
+for(const directive of ["script-src 'self'","connect-src 'self'","worker-src 'self'","frame-ancestors 'none'","object-src 'none'"]){assert.ok(deployedHeaders.includes(directive+';')||deployedHeaders.includes(directive+'\n'),'Trusted baseline CSP missing '+directive);}
+const aliasRules=(await readFile('dist/_redirects','utf8')).trim().split(/\r?\n/);
+assert.deepEqual(aliasRules,['/slowed-reverb/ / 301','/slowed-and-reverb-generator/ / 301','/bpm-changer/ /tempo-changer/ 301']);
+console.log('PASS: local executable-script allowlist, trusted CSP baseline and legacy alias manifest');
