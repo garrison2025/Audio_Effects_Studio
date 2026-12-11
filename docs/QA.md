@@ -1,5 +1,6 @@
-# V1.3 preview acceptance record
-Status: PREVIEW ONLY / NO GO for production. All SEO roles are proposed; noindex and no advertising remain deliberate. The 537 country-keyword rows in seo/seo-keywords.json were transcribed from the supplied plan appendices B/D, with missing metrics retained as null. The 204 proposed active entries are not confirmed live SERP targets. The separate companion engineering registry was not supplied. No evidence is invented.
+# V1.3 acceptance record
+
+**Current status (2026-12-11):** public site `slowedreverbtools.com` is owner-authorized for indexing, ad-free, with Fusion V3 design released. 26 scoped code remediation items have been merged through `d535c62a83f10f4bc6bbe71ab31ad12363b04c03`. Integrated PR98 evidence: 169/169 unit tests, three passing workflows including PWA 8/8. See [December 11 remediation closure](qa/remediation-closure-2026-12-11.md) for exact evidence and remaining gates. Final public deployment of that commit, commercial GO, qualified listening, physical mobile/device evidence, mailbox and legal/advertising approval remain separate and are not asserted here. The following sections are historical snapshots, not the current release policy. The 537 country-keyword records and 204 proposed active targets remain intact; manual geographic SERP and English intent review are open. Engineering gate register: [final release checklist](FINAL-RELEASE-CHECKLIST.md).
 
 ## Reproducible evidence (GitHub Actions)
 - PR #4, main 97127d2: run 47757012901, 26 unit tests and Chrome batch: three source files × two versions, four real MP3 outputs in ZIP, damaged inputs, isolated retry.
