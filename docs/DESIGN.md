@@ -5,3 +5,7 @@ Alternatives considered conceptually: (1) marketing hero with editor below — r
 
 ## Studio 3 refinements (2026-12-07)
 Compact source-to-sound-to-export layout; real time ruler and bounded 1–16× waveform zoom; player directly below waveform, safe preview monitor gain (does not change file), keyboard playback, editable exact parameter values, searchable navigation, more legible contrast, real preset parameter descriptions. Added responsive checks at 1024 and 1440 and regression coverage for controls. No new dependencies, routes or SEO changes. This is an iterative implementation; no claim of independently inspected screenshots or complete visual gate.
+
+
+### Render-completion motion
+When a new processed waveform is committed and displayed, show a single 180 ms confirmation fade, with actual waveform pixels and output committed immediately. No synthetic processing progress, no crossfade between misleading signal values, no animation of the audio itself. Cancel on redraw, stop, parameter revision, background tab and reduced-motion changes. Pause existing busy indicators when hidden. The original A/B view stays static. Reuse the existing browser workflow at 390/1440 with actual WAV output and stop/reset regression; no new approval gate or dependency.
