@@ -73,7 +73,12 @@ try {
   add('robots permits crawling',robots.status===200&&/^Allow:\s*\/\s*$/im.test(robotText)&&!/^Disallow:\s*\/\s*$/im.test(robotText),{httpStatus:robots.status});
   const sitemap=await request('/sitemap.xml'),llms=await request('/llms.txt');add('public sitemap',sitemap.status===200&&hash(sitemap.body)===hash(await readFile('dist/sitemap.xml')),{httpStatus:sitemap.status});add('public AI reference',llms.status===200&&hash(llms.body)===hash(await readFile('dist/llms.txt')),{httpStatus:llms.status});
   const missing=await request('/aes-qa-nonexistent-404-6f2b9/');
-  add('real 404',missing.status===404,{httpStatus:missing.status});
+  add('real 404',missing.status===404&&/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(missing.body.toString('utf8')),{httpStatus:missing.status,noindexMeta:/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(missing.body.toString('utf8'))});
+  // Probe actual legacy path aliases on the canonical public origin.
+  for(const [from,to] of [['/slowed-reverb/','/'],['/slowed-and-reverb-generator/','/'],['/bpm-changer/','/tempo-changer/']]){
+    try{const response=await request(from),location=response.headers.get('location'),target=location?new URL(location,origin+from).href:null;add('legacy path '+from,[301,308].includes(response.status)&&target===origin+to,{httpStatus:response.status,location,target});}
+    catch(error){add('legacy path '+from,false,{error:String(error.message)});}
+  }
 }catch(error){if(error.message!=='REDIRECT_ONLY')add('probe completion',false,{error:String(error.message)});}
 report.status=report.checks.every(x=>x.status==='PASS')?'PASS':'FAIL';
 await mkdir('qa-live',{recursive:true});
