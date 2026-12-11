@@ -33,7 +33,15 @@ try{for(const width of [1440,390])for(const route of routes){
   else{const decoded=await page.evaluate(async b=>{const {readTags}=await import('/assets/id3.mjs'),bytes=Uint8Array.from(b),ctx=new AudioContext();try{const a=await ctx.decodeAudioData(bytes.buffer.slice(0));return {title:readTags(bytes).title,seconds:a.duration}}finally{await ctx.close()}},Array.from(bytes));assert.equal(decoded.title,'QA original fixture');assert.ok(decoded.seconds>0)}
   await dl.delete();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Quick horizontal overflow');
-  await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+key+'-quick.png',animations:'disabled'});
+  await page.evaluate(()=>scrollTo(0,0));
+  if(['waveform-image','spectrogram','music-visualizer','bpm-key-finder','vocal-tuner','audio-metadata-editor'].includes(slug)){
+   const geometry=await page.evaluate(()=>{const a=document.getElementById('analysis').getBoundingClientRect(),w=document.querySelector('.timeline').getBoundingClientRect();return {analysisY:a.top+scrollY,analysisHeight:a.height,waveY:w.top+scrollY}});
+   result.taskGeometry=geometry;
+   assert.ok(await page.locator('#analysis').isVisible(),'Task result hidden');
+   assert.ok(geometry.analysisY<geometry.waveY,'Task result must precede source waveform');
+   assert.ok(geometry.analysisY<500,'Task result starts below intended viewport area: '+JSON.stringify(geometry));
+  }
+  await page.screenshot({path:out+'/'+key+'-quick.png',animations:'disabled'});
   await page.locator('#studio').click();assert.equal(await page.locator('.fusion-more').evaluate(e=>e.open),true);assert.ok(await page.locator('#advanced').isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Studio horizontal overflow');
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+key+'-studio.png',animations:'disabled'});
