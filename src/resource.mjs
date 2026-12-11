@@ -25,3 +25,10 @@ if(!fmt||data===null)throw Error('WAV header could not be safely established wit
 // by a queue or pending download. This is a lower bound on owned resources.
 export function ownedBytes(...values){let seen=new Set(),total=0;function visit(v){if(!v||typeof v!=='object'||seen.has(v))return;seen.add(v);if(ArrayBuffer.isView(v)){visit(v.buffer);return;}if(v instanceof ArrayBuffer){total+=v.byteLength;return;}if(typeof Blob!=='undefined'&&v instanceof Blob){total+=v.size;return;}if(Array.isArray(v)){v.forEach(visit);return;}if(v.channels&&Array.isArray(v.channels)){v.channels.forEach(visit);return;} }values.forEach(visit);return total;}
 export function videoEstimate(source,width,height,bitrate,retained=0,backgroundBytes=0,limit=deviceBudget()){const seconds=source.channels[0].length/source.sampleRate,input=ownedBytes(source),converted=source.sampleRate===48000?0:pcmBytes(seconds*48000,source.channels.length),pixels=width*height*4,output=Math.min(48*MiB,Math.ceil(seconds*(bitrate+128000)/8*1.35)+65536);return requireBudget({input,converted,canvas:pixels*2,frameQueue:pixels*4,encoderScratch:pixels*3,encoded:output*2,background:backgroundBytes,retained,overhead:8*MiB},limit);}
+
+// Project transfer can temporarily coexist with the editor's current buffers.
+// Catalog/file size is an estimate, not a measurement of physical free RAM.
+export function projectTransferEstimate(bytes,operation,retained=0,limit=deviceBudget()){
+ if(!Number.isFinite(bytes)||bytes<0||!['restore','backup','import'].includes(operation))throw Error('Invalid project transfer estimate');
+ return requireBudget({retained,project:bytes,transfer:operation==='restore'?0:bytes,overhead:8*MiB},limit);
+}
