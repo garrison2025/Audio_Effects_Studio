@@ -1,0 +1,44 @@
+name: V3 isolated production pilot comparison
+on:
+  push:
+    branches: ['ui/studio-v3-production-pilot']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build candidate and check existing contracts
+        run: npm ci && npm run check
+      - name: Build pinned incumbent in separate worktree
+        run: |
+          git fetch --no-tags origin 94800d1260bed761afb8ca20aeb19c615a890f6c
+          git worktree add --detach "$RUNNER_TEMP/aes-before" 94800d1260bed761afb8ca20aeb19c615a890f6c
+          cd "$RUNNER_TEMP/aes-before"
+          npm ci
+          npm run build
+      - name: Install comparison-only browser tooling
+        run: |
+          npm install --no-save --package-lock=false --no-audit playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Start local preview builds
+        run: |
+          (cd "$RUNNER_TEMP/aes-before" && PORT=4173 node scripts/serve.mjs) > /tmp/aes-before.log 2>&1 &
+          PORT=4174 node scripts/serve.mjs > /tmp/aes-candidate.log 2>&1 &
+          for port in 4173 4174; do
+            for attempt in $(seq 1 30); do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
+            curl -fsS "http://127.0.0.1:$port/" >/dev/null
+          done
+      - run: node scripts/ui-v3-pilot-compare.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-pilot-before-after
+          path: qa-v3-pilot/
+          retention-days: 14

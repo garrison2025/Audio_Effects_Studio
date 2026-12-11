@@ -197,3 +197,57 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Editorial inline links need a non-color affordance in both themes. */
 .tool-guide p a,.support-guide p a{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
+
+/* V3 production pilot — candidate only. Existing visual identity and interaction DOM preserved.
+   Source: instrument-kit principles; no shared CSS imports or new runtime dependencies. */
+.shell:has(.workspace){--instrument-edge:color-mix(in srgb,var(--line) 65%,var(--muted));--instrument-face:color-mix(in srgb,var(--panel) 90%,var(--base))}
+.shell:has(.workspace) .hero{margin-bottom:16px}
+.shell:has(.workspace) .hero h1{font-size:clamp(28px,3vw,42px);letter-spacing:-.045em;line-height:1.12}
+.shell:has(.workspace) .hero p{margin-top:6px}
+.workspace{border-radius:12px;box-shadow:0 12px 36px #00000018}
+.workspace-head{background:var(--panel);padding-block:10px}
+.workspace .workmark,.workspace .step-index{border-radius:5px}
+.workspace .panel-heading h2{font-size:15px;letter-spacing:-.015em}
+.workspace .track{gap:12px}
+.workspace .timeline{border-radius:7px;border-color:var(--instrument-edge,var(--line));padding:10px}
+.workspace .wavebox{border-radius:3px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 40%,transparent)}
+.workspace .wavebox:after{box-shadow:none;width:1.5px}
+.workspace .wave-head{padding-bottom:8px}
+.workspace .time-row,.workspace .time-ruler{font-variant-numeric:tabular-nums}
+.workspace .track-mark{border-radius:4px}
+.workspace .sidebar .panel-heading{padding-bottom:9px}
+.workspace .params{gap:0;border:1px solid var(--line);border-radius:7px;background:var(--instrument-face,var(--panel));padding:0 10px}
+.workspace .params:empty{padding:10px}
+.workspace .param{padding:8px 0 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.workspace .param:last-child{border-bottom:0}
+.workspace .param:focus-within{outline:1px solid var(--accent);outline-offset:2px;border-radius:3px}
+.workspace .param-top{min-height:32px;font-weight:620}
+.workspace .param-value{font-variant-numeric:tabular-nums;border-color:var(--instrument-edge,var(--line));border-radius:4px;box-shadow:inset 0 1px 2px #0000000d}
+.workspace .param-unit{font-size:11px}
+.workspace input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px}
+.workspace input[type=range]::-webkit-slider-thumb{box-shadow:none}
+.workspace .drop{border-radius:7px}
+.workspace .drop-icon{border-radius:6px}
+.workspace .preset-tile{border-radius:6px;min-height:64px}
+.workspace .preset-tile:hover .preset-glyph i{animation:none}
+.workspace .transport{border-top:1px solid var(--instrument-edge,var(--line))}
+.workspace .transport button,.workspace .drop-actions button{border-radius:6px}
+.workspace .status{border-radius:5px}
+.workspace .peak-readout .meter{border-radius:2px;overflow:hidden;position:relative}
+.workspace .peak-readout .meter:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),var(--base) calc(12.5% - 1px),var(--base) 12.5%)}
+@media(min-width:981px){.shell:has(.workspace){padding-top:19px}.workspace .track{padding:14px}.workspace .sidebar{padding:14px 12px}.workspace .wavebox canvas{height:clamp(180px,18vw,258px)}}
+@media(max-width:700px){
+ .shell:has(.workspace){padding-top:12px}
+ .shell:has(.workspace) .hero{margin-bottom:11px}
+ .shell:has(.workspace) .hero h1{font-size:clamp(25px,7.3vw,29px)}
+ .shell:has(.workspace) .hero p{font-size:13px;line-height:1.45}
+ .workspace .workspace-head{padding:8px 10px}
+ .workspace .track{padding:10px;gap:9px}
+ .workspace .drop{padding:10px;gap:8px;min-height:0}
+ .workspace .drop-icon{width:35px;height:35px}
+ .workspace .timeline{padding:8px}
+ .workspace .sidebar{padding:12px 10px}
+ .workspace .param-value,.workspace .param input[type=range]{min-height:44px}
+ .workspace .preset-tile{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){.workspace *,.workspace *::before,.workspace *::after{animation:none!important;transition:none!important}}
