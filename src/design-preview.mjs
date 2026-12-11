@@ -36,20 +36,33 @@ if(w&&track&&rail&&sidebar&&name==='fusion'){
  timeline.append(tools);
  const primary=document.createElement('div');primary.className='fusion-deck';
  track.prepend(primary);primary.append(source,timeline,sidebar,exportArea);
- // Analysis and image tools are outcome-first, not waveform-first editors.
- const analysis=w.querySelector('#analysis');
+ // Reapply task composition when the incumbent engine changes tools without reloading.
+ const analysis=w.querySelector('#analysis'),analysisAnchor=analysis?.nextSibling;
  const imageTools=['/waveform-image/','/spectrogram/','/music-visualizer/'];
  const resultTools=['/bpm-key-finder/','/vocal-tuner/','/audio-metadata-editor/'];
- const kind=imageTools.includes(location.pathname)?'visual':resultTools.includes(location.pathname)?'result':'audio';
- root.dataset.fusionTask=kind;
- if(kind!=='audio'&&analysis){
-   primary.insertBefore(analysis,timeline);
-   if(kind==='visual')primary.insertBefore(sidebar,timeline);
-   // Keep the original audio transport and controls accessible, with output-specific headings.
-   const resultLabel={visual:'Generated visual',result:'Analysis & editing'}[kind];
-   analysis.setAttribute('aria-label',resultLabel);
-   sidebar.querySelector('.panel-heading h2').textContent=kind==='visual'?'Visual settings':location.pathname==='/audio-metadata-editor/'?'Audio settings': 'Analysis settings';
+ function syncFusionTask(path){
+   root.toggleAttribute('data-fusion-home',path==='/');
+   const kind=imageTools.includes(path)?'visual':resultTools.includes(path)?'result':'audio';
+   root.dataset.fusionTask=kind;
+   // Restore original sequence before applying the next task's actual DOM order.
+   primary.append(source,timeline,sidebar,exportArea);
+   if(analysis){
+     if(kind==='audio'){
+       track.insertBefore(analysis,analysisAnchor?.parentNode===track?analysisAnchor:null);
+       analysis.removeAttribute('aria-label');
+     }else{
+       primary.insertBefore(analysis,timeline);
+       if(kind==='visual')primary.insertBefore(sidebar,timeline);
+       analysis.setAttribute('aria-label',kind==='visual'?'Generated visual':'Analysis & editing');
+     }
+   }
+   sidebar.querySelector('.panel-heading h2').textContent=kind==='visual'?'Visual settings':kind==='result'&&path!=='/audio-metadata-editor/'?'Analysis settings':'Sound settings';
+   tools.open=w.classList.contains('studio-mode')||['/audio-trimmer/','/reverse-audio/'].includes(path);
+   controls.open=w.classList.contains('studio-mode');
+   rail.open=false;
  }
+ syncFusionTask(location.pathname);
+ document.addEventListener('aes-preview-route',e=>syncFusionTask(e.detail.path));
 
  const utility=document.createElement('div');utility.className='fusion-utility';utility.append(nav);primary.after(utility);
  const studio=document.getElementById('studio'),quick=document.getElementById('quick');

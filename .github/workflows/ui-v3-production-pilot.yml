@@ -32,6 +32,9 @@ jobs:
       - name: All 23 tools in Fusion preview
         if: always() && !cancelled()
         run: node scripts/ui-v3-fusion-all-tools.mjs
+      - name: Fusion cross-tool navigation
+        if: always() && !cancelled()
+        run: node scripts/ui-v3-fusion-navigation.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,4 +42,5 @@ jobs:
           path: |
             qa-v3-fusion/
             qa-v3-all-tools/
+            qa-v3-navigation/
           retention-days: 14
