@@ -308,3 +308,16 @@ html[data-design=fusion] .guides>.related a{background:transparent;border-radius
  html[data-design=fusion] .tool-guide h2{font-size:24px}
  html[data-design=fusion] .tool-guide .guide-table th,html[data-design=fusion] .tool-guide .guide-table td{font-size:12px;overflow-wrap:anywhere}
 }
+
+/* Preserve the incumbent Quick jump links without overlaying the approved first screen.
+   The navigation follows the primary deck in DOM order, never covers audio controls,
+   and remains hidden in desktop and Studio mode. */
+html[data-design=fusion] .workspace .fusion-utility{display:none}
+html[data-design=fusion] .workspace .fusion-utility .quick-workflow-nav{display:none}
+@media(max-width:700px){
+ html[data-design=fusion] .workspace:not(.studio-mode) .fusion-utility{display:block}
+ html[data-design=fusion] .workspace:not(.studio-mode) .fusion-utility .quick-workflow-nav{display:grid;position:static;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:row;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+ html[data-design=fusion] .workspace:not(.studio-mode):has(#analysis:not([hidden])) .fusion-utility .quick-workflow-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ html[data-design=fusion] .workspace:not(.studio-mode) .fusion-utility .quick-workflow-nav a{min-width:0;overflow-wrap:anywhere}
+ html[data-design=fusion] .workspace:not(.studio-mode) :is(#drop,#sound-settings,#audio-timeline,#analysis,#export-area){scroll-margin-top:12px}
+}
