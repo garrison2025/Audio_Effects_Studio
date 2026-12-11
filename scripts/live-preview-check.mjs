@@ -45,7 +45,7 @@ try {
   report.fingerprint={expected:hash(expectedSw),actual:hash(sw.body),matches:sw.status===200&&hash(expectedSw)===hash(sw.body)};
   add('service worker version fingerprint',report.fingerprint.matches,{httpStatus:sw.status});
   // Check bytes of each independently served runtime asset, not just the SW declaration.
-  const runtimePaths=[...(await readdir('dist/assets')).map(x=>'/assets/'+x),'/logo.svg','/social-card.png','/manifest.webmanifest','/vendor/lame.min.js','/vendor/LICENSES.txt'].sort();
+  const runtimePaths=[...(await readdir('dist/assets')).map(x=>'/assets/'+x),'/logo.svg','/icon-192.png','/icon-512.png','/icon-maskable-512.png','/apple-touch-icon.png','/social-card.png','/manifest.webmanifest','/vendor/lame.min.js','/vendor/LICENSES.txt'].sort();
   const assetCheck=async path=>{
     try{const actual=await request(path),expected=await readFile('dist'+path),matches=hash(expected)===hash(actual.body);
       add('asset '+path,actual.status===200&&matches,{httpStatus:actual.status,expectedSHA256:hash(expected),actualSHA256:hash(actual.body),matches});
