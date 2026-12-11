@@ -41,7 +41,13 @@ try{for(const width of [1440,390])for(const route of routes){
    assert.ok(geometry.analysisY<geometry.waveY,'Task result must precede source waveform');
    assert.ok(geometry.analysisY<500,'Task result starts below intended viewport area: '+JSON.stringify(geometry));
   }
+  if(slug==='bpm-key-finder'){assert.equal(await page.locator('.fusion-metric').count(),2);assert.ok(await page.getByRole('region',{name:'Estimated tempo',exact:true}).isVisible());assert.ok(await page.getByRole('region',{name:'Estimated key',exact:true}).isVisible());assert.ok((await page.locator('#analysis .result').textContent()).includes('not accuracy probabilities'));}
   await page.screenshot({path:out+'/'+key+'-quick.png',animations:'disabled'});
+  if(['slowed-reverb','bpm-key-finder','waveform-image'].includes(slug)){
+   const guide=page.locator('.tool-guide');assert.equal(await guide.locator(':scope>section').count(),5);
+   const faq=guide.locator('.guide-faq details').first();await faq.locator('summary').click();assert.ok(await faq.locator('p').isVisible());await faq.locator('summary').click();assert.equal(await faq.evaluate(e=>e.open),false);
+   assert.ok(await guide.locator('#load-example').isVisible());await guide.screenshot({path:out+'/'+key+'-guide.png',animations:'disabled'});await page.evaluate(()=>scrollTo(0,0));
+  }
   await page.locator('#studio').click();assert.equal(await page.locator('.fusion-more').evaluate(e=>e.open),true);assert.ok(await page.locator('#advanced').isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Studio horizontal overflow');
   await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+'/'+key+'-studio.png',animations:'disabled'});
