@@ -228,3 +228,22 @@ html[data-design=fusion] .fusion-more:not([open]) summary{padding-block:7px}
  html[data-design=fusion] .param input[type=range]{min-height:44px}
  html[data-design=fusion] .fusion-wave-tools:not([open]) summary{min-height:44px}
 }
+
+/* Fusion desktop Quick home: finish the task in one workbench.
+   Keep actual DOM order and full-width timeline; other tools/Studio use their existing stack. */
+@media(min-width:1100px){
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .fusion-deck{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .fusion-deck>.design-source,
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .fusion-deck>.timeline{grid-column:1/-1}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .fusion-deck>.sidebar{grid-column:1;min-width:0}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .fusion-deck>.transport{grid-column:2;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:9px 12px;min-width:0}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-summary{flex-wrap:wrap;gap:6px;min-width:0}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-summary small{display:none}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .peak-readout{margin-left:auto}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-zone{margin:0;width:100%;gap:6px;align-items:flex-end}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-zone label{min-width:0;flex:1}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-zone select{width:100%;min-height:44px}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) .export-zone #export{min-width:124px;min-height:44px;flex:1.1}
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) #export-status,
+ html[data-design=fusion][data-fusion-home] .workspace:not(.studio-mode) #export-estimate{flex-basis:100%;min-width:0;overflow-wrap:anywhere}
+}
