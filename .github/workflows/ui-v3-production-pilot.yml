@@ -8,7 +8,7 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,9 +29,14 @@ jobs:
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4174/ | grep -q 'design-preview.mjs'
       - run: node scripts/ui-v3-fusion-check.mjs
+      - name: All 23 tools in Fusion preview
+        if: always() && !cancelled()
+        run: node scripts/ui-v3-fusion-all-tools.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: v3-fusion-captures
-          path: qa-v3-fusion/
+          path: |
+            qa-v3-fusion/
+            qa-v3-all-tools/
           retention-days: 14
