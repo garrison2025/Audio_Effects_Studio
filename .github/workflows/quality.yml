@@ -39,6 +39,7 @@ jobs:
       - name: Browser interactions and screenshots (Chrome)
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/browser-check.mjs
       - name: PWA installation, version activation, rollback and saved project
+        if: always() && steps.browser-dependency.outcome == 'success'
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/aes-browser/node_modules/playwright/index.mjs" node scripts/pwa-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
