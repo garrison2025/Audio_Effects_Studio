@@ -1,4 +1,4 @@
-name: V3 isolated production pilot comparison
+name: V3 real engine design options
 on:
   push:
     branches: ['ui/studio-v3-production-pilot']
@@ -14,31 +14,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build candidate and check existing contracts
-        run: npm ci && npm run check
-      - name: Build pinned incumbent in separate worktree
-        run: |
-          git fetch --no-tags origin 94800d1260bed761afb8ca20aeb19c615a890f6c
-          git worktree add --detach "$RUNNER_TEMP/aes-before" 94800d1260bed761afb8ca20aeb19c615a890f6c
-          cd "$RUNNER_TEMP/aes-before"
-          npm ci
-          npm run build
-      - name: Install comparison-only browser tooling
+      - run: npm ci && npm run check
+      - name: Browser tools (QA only)
         run: |
           npm install --no-save --package-lock=false --no-audit playwright@1.65.2
           npx playwright install --with-deps chromium
-      - name: Start local preview builds
+      - name: Local preview
         run: |
-          (cd "$RUNNER_TEMP/aes-before" && PORT=4173 node scripts/serve.mjs) > /tmp/aes-before.log 2>&1 &
           PORT=4174 node scripts/serve.mjs > /tmp/aes-candidate.log 2>&1 &
-          for port in 4173 4174; do
-            for attempt in $(seq 1 30); do curl -fsS "http://127.0.0.1:$port/" >/dev/null && break; sleep 1; done
-            curl -fsS "http://127.0.0.1:$port/" >/dev/null
-          done
-      - run: node scripts/ui-v3-pilot-compare.mjs
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4174/ >/dev/null
+      - run: node scripts/ui-v3-design-options.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v3-pilot-before-after
-          path: qa-v3-pilot/
+          name: v3-real-engine-design-options
+          path: qa-v3-options/
           retention-days: 14

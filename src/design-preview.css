@@ -1,0 +1,84 @@
+/* Three distinct preview-only compositions. No production page uses these styles. */
+html[data-design]{--bg:#10181c;--panel:#19262b;--base:#111e23;--raised:#26383c;--line:#43565a;--subtle:#35484c;--ink:#eff5ed;--body:#d5e3dd;--muted:#afc4bc;--dim:#91ada4;--accent:#c5f1a2;--accent-ink:#1a3023;--accent-soft:#2d4537;--green:#a4e2b3;--danger:#ffc2b5;--focus:#ffda9a;--status-surface:#1b3029;--preview-wave-bg:#11201f;--preview-wave-ink:#c5f1a2;--radius:6px}
+html[data-design] .top{height:64px;max-width:none;border-color:var(--line);background:var(--bg)}
+html[data-design] .shell:has(.workspace){max-width:1320px;padding-top:20px}
+html[data-design] .hero{align-items:flex-start;margin-bottom:20px}
+html[data-design] .hero h1{font-size:clamp(32px,4.1vw,58px);letter-spacing:-.06em;line-height:1.03;font-weight:740}
+html[data-design] .hero p{max-width:700px;font-size:14px;line-height:1.5}
+html[data-design] .hero-meta{padding-top:20px}
+html[data-design] .workspace{border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+html[data-design] .workspace-head{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;background:transparent;gap:12px}
+html[data-design] .workspace-title{margin-right:auto}
+html[data-design] .workmark{display:none}
+html[data-design] .design-edition{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
+html[data-design] .workspace-body{display:block;min-height:0}
+html[data-design] .tool-rail{border:0;border-bottom:1px solid var(--line);padding:8px 0;background:transparent}
+html[data-design] .tool-rail summary{min-height:42px;padding:6px 0;justify-content:flex-start;gap:10px}
+html[data-design] .tool-rail summary:after{content:"+";color:var(--accent);font-size:17px;margin-left:auto}
+html[data-design] .tool-rail[open] summary:after{content:"−"}
+html[data-design] .rail-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-height:300px;gap:8px}
+html[data-design] .track{padding:0;gap:16px}
+html[data-design] .design-source{display:grid;grid-template-columns: minmax(150px,.6fr) minmax(0,2fr);align-items:center;gap:20px;padding-top:12px;min-width:0}
+html[data-design] .design-source .panel-heading p{font-size:12px}
+html[data-design] .step-index{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:3px}
+html[data-design] .drop{background:var(--panel);border-radius:4px;min-height:70px}
+html[data-design] .drop-icon{background:transparent;border:1px solid var(--line);border-radius:4px}
+html[data-design] .timeline{padding:16px;border-radius:5px;border-color:var(--line);background:var(--base)}
+html[data-design] .wavebox{background:var(--preview-wave-bg);border:0;border-radius:0}
+html[data-design] .wavebox:after{box-shadow:none;background:var(--accent)}
+html[data-design] .track-meta b{font-size:14px}
+html[data-design] .timeline .transport-play{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+html[data-design] .timeline #play{min-width:100px;font-size:14px}
+html[data-design] button.primary{box-shadow:none;border-radius:5px}
+html[data-design] .sidebar{padding:16px;border:1px solid var(--line);border-radius:5px;background:var(--panel);gap:12px}
+html[data-design] .sidebar .panel-heading{border:0;padding-bottom:0}
+html[data-design] .param{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px 5px}
+html[data-design] .param-value{font-size:16px;border-radius:3px;border-color:var(--line);width:80px}
+html[data-design] .params{gap:8px}
+html[data-design] .preset-tile{min-height:60px;border-radius:4px;background:var(--panel)}
+html[data-design] .preset-tile:hover .preset-glyph i{animation:none}
+html[data-design] .transport{margin-top:16px;border:1px solid var(--line);border-radius:5px;background:var(--panel)}
+html[data-design] .status{background:transparent;border-color:var(--line)}
+html[data-design] .quick-workflow-nav{background:var(--bg)}
+/* A: timeline spans entire workbench, controls below in a horizontal mixing bank. */
+html[data-design=signal] .timeline .wavebox canvas{height:clamp(180px,20vw,260px)}
+html[data-design=signal] .sidebar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:12px 22px}
+html[data-design=signal] .sidebar .panel-heading{grid-column:1/-1}
+html[data-design=signal] .sidebar .params{grid-column:1;grid-row:2 / span 3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+html[data-design=signal] .sidebar .advanced{grid-column:1/-1}
+/* B: sound-sculpting deck. Source full width, parameters as left focal surface, waveform/playback at right. */
+html[data-design=sculpt]{--bg:#1d1824;--panel:#302638;--base:#251d2c;--raised:#42334c;--line:#695574;--subtle:#51425c;--ink:#fff3e8;--body:#f0dfed;--muted:#d0bbd3;--dim:#b9a3c1;--accent:#ffc18a;--accent-ink:#3a2435;--accent-soft:#51394e;--green:#b5e3b3;--danger:#ffc5bc;--focus:#ffdbaa;--status-surface:#39313b;--preview-wave-bg:#251d2c;--preview-wave-ink:#ffc18a}
+html[data-design=sculpt] .shell:has(.workspace) .hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+html[data-design=sculpt] .track{display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.5fr);align-items:start;gap:16px}
+html[data-design=sculpt] .track>*{grid-column:1/-1}
+html[data-design=sculpt] .track>.sidebar{grid-column:1;grid-row:2;border-radius:18px;padding:20px;background:linear-gradient(135deg,var(--panel),var(--base));border-color:var(--line)}
+html[data-design=sculpt] .track>.timeline{grid-column:2;grid-row:2;border-radius:18px;padding:20px}
+html[data-design=sculpt] .sidebar .param{padding:12px 0}
+html[data-design=sculpt] .sidebar .param-top{font-size:14px}
+html[data-design=sculpt] .sidebar .param-value{font-size:20px;width:95px;min-height:38px}
+html[data-design=sculpt] .sidebar input[type=range]{min-height:44px}
+html[data-design=sculpt] .wavebox canvas{height:clamp(160px,17vw,235px)}
+html[data-design=sculpt] .preset-tiles .preset-tile{border-radius:12px}
+/* C: quiet one-column guided editor, narrower composition and full-width steps. */
+html[data-design=flow]{--bg:#f0eee6;--panel:#fffdf5;--base:#e8e9df;--raised:#e4e4d8;--line:#a0a89b;--subtle:#d4d9ce;--ink:#23362f;--body:#384f43;--muted:#52665c;--dim:#586d63;--accent:#236249;--accent-ink:#fff;--accent-soft:#d7e8db;--green:#246747;--danger:#a52c35;--focus:#a24a12;--status-surface:#e6f0e7;--preview-wave-bg:#dfe9df;--preview-wave-ink:#236249;color-scheme:light}
+html[data-design=flow] .shell:has(.workspace){max-width:960px}
+html[data-design=flow] .hero h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+html[data-design=flow] .hero-meta{display:none}
+html[data-design=flow] .track{gap:24px}
+html[data-design=flow] .design-source{display:block;padding-top:8px}
+html[data-design=flow] .design-source .panel-heading{margin:0 0 12px}
+html[data-design=flow] .drop{padding:18px}
+html[data-design=flow] .timeline{background:var(--panel);padding:18px;border-radius:2px}
+html[data-design=flow] .timeline .wavebox canvas{height:190px}
+html[data-design=flow] .sidebar{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:18px 0}
+html[data-design=flow] .sidebar .params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+html[data-design=flow] .sidebar .param{background:var(--panel);padding:10px;border:1px solid var(--line);border-radius:2px}
+html[data-design=flow] .sidebar .param-value{font-size:17px}
+html[data-design=flow] .transport{background:var(--panel)}
+/* Light theme for A/B, dark alternate for C. Preview default C is light; explicit theme toggle still works. */
+html[data-design=signal].theme-light,html[data-design=sculpt].theme-light{--bg:#f3f3ed;--panel:#fff;--base:#e8ede6;--raised:#dfe6df;--line:#a2b0a7;--subtle:#d1dbd3;--ink:#23382f;--body:#344e40;--muted:#4f6558;--dim:#556b60;--accent:#255c45;--accent-ink:#fff;--accent-soft:#d8e9dc;--green:#215e40;--danger:#aa2935;--focus:#93400e;--status-surface:#e3efe5;--preview-wave-bg:#e8ede6;--preview-wave-ink:#255c45}
+html[data-design=sculpt].theme-light{--bg:#f8ece4;--panel:#fff8f0;--base:#f3e4db;--raised:#eadbd5;--line:#b29ca9;--subtle:#dfcdd6;--ink:#39293f;--body:#48354d;--muted:#674e68;--dim:#725d75;--accent:#883e55;--accent-ink:#fff;--accent-soft:#ecd6df;--focus:#9c471d;--preview-wave-bg:#f3e4db;--preview-wave-ink:#883e55}
+html[data-design=flow].theme-light{--bg:#f0eee6;--panel:#fffdf5;--base:#e8e9df;--raised:#e4e4d8;--line:#a0a89b;--subtle:#d4d9ce;--ink:#23362f;--body:#384f43;--muted:#52665c;--dim:#586d63;--accent:#236249;--accent-ink:#fff;--accent-soft:#d7e8db;--green:#246747;--danger:#a52c35;--focus:#a24a12;--status-surface:#e6f0e7;--preview-wave-bg:#dfe9df;--preview-wave-ink:#236249}
+html[data-design=flow]:not(.theme-light){--bg:#202622;--panel:#2a352e;--base:#1d2923;--raised:#35443a;--line:#586b60;--subtle:#3e5046;--ink:#f3f2e8;--body:#dbe3d7;--muted:#b8c7ba;--dim:#a7baac;--accent:#bce0ae;--accent-ink:#23362f;--accent-soft:#3c5442;--green:#bce0ae;--danger:#ffc2ba;--focus:#ffdc9a;--status-surface:#2a3e32;--preview-wave-bg:#1d2923;--preview-wave-ink:#bce0ae;color-scheme:dark}
+@media(max-width:700px){html[data-design] .shell:has(.workspace){padding:12px 12px 32px}html[data-design] .hero h1{font-size:32px}html[data-design] .hero{margin-bottom:12px}html[data-design] .hero p{font-size:13px}html[data-design] .workspace-head{gap:6px;flex-wrap:wrap}html[data-design] .design-edition{font-size:10px}html[data-design] .workspace-title{min-width:0}html[data-design] .rail-nav{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-design] .design-source{display:block;padding-top:8px}html[data-design] .design-source .panel-heading{margin-bottom:8px}html[data-design] .track{display:flex;flex-direction:column;gap:12px}html[data-design] .track>*{width:100%;min-width:0}html[data-design] .sidebar{display:flex;flex-direction:column;padding:12px}html[data-design] .sidebar .params{display:flex;flex-direction:column;gap:8px}html[data-design] .timeline{padding:10px}html[data-design] .timeline .wavebox,html[data-design] .timeline .wavebox canvas{height:145px;min-height:145px}html[data-design] .param-value,html[data-design] .param input[type=range]{min-height:44px}html[data-design] .transport{padding:12px}html[data-design=sculpt] .track>.sidebar,html[data-design=sculpt] .track>.timeline{padding:12px}html[data-design=flow] .sidebar{padding:12px 0}html[data-design=flow] .drop{padding:10px}html[data-design] .tool-rail summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html[data-design] *,html[data-design] *::before,html[data-design] *::after{animation:none!important;transition:none!important}}
