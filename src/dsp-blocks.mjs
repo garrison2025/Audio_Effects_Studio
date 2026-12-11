@@ -8,8 +8,9 @@ export const blockTypes=new Set(['gain','normalize','channel','pan','autoPan','s
 const check=s=>{if(s?.aborted)throw Error('Cancelled');};
 // Give input and rendering tasks a chance to run after a bounded CPU slice,
 // not after every PCM block. Each render owns its clock; no shared state.
-// The timer fallback keeps Safari/Firefox and Node supported.
-const yieldTask=()=>typeof globalThis.scheduler?.yield==='function'?globalThis.scheduler.yield():new Promise(r=>setTimeout(r,0));
+// A timer task avoids boosted continuation priority starving a pending cancel.
+// Keep identical scheduling semantics across browsers and Node.
+const yieldTask=()=>new Promise(r=>setTimeout(r,0));
 export function createBlockYield({now=()=>performance.now(),task=yieldTask,sliceMs=8}={}){
  let start=now();
  return async()=>{if(now()-start<sliceMs)return;await task();start=now();};
