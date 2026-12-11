@@ -197,3 +197,8 @@ main:focus{outline:none}.skip{z-index:100;border-radius:8px}
 
 /* Editorial inline links need a non-color affordance in both themes. */
 .tool-guide p a,.support-guide p a{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
+
+/* State-linked feedback only: pause existing busy indicators when backgrounded. */
+html.motion-hidden .status.busy:before,html.motion-hidden .status-mirror.busy:before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){.status,.status-mirror{transition:color 140ms ease,background-color 140ms ease,border-color 140ms ease}}
+@media(prefers-reduced-motion:reduce){.status,.status-mirror{transition:none!important}}
