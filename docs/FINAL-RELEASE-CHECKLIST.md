@@ -1,5 +1,7 @@
 # Final release closure checklist — 2026-12-08
 
+> 2026-12-11 update: Fusion V3 is merged and the 26-item code remediation batch is closed through `d535c62a83f10f4bc6bbe71ab31ad12363b04c03`. See [current remediation evidence](qa/remediation-closure-2026-12-11.md). The December 8–9 evidence below is retained historically. Hosted Windows Edge and native Safari evidence is available in [device evidence](qa/final-device-evidence-2026-12-08.md); physical mobile and human listening remain open. No commercial GO inferred.
+
 > Current public status (2026-12-09): `slowedreverbtools.com` is live and owner-authorized for indexing, with 29 canonical pages and a sitemap. Both legacy hosts passed eight independent HTTP/HTTPS 301 checks in run 48193902247. Earlier preview-only/noindex and domain-purchase statements below are historical records, superseded for public indexing only. Commercial GO, physical-device/listening, legal/mailbox and advertising isolation acceptance remain separate and pending. See [public closure record](qa/public-site-closure-2026-12-09.md).
 
 Scope freeze: 23 tool entries, 29 routes, 54 presets, 16 visual templates. V1.3 §§11.2, 12 and 13 remain authoritative. No further 300-second video, general realtime DSP, extra routes, accounts or paid dependencies. This is a closure register, not production approval.
