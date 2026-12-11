@@ -1,0 +1,49 @@
+name: Fusion public-build release rehearsal
+on:
+  push:
+    branches: ['release/fusion-v3']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run check
+      - name: Verify public and preview build policies
+        run: |
+          SITE_PREVIEW=true npm run build
+          SITE_PREVIEW=true node scripts/audit-seo.mjs
+          npm run build
+          node scripts/audit-seo.mjs
+          node scripts/fusion-release-contract.mjs
+      - name: Browser tools (QA only)
+        run: |
+          npm install --no-save --package-lock=false --no-audit playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Local preview
+        run: |
+          PORT=4174 node scripts/serve.mjs > /tmp/aes-candidate.log 2>&1 &
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4174/ | grep -q 'design-preview.mjs'
+      - run: node scripts/ui-v3-fusion-check.mjs
+      - name: All 23 tools on normal public-build URLs
+        if: always() && !cancelled()
+        run: node scripts/ui-v3-fusion-all-tools.mjs
+      - name: Fusion cross-tool navigation
+        if: always() && !cancelled()
+        run: node scripts/ui-v3-fusion-navigation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-fusion-captures
+          path: |
+            qa-v3-fusion/
+            qa-v3-all-tools/
+            qa-v3-navigation/
+          retention-days: 14
