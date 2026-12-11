@@ -23,8 +23,8 @@ if(w&&track&&rail&&sidebar&&name==='fusion'){
  const header=w.querySelector('.workspace-head'),nav=w.querySelector('.quick-workflow-nav');
  const label=rail.querySelector('summary span');label.textContent='Tools';rail.querySelector('summary').setAttribute('aria-label','Browse 23 audio tools');
  header.append(rail);rail.open=false;
- const originalLogo=document.querySelector('.brand img');
- if(originalLogo){const mark=document.createElement('span');mark.className='fusion-mark';mark.setAttribute('aria-hidden','true');mark.innerHTML='<svg viewBox="0 0 40 40" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 20H12L16 11L22 29L27 15L30 20H33"/><path d="M7 8H13M27 32H33" opacity=".55"/></svg>';originalLogo.replaceWith(mark);}
+ // Preserve the actual shared brand image from the static header.
+
  // Compact task stack. Keep actual controls and reading order, never duplicate IDs.
  track.insertBefore(sidebar,track.querySelector('#preset-shelf'));
  const controls=document.createElement('details');controls.className='fusion-more';
