@@ -16,3 +16,10 @@ while(mark<hi){period=sr/(at(mark).hz||frames[end-1].hz);let pred=mark+period,se
 if(marks.length<3){start=end;continue;}let j=0,t=marks[0];while(t<hi){while(j+1<marks.length&&Math.abs(marks[j+1]-t)<Math.abs(marks[j]-t))j++;let center=marks[j],frame=at(center),current=at(t),radius=Math.max(2,Math.round(sr/(frame.hz||frames[start].hz))),outputCenter=Math.round(t);for(let k=-radius;k<=radius;k++){let a=center+k,b=outputCenter+k;if(a<0||a>=n||b<lo||b>=hi)continue;let w=.5+.5*Math.cos(Math.PI*k/radius);acc[b]+=src[a]*w;weights[b]+=w;}t+=sr/(current.correctedHz||frames[start].correctedHz||frames[start].hz);}
 let fade=Math.max(1,Math.round(sr*.015));for(let i=lo;i<hi;i++){if(weights[i]<.05)continue;let mix=Math.min(1,(i-lo)/fade,(hi-1-i)/fade,weights[i]*2),v=acc[i]/weights[i];out[i]=src[i]*(1-mix)+v*mix;}start=end;}
 return pcm(sr,[out]);}
+
+// A rendered pitch trace is comparable only on the original mono timeline.
+// A reverb tail, trim, reversal or tempo change cannot be paired by frame index.
+export function vocalComparisonEligible(source,result,map,fresh=true){
+ if(!fresh||!source||!result||source===result||source.channels.length!==1||result.channels.length!==1||source.sampleRate!==result.sampleRate||size(source)!==size(result))return false;
+ return Array.isArray(map)&&map.length===1&&map[0].s0===0&&map[0].o0===0&&map[0].s1===size(source)&&map[0].o1===size(result);
+}
