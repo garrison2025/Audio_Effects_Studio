@@ -10,3 +10,13 @@ test('joint stereo alignment is channel-swap equivariant for silent-left source'
 test('independent transposition keeps exact requested duration after intermediate rounding',()=>{let a=D.pcm(sr,[tone.subarray(0,15997)]);for(let semitones of [-9,5,12])assert.equal(D.size(D.pitchTempo(a,.75,'independent',semitones)),Math.round(D.size(a)/.75));});
 test('short audio explicitly refuses preserve-pitch rather than silently changing pitch',()=>{let a=D.pcm(sr,[Float32Array.of(.2,.3,.1)]);assert.throws(()=>D.pitchTempo(a,.5,'preservePitch'),/too short/);assert.equal(D.size(D.pitchTempo(a,.5,'linked')),6);});
 test('resource estimator accounts for window-bounded weights and retained buffers',()=>{let a=D.pcm(48000,[new Float32Array(480000)]),p={type:'tempoPitch',params:{rate:.5,mode:'preservePitch'}};let estimate=renderEstimate(a,a,p,0,budgets.mobile);assert.ok(estimate<32*1024*1024);assert.throws(()=>renderEstimate(a,a,p,120*1024*1024,budgets.mobile));});
+
+test('validated recipe pitch extremes at minimum and maximum speed render without internal ratio rejection',()=>{
+ for(const [rate,semitones] of [[.5,13],[2,-13]]){
+  const result=D.pitchTempo(fixture,rate,'independent',semitones);
+  assert.equal(D.size(result),Math.round(sr/rate));
+  assert.ok(Number.isFinite(D.peak(result))&&D.peak(result)>.01);
+ }
+ assert.throws(()=>D.stretch(fixture,5),/ratio/);
+ assert.throws(()=>D.stretch(fixture,.2),/ratio/);
+});
