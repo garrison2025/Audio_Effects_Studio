@@ -21,3 +21,9 @@ test('beat envelope bounds amplitudes and handles a very short prefix',()=>{
  const a={sampleRate:8000,channels:[Float32Array.from([2,-.5,0])]};
  assert.deepEqual([...beatEnvelope(a,1,3)],[1,.5,0]);
 });
+
+test('beat envelope retains narrow transients regardless of sampling phase',()=>{
+ const audio={sampleRate:8000,channels:[new Float32Array(8000),new Float32Array(8000)]};
+ audio.channels[1][1]=-.75;audio.channels[0][4003]=.5;
+ assert.deepEqual([...beatEnvelope(audio,1,2)],[.75,.5]);
+});
