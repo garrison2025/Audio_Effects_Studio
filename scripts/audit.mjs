@@ -26,3 +26,10 @@ for(const directive of ["script-src 'self'","connect-src 'self'","worker-src 'se
 const aliasRules=(await readFile('dist/_redirects','utf8')).trim().split(/\r?\n/);
 assert.deepEqual(aliasRules,['/slowed-reverb/ / 301','/slowed-and-reverb-generator/ / 301','/bpm-changer/ /tempo-changer/ 301']);
 console.log('PASS: local executable-script allowlist, trusted CSP baseline and legacy alias manifest');
+
+const brandPngs=[['icon-192.png',192,192],['icon-512.png',512,512],['icon-maskable-512.png',512,512],['apple-touch-icon.png',180,180],['social-card.png',1200,630]];
+for(const [file,w,h] of brandPngs){const b=await readFile('dist/'+file);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(b.readUInt32BE(16),w);assert.equal(b.readUInt32BE(20),h);assert.ok(b.length<200000);}
+assert.deepEqual(manifest.icons,[{src:'/logo.svg',sizes:'any',type:'image/svg+xml',purpose:'any'},{src:'/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'/icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]);
+const brandSW=await readFile('dist/sw.js','utf8');for(const file of ['logo.svg','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'])assert.ok(brandSW.includes('"/'+file+'"'),'Missing cached brand asset '+file);
+for(const r of all){const h=await readFile('dist'+r.url+'index.html','utf8');assert.ok(h.includes('<img src="/logo.svg" alt="" width="38" height="38">'));assert.ok(h.includes('<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'));assert.ok(h.includes('<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">'));if(h.includes('id="page-schema"'))assert.ok(h.includes('"logo":"'+siteIdentity.origin+'/icon-512.png"'));}
+console.log('PASS: six matching local brand assets, all route references, PWA manifest and offline icon cache');
