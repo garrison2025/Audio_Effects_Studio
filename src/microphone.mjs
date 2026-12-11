@@ -19,7 +19,7 @@ export async function completeMicrophoneSetup(stream,signal,steps,{timeoutMs=500
   for(const step of steps){
    try{
     await Promise.race([Promise.resolve().then(()=>{if(signal?.aborted)throw Error('Microphone setup cancelled.');return step();}),new Promise((_,reject)=>{
-     onAbort=()=>{releaseMicrophone(stream);reject(Error('Microphone setup cancelled.'));};
+     onAbort=()=>reject(Error('Microphone setup cancelled.'));
      signal?.addEventListener('abort',onAbort,{once:true});
      timer=setTimeout(()=>reject(Error('Microphone audio setup timed out. Try again or import a file.')),timeoutMs);
     })]);
