@@ -15,15 +15,19 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci && npm run check
+      - name: Build noindex design preview
+        run: SITE_PREVIEW=true npm run build
       - name: Browser tools (QA only)
         run: |
           npm install --no-save --package-lock=false --no-audit playwright@1.65.2
           npx playwright install --with-deps chromium
       - name: Local preview
+        env:
+          SITE_PREVIEW: 'true'
         run: |
           PORT=4174 node scripts/serve.mjs > /tmp/aes-candidate.log 2>&1 &
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
-          curl -fsS http://127.0.0.1:4174/ >/dev/null
+          curl -fsS http://127.0.0.1:4174/ | grep -q 'design-preview.mjs'
       - run: node scripts/ui-v3-design-options.mjs
       - uses: actions/upload-artifact@v4
         if: always()
