@@ -1,5 +1,5 @@
 // Preview-only structural studies. Native controls, one set of IDs and actual DSP.
-const name=new URLSearchParams(location.search).get('design');
+const name=document.documentElement.dataset.uiRelease==='fusion'?'fusion':new URLSearchParams(location.search).get('design');
 const w=document.querySelector('.workspace'),track=w?.querySelector('.track'),rail=w?.querySelector('.tool-rail'),sidebar=w?.querySelector('.sidebar');
 if(w&&track&&rail&&sidebar&&['signal','sculpt','flow','fusion'].includes(name)){
  document.documentElement.dataset.design=name;

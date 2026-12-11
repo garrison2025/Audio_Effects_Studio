@@ -14,7 +14,7 @@ try{for(const width of [1440,390])for(const route of routes){
  await context.route('**/*',r=>{const u=r.request().url();if(!u.startsWith(base+'/')&&!u.startsWith('blob:')&&!u.startsWith('data:')){external.push(u);return r.abort()}return r.continue()});
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  try{
-  const res=await page.goto(base+route.url+'?design=fusion');assert.equal(res.status(),200);await page.waitForFunction(()=>document.documentElement.dataset.design==='fusion');assert.equal(await page.locator('h1').textContent(),route.h1);assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+  const res=await page.goto(base+route.url);assert.equal(res.status(),200);await page.waitForFunction(()=>document.documentElement.dataset.design==='fusion');assert.equal(await page.locator('h1').textContent(),route.h1);assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/^index,follow/);
   assert.equal(await page.locator('.tool-rail').evaluate(e=>e.open),false);
   assert.ok(await page.locator('#choose').isVisible());
   let button,output;
@@ -56,5 +56,5 @@ try{for(const width of [1440,390])for(const route of routes){
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);results.push(result);
  }catch(e){failures.push({key,error:String(e),errors,external});await page.screenshot({path:out+'/'+key+'-failure.png',fullPage:true}).catch(()=>{})}
  finally{await context.close()}
-}}finally{await browser.close();await writeFile(out+'/results.json',JSON.stringify({scope:'Fusion preview, 23 real tool outputs x desktop/mobile, dark default, synthetic local fixture; not listening or complete interaction certification',results,failures},null,2))}
+}}finally{await browser.close();await writeFile(out+'/results.json',JSON.stringify({scope:'Fusion public-build rehearsal, 23 real tool outputs x desktop/mobile, dark default, synthetic local fixture; not listening or complete interaction certification',results,failures},null,2))}
 assert.equal(results.length,46,JSON.stringify(failures,null,2));assert.deepEqual(failures,[]);
