@@ -6,8 +6,16 @@ import {assertPCM,size,pcm,gain,clamp} from './dsp.mjs';
 const BLOCK=32768;
 export const blockTypes=new Set(['gain','normalize','channel','pan','autoPan','spatial','distortion','bitcrush','limiter']);
 const check=s=>{if(s?.aborted)throw Error('Cancelled');};
-const pause=()=>new Promise(r=>setTimeout(r,0));
-export async function renderBlocks(a,node,signal,{blockSize=BLOCK,yieldBlock=pause}={}){
+// Give input and rendering tasks a chance to run after a bounded CPU slice,
+// not after every PCM block. Each render owns its clock; no shared state.
+// A timer task avoids boosted continuation priority starving a pending cancel.
+// Keep identical scheduling semantics across browsers and Node.
+const yieldTask=()=>new Promise(r=>setTimeout(r,0));
+export function createBlockYield({now=()=>performance.now(),task=yieldTask,sliceMs=8}={}){
+ let start=now();
+ return async()=>{if(now()-start<sliceMs)return;await task();start=now();};
+}
+export async function renderBlocks(a,node,signal,{blockSize=BLOCK,yieldBlock=createBlockYield()}={}){
  assertPCM(a);if(!blockTypes.has(node.type))throw Error('Unsupported block DSP stage');if(!Number.isInteger(blockSize)||blockSize<1||blockSize>BLOCK)throw Error('Invalid DSP block size');check(signal);
  let n=size(a),sr=a.sampleRate,p=node.params||{},type=node.type,l=a.channels[0],r=a.channels[1]||l,mono=a.channels.length===1,channels=type==='channel'?(p.mode==='stereo'?2:1):['pan','autoPan','spatial'].includes(type)?2:a.channels.length;
  let g=type==='gain'?gain(clamp(p.db,-24,18)):1,ceiling=type==='limiter'?gain(p.ceilingDb):0;
