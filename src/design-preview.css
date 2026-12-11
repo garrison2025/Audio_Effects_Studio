@@ -209,3 +209,22 @@ html[data-design=fusion] .selection-actions button[aria-pressed=true]{outline-co
 }
 @media(max-width:380px){html[data-design=fusion] .workspace-title{flex:0 0 100%;display:none}html[data-design=fusion] .workspace-head{justify-content:space-between}html[data-design=fusion] .param-value{width:54px}html[data-design=fusion] .param-top{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html[data-design=fusion] *,html[data-design=fusion] *::before,html[data-design=fusion] *::after{animation:none!important;transition:none!important}}
+
+/* Fusion second pass: leave meaningful margin below Quick sliders, retain 44px action targets.
+   Match the more specific earlier preview timeline rules, not just the generic wavebox. */
+html[data-design=fusion] .fusion-wave-tools:not([open]){padding-top:0;margin-top:3px}
+html[data-design=fusion] .fusion-wave-tools:not([open]) summary{padding-block:7px}
+html[data-design=fusion] .fusion-more:not([open]) summary{padding-block:7px}
+@media(min-width:701px){
+ html[data-design=fusion] .timeline .wavebox,html[data-design=fusion] .timeline .wavebox canvas{height:clamp(120px,11vw,158px);min-height:0}
+ html[data-design=fusion] .hero{margin-bottom:7px}
+ html[data-design=fusion] .workspace-head{padding-block:5px}
+}
+@media(max-width:700px){
+ html[data-design=fusion] .timeline .wavebox,html[data-design=fusion] .timeline .wavebox canvas{height:110px;min-height:110px}
+ html[data-design=fusion] .hero p{line-height:1.3}
+ html[data-design=fusion] .fusion-deck{gap:5px}
+ html[data-design=fusion] .timeline .transport-play{row-gap:3px}
+ html[data-design=fusion] .param input[type=range]{min-height:44px}
+ html[data-design=fusion] .fusion-wave-tools:not([open]) summary{min-height:44px}
+}
