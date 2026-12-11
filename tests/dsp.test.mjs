@@ -20,3 +20,14 @@ for(const tempo of [60,90,120,180])test('BPM synthetic pulse '+tempo,()=>{const 
 
 // V1.3 §4 Pitch Changer: both real processing paths retain the timing target.
 test('pitch quality modes are deterministic, distinct and preserve old defaults',()=>{const sr=32000,source=D.pcm(sr,[Float32Array.from({length:sr*2},(_,i)=>.18*Math.sin(i*2*Math.PI*440/sr)+.03*Math.sin(i*2*Math.PI*7500/sr)),Float32Array.from({length:sr*2},(_,i)=>.13*Math.sin(i*2*Math.PI*440/sr+.4))]);const outputs={};for(const quality of ['standard','detailed']){const result=D.pitchTempo(source,1,'independent',12,quality);assert.equal(D.size(result),D.size(source));assert.equal(result.channels.length,2);D.assertPCM(result);const spectrum=D.spectrum(result,16000,8192),frequency=spectrum.indexOf(Math.max(...spectrum))*sr/8192;assert.ok(Math.abs(frequency-880)<10,quality+': '+frequency);outputs[quality]=result;}assert.deepEqual(D.pitchTempo(source,1,'independent',12).channels,outputs.standard.channels);assert.notDeepEqual(outputs.standard.channels,outputs.detailed.channels);assert.throws(()=>D.pitchTempo(source,1,'independent',12,'invalid'),/quality/);assert.deepEqual(D.pitchTempo(source,1,'linked',0,'detailed').channels,source.channels);});
+
+test('BPM detects rhythmic pulses at every phase of the former four-sample stride',()=>{
+ const sr=8000,period=sr/2;
+ for(let phase=0;phase<4;phase++){
+  const signal=new Float32Array(sr*12);
+  for(let i=phase;i<signal.length;i+=period)for(let j=i;j<Math.min(i+160,signal.length);j+=4)signal[j]=.65;
+  const result=D.bpm(D.pcm(sr,[new Float32Array(signal.length),signal]));
+  assert.ok(result.bpm!==null&&Math.abs(result.bpm-120)<=1,JSON.stringify({phase,result}));
+  assert.ok(result.confidence>=.22);
+ }
+});

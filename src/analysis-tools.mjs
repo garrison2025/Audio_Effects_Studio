@@ -20,15 +20,15 @@ export function tempoOptions(beat){
  if(!Number.isFinite(beat?.bpm)||beat.bpm<=0||!(beat.confidence>=.22))return [];
  return [{label:'Half',value:beat.bpm/2},{label:'Detected',value:beat.bpm},{label:'Double',value:beat.bpm*2}].filter(o=>o.value>=30&&o.value<=300);
 }
-/** Peak envelope for precisely the analyzed prefix, with bounded sampling. */
+/** Peak envelope for precisely the analyzed prefix; no transient-skipping stride. */
 export function beatEnvelope(a,seconds,columns=900){
  if(!Number.isFinite(seconds)||seconds<=0||!Number.isInteger(columns)||columns<1||columns>2000||!a?.channels?.length)return [];
  const n=Math.min(size(a),Math.floor(seconds*a.sampleRate));if(n<1)return [];
  const values=new Float32Array(columns);
  for(let x=0;x<columns;x++){
   const start=Math.min(n-1,Math.floor(x*n/columns)),end=Math.min(n,Math.max(start+1,Math.floor((x+1)*n/columns)));
-  const stride=Math.max(1,Math.ceil((end-start)/128));let p=0;
-  for(let i=start;i<end;i+=stride)for(const c of a.channels){const v=Math.abs(c[i]);if(Number.isFinite(v))p=Math.max(p,v);}
+  let p=0;
+  for(const c of a.channels)for(let i=start;i<end;i++){const v=Math.abs(c[i]);if(Number.isFinite(v))p=Math.max(p,v);}
   values[x]=Math.min(1,p);
  }
  return values;
