@@ -1,4 +1,4 @@
-name: V3 real engine design options
+name: V3 Fusion real engine validation
 on:
   push:
     branches: ['ui/studio-v3-production-pilot']
@@ -28,10 +28,10 @@ jobs:
           PORT=4174 node scripts/serve.mjs > /tmp/aes-candidate.log 2>&1 &
           for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:4174/ | grep -q 'design-preview.mjs'
-      - run: node scripts/ui-v3-design-options.mjs
+      - run: node scripts/ui-v3-fusion-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v3-real-engine-design-options
-          path: qa-v3-options/
+          name: v3-fusion-captures
+          path: qa-v3-fusion/
           retention-days: 14
