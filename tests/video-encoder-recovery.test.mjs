@@ -13,8 +13,8 @@ test('encoder wait rejects before starting when already cancelled',async()=>{
 });
 test('encoder wait cancels an unresolved native operation promptly',async()=>{
  const c=new AbortController();
- const pending=waitForEncoder(()=>new Promise(()=>{}),c.signal,1000);
- c.abort();await assert.rejects(pending,/cancelled/);
+ let entered=false;const pending=waitForEncoder(()=>{entered=true;return new Promise(()=>{});},c.signal,1000);
+ await Promise.resolve();assert.equal(entered,true);c.abort();await assert.rejects(pending,/cancelled/);
 });
 test('encoder wait rejects a stalled native operation',async()=>{
  await assert.rejects(waitForEncoder(()=>new Promise(()=>{}),undefined,5),/stalled/);
