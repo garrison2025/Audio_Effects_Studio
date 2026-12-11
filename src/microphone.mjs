@@ -9,3 +9,23 @@ export function requestMicrophone(devices,constraints,{timeoutMs=30000,signal}={
  try{Promise.resolve(devices.getUserMedia(constraints)).then(stream=>{if(done){releaseMicrophone(stream);return;}done=true;cleanup();resolve(stream);},fail);}catch(e){fail(e);}
  });
 }
+
+// Keep native audio setup cancellable after permission has been granted.
+// Release the acquired stream immediately if the page leaves during setup.
+export async function completeMicrophoneSetup(stream,signal,steps,{timeoutMs=5000}={}){
+ let timer,onAbort,finished=false;
+ try{
+  if(signal?.aborted)throw Error('Microphone setup cancelled.');
+  for(const step of steps){
+   try{
+    await Promise.race([Promise.resolve().then(()=>{if(signal?.aborted)throw Error('Microphone setup cancelled.');return step();}),new Promise((_,reject)=>{
+     onAbort=()=>{releaseMicrophone(stream);reject(Error('Microphone setup cancelled.'));};
+     signal?.addEventListener('abort',onAbort,{once:true});
+     timer=setTimeout(()=>reject(Error('Microphone audio setup timed out. Try again or import a file.')),timeoutMs);
+    })]);
+   }finally{clearTimeout(timer);signal?.removeEventListener('abort',onAbort);}
+  }
+  if(signal?.aborted)throw Error('Microphone setup cancelled.');
+  finished=true;
+ }finally{if(!finished)releaseMicrophone(stream);}
+}
