@@ -23,7 +23,7 @@ export function limit(a,db=-1,lookaheadMs=5,releaseMs=100){const ceiling=gain(db
 export function normalize(a,db=-1){const p=peak(a);return p>0?scale(a,gain(db)/p):a;}
 // WSOLA with shared stereo alignment. Experimental; requires listening tests.
 export function stretch(a,rate,targetFrames,quality='standard'){
- assertPCM(a);if(!['standard','detailed'].includes(quality))throw Error('Invalid pitch quality');if(!Number.isFinite(rate)||rate<.25||rate>4)throw Error('Stretch ratio outside preview range');let sr=a.sampleRate,n=targetFrames??Math.round(size(a)/rate);if(!Number.isInteger(n)||n<1||n*a.channels.length*4>180e6)throw Error('Stretch output exceeds memory budget');if(Math.abs(rate-1)<.00001&&n===size(a))return copy(a);
+ assertPCM(a);if(!['standard','detailed'].includes(quality))throw Error('Invalid pitch quality');const maxRatio=2*2**(13/12);if(!Number.isFinite(rate)||rate<1/maxRatio||rate>maxRatio)throw Error('Stretch ratio outside preview range');let sr=a.sampleRate,n=targetFrames??Math.round(size(a)/rate);if(!Number.isInteger(n)||n<1||n*a.channels.length*4>180e6)throw Error('Stretch output exceeds memory budget');if(Math.abs(rate-1)<.00001&&n===size(a))return copy(a);
  let win=Math.min(size(a),Math.round(sr*.046)),hop=Math.max(16,Math.floor(win/2)),search=Math.round(sr*.012),candidateStep=quality==='detailed'?2:4,compareStep=quality==='detailed'?4:8;if(win<64)throw Error('Audio is too short for preserve-pitch processing; use linked speed instead.');
  // Each sample is finalized once no future window can overlap it. Ring
  // weights are bounded by one analysis window, not by the output duration.
