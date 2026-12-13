@@ -1,0 +1,423 @@
+{
+  "kind": "seo-live",
+  "production": "https://slowedreverbtools.com",
+  "status": "PASS",
+  "scope": "Existing exact-byte primary-domain audit of 29 public pages; separate crawler and alias evidence; not actual indexing",
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/",
+      "canonical": [
+        "https://slowedreverbtools.com/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Free Slowed and Reverb Generator | Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/nightcore/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/nightcore/",
+      "canonical": [
+        "https://slowedreverbtools.com/nightcore/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Nightcore Maker – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/tempo-changer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/tempo-changer/",
+      "canonical": [
+        "https://slowedreverbtools.com/tempo-changer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "BPM Changer &amp; Tempo Editor | Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/bpm-key-finder/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/bpm-key-finder/",
+      "canonical": [
+        "https://slowedreverbtools.com/bpm-key-finder/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Free BPM &amp; Song Key Finder Online | Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/waveform-image/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/waveform-image/",
+      "canonical": [
+        "https://slowedreverbtools.com/waveform-image/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Waveform Image Generator – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/reverse-audio/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/reverse-audio/",
+      "canonical": [
+        "https://slowedreverbtools.com/reverse-audio/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Reverse Audio – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/8d-audio/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/8d-audio/",
+      "canonical": [
+        "https://slowedreverbtools.com/8d-audio/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "8D Audio Converter – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/spectrogram/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/spectrogram/",
+      "canonical": [
+        "https://slowedreverbtools.com/spectrogram/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio to Spectrogram Generator | Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/reverb/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/reverb/",
+      "canonical": [
+        "https://slowedreverbtools.com/reverb/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Reverb Adder – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/audio-equalizer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/audio-equalizer/",
+      "canonical": [
+        "https://slowedreverbtools.com/audio-equalizer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Online Audio Equalizer – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/music-visualizer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/music-visualizer/",
+      "canonical": [
+        "https://slowedreverbtools.com/music-visualizer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Online Music Visualizer – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/vocal-tuner/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/vocal-tuner/",
+      "canonical": [
+        "https://slowedreverbtools.com/vocal-tuner/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Free Online Vocal Pitch Tuner – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/bass-booster/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/bass-booster/",
+      "canonical": [
+        "https://slowedreverbtools.com/bass-booster/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Bass Booster – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/volume-changer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/volume-changer/",
+      "canonical": [
+        "https://slowedreverbtools.com/volume-changer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Volume Changer – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/audio-metadata-editor/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/audio-metadata-editor/",
+      "canonical": [
+        "https://slowedreverbtools.com/audio-metadata-editor/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "MP3 Metadata Editor – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/432hz-converter/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/432hz-converter/",
+      "canonical": [
+        "https://slowedreverbtools.com/432hz-converter/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "440 Hz to 432 Hz Converter – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/pitch-changer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/pitch-changer/",
+      "canonical": [
+        "https://slowedreverbtools.com/pitch-changer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Pitch &amp; Semitone Changer – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/3d-audio/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/3d-audio/",
+      "canonical": [
+        "https://slowedreverbtools.com/3d-audio/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "3D Audio Effect – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/stereo-to-mono/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/stereo-to-mono/",
+      "canonical": [
+        "https://slowedreverbtools.com/stereo-to-mono/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Stereo to Mono Converter | Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/sped-up-audio/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/sped-up-audio/",
+      "canonical": [
+        "https://slowedreverbtools.com/sped-up-audio/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Sped Up Audio Maker | Keep Pitch – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/tools/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/tools/",
+      "canonical": [
+        "https://slowedreverbtools.com/tools/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Free Audio Tools – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/about/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/about/",
+      "canonical": [
+        "https://slowedreverbtools.com/about/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "About – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/audio-panner/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/audio-panner/",
+      "canonical": [
+        "https://slowedreverbtools.com/audio-panner/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Panner – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/audio-trimmer/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/audio-trimmer/",
+      "canonical": [
+        "https://slowedreverbtools.com/audio-trimmer/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Trimmer for WAV &amp; MP3 – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/audio-distortion/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/audio-distortion/",
+      "canonical": [
+        "https://slowedreverbtools.com/audio-distortion/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Audio Distortion Effects – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/terms/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/terms/",
+      "canonical": [
+        "https://slowedreverbtools.com/terms/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Terms of Use – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/copyright/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/copyright/",
+      "canonical": [
+        "https://slowedreverbtools.com/copyright/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Copyright Policy – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/privacy/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/privacy/",
+      "canonical": [
+        "https://slowedreverbtools.com/privacy/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Privacy Policy – Slowed Reverb Tools",
+      "sitemap_listed": true
+    },
+    {
+      "route": "/contact/",
+      "http_status": 200,
+      "final_url": "https://slowedreverbtools.com/contact/",
+      "canonical": [
+        "https://slowedreverbtools.com/contact/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large",
+        "index,follow,max-image-preview:large"
+      ],
+      "title": "Contact – Slowed Reverb Tools",
+      "sitemap_listed": true
+    }
+  ],
+  "provenance": {
+    "run_id": 49069841497,
+    "artifact_id": 16657631928,
+    "artifact_entry": "seo-live.json",
+    "source_sha256": "9bd4d360f83ab04990a0b59ed2f930601683e451eb43e69e2175b658f5769aa0",
+    "workflow_checkout_commit": "abc202cd6c01bdd2826f40f39037111ca202b753",
+    "source_url": "https://github.com/garrison2025/Audio_Effects_Studio/actions/runs/49069841497",
+    "pages_checksum_fnv1a_utf16": "2ab52fb8"
+  }
+}
