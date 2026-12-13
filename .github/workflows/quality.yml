@@ -117,6 +117,14 @@ jobs:
         env:
           LIVE_PREVIEW_STRICT: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         run: node scripts/public-crawler-check.mjs
+      - name: Compare accepted primary-domain SEO evidence (advisory)
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          if [ -f tests/seo-baseline.live.json ] && [ -f qa-live/seo-live.json ]; then
+            python3 tools/seo_drift.py --baseline tests/seo-baseline.live.json --current qa-live/seo-live.json --output qa-live/seo-drift.json || echo '::warning::SEO drift comparison unavailable'
+          else
+            echo 'SEO drift NOT_RUN: no accepted baseline or current evidence'
+          fi
       - uses: actions/upload-artifact@v6
         if: always()
         with:
