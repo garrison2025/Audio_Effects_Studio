@@ -1,4 +1,5 @@
 import {robotsMeta} from './index-policy.mjs';
+import {pageEvidence,liveEvidence} from './seo-live-evidence.mjs';
 import {siteIdentity} from '../src/site-identity.mjs';
 import {readFile,mkdir,writeFile,readdir,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -11,6 +12,7 @@ const custom=process.env.CHECK_CUSTOM_HOST==='true';
 const origin=custom?siteIdentity.origin:siteIdentity.previewOrigin;
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const report={checkedAt:new Date().toISOString(),origin,expectedCommit:process.env.GITHUB_SHA||null,checks:[],status:'PENDING'};
+const seoPages=[];let seoSitemap=null;
 const add=(name,pass,details={})=>report.checks.push({name,status:pass?'PASS':'FAIL',...details});
 const request=async path=>{
   const r=await fetch(origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000),headers:{'Cache-Control':'no-cache'}});
@@ -25,6 +27,7 @@ try {
   const checkRoute=async r=>{
     try{
       const response=r.url==='/'?home:await request(r.url);
+      if(custom)seoPages.push(pageEvidence(r.url,origin,response));
       const html=response.body.toString('utf8'),robots=response.headers.get('x-robots-tag')||'',csp=response.headers.get('content-security-policy')||'';
       const directives=Object.fromEntries(csp.split(';').map(x=>x.trim().split(/\s+/)).filter(x=>x[0]).map(([key,...value])=>[key,value]));
       const ownOnly=key=>directives[key]?.length===1&&directives[key][0]==="'self'";
@@ -71,7 +74,7 @@ try {
   finally{await rm(temp,{recursive:true,force:true});}
   const robots=await request('/robots.txt'),robotText=robots.body.toString('utf8');
   add('robots permits crawling',robots.status===200&&/^Allow:\s*\/\s*$/im.test(robotText)&&!/^Disallow:\s*\/\s*$/im.test(robotText),{httpStatus:robots.status});
-  const sitemap=await request('/sitemap.xml'),llms=await request('/llms.txt');add('public sitemap',sitemap.status===200&&hash(sitemap.body)===hash(await readFile('dist/sitemap.xml')),{httpStatus:sitemap.status});add('public AI reference',llms.status===200&&hash(llms.body)===hash(await readFile('dist/llms.txt')),{httpStatus:llms.status});
+  const sitemap=await request('/sitemap.xml'),llms=await request('/llms.txt');seoSitemap=sitemap;add('public sitemap',sitemap.status===200&&hash(sitemap.body)===hash(await readFile('dist/sitemap.xml')),{httpStatus:sitemap.status});add('public AI reference',llms.status===200&&hash(llms.body)===hash(await readFile('dist/llms.txt')),{httpStatus:llms.status});
   const missing=await request('/aes-qa-nonexistent-404-6f2b9/');
   add('real 404',missing.status===404&&/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(missing.body.toString('utf8')),{httpStatus:missing.status,noindexMeta:/<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(missing.body.toString('utf8'))});
   // Probe actual legacy path aliases on the canonical public origin.
@@ -83,6 +86,7 @@ try {
 report.status=report.checks.every(x=>x.status==='PASS')?'PASS':'FAIL';
 await mkdir('qa-live',{recursive:true});
 await writeFile(custom?'qa-live/custom-domain-report.json':'qa-live/preview-report.json',JSON.stringify(report,null,2)+'\n');
+if(custom)await writeFile('qa-live/seo-live.json',JSON.stringify(liveEvidence(origin,seoPages,report,seoSitemap),null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
 // PR/push may run before Pages publishes. Record observations without claiming deployed parity.
 // Monthly/manual strict checks run on the selected main build and report failures.
