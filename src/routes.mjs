@@ -156,7 +156,8 @@ export const routes=[
       "/tempo-changer/",
       "/pitch-changer/",
       "/432hz-converter/",
-      "/spectrogram/"
+      "/spectrogram/",
+      "/"
     ],
     "proposedTerms": [
       "bpm detector mp3",
@@ -168,7 +169,13 @@ export const routes=[
       "tempo and key finder",
       "song key finder",
       "find bpm of a song",
-      "finder tempo"
+      "finder tempo",
+      "key finder",
+      "key detector",
+      "beat key finder",
+      "find key of song",
+      "mp3 key finder",
+      "song key and bpm finder"
     ],
     "status": "PUBLIC_INDEX_AUTHORIZED"
   },
