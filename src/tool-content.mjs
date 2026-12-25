@@ -238,6 +238,22 @@ export const toolContent={
       [
         "Is the song key finder accurate for every track?",
         "No. Silence, percussion, modulating tracks, unusual tuning and ambiguous rhythms can produce unknown or competing estimates. Tempo uses up to the first 90 seconds, while key uses sampled windows across the file."
+      ],
+      [
+        "Is this key finder safe for unreleased demos and beats?",
+        "Yes. This MP3 key finder and beat key finder runs 100% locally in your browser via Web Audio and a Web Worker. Your MP3, WAV, FLAC, M4A or OGG files never leave your device, and no account or upload is required."
+      ],
+      [
+        "Why does a fast track show half-time BPM, and how can I verify it?",
+        "Drums with alternating accents or double-time hi-hats often create competing half-time and double-time peaks (for example 67.5 vs 135 BPM). Switch between Half, Detected and Double, turn on the Metronome click during playback, or tap along to confirm the pulse by ear."
+      ],
+      [
+        "How do I use the key detector and Camelot Wheel to find compatible tracks?",
+        "Use the key detector to find the key of a song and its Camelot code (such as 8A for A minor). For harmonic mixing, test tracks with the same code, one step up or down on the wheel (7A or 9A), or the relative major/minor switch (8B for C major), then confirm by ear."
+      ],
+      [
+        "Can I batch analyze multiple audio files and export BPM and key to CSV?",
+        "Yes. Drop or select multiple local tracks at once in this song key and bpm finder, then choose Analyze queued originals. Tracks are processed sequentially on your device, and you can adjust half/double BPM per row, copy single lines, or download the full CSV report."
       ]
     ],
     "compare": "Use this file-based MP3 BPM detector to estimate the original tempo before changing it. Open Tempo Changer to apply a target BPM to the confirmed original or processed version."
